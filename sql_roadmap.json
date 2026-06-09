@@ -1,0 +1,2883 @@
+[
+  {
+    "day": 1,
+    "topic": "Basic SELECT: Column Selection and Aliasing",
+    "resource": {
+      "title": "SQLBolt – Introduction to SQL Queries",
+      "url": "https://sqlbolt.com/lesson/select_queries_introduction"
+    },
+    "concepts": [
+      "SELECT statement structure and SQL execution order",
+      "Selecting specific columns vs SELECT *",
+      "Column aliasing with AS keyword",
+      "Table aliasing for readability",
+      "String and numeric literals in SELECT output",
+      "Qualifying columns with table prefix (table.column)"
+    ],
+    "questions": [
+      {
+        "platform": "LeetCode",
+        "title": "Recyclable and Low Fat Products",
+        "url": "https://leetcode.com/problems/recyclable-and-low-fat-products/",
+        "difficulty": "Easy"
+      },
+      {
+        "platform": "LeetCode",
+        "title": "Big Countries",
+        "url": "https://leetcode.com/problems/big-countries/",
+        "difficulty": "Easy"
+      },
+      {
+        "platform": "LeetCode",
+        "title": "Article Views I",
+        "url": "https://leetcode.com/problems/article-views-i/",
+        "difficulty": "Medium"
+      },
+      {
+        "platform": "LeetCode",
+        "title": "Not Boring Movies",
+        "url": "https://leetcode.com/problems/not-boring-movies/",
+        "difficulty": "Medium"
+      },
+      {
+        "platform": "DataLemur",
+        "title": "Histogram of Tweets",
+        "url": "https://datalemur.com/questions/sql-histogram-tweets",
+        "difficulty": "Hard"
+      }
+    ]
+  },
+  {
+    "day": 2,
+    "topic": "WHERE Clause: Filtering Rows with Conditions",
+    "resource": {
+      "title": "SQLBolt – Filtering with WHERE Constraints",
+      "url": "https://sqlbolt.com/lesson/select_queries_with_constraints"
+    },
+    "concepts": [
+      "Comparison operators: =, !=, <, >, <=, >=",
+      "Logical operators: AND, OR, NOT",
+      "Range filtering with BETWEEN ... AND",
+      "Set membership with IN and NOT IN",
+      "Pattern matching with LIKE and wildcards (%, _)",
+      "NULL-safe filtering: IS NULL, IS NOT NULL"
+    ],
+    "questions": [
+      {
+        "platform": "LeetCode",
+        "title": "Invalid Tweets",
+        "url": "https://leetcode.com/problems/invalid-tweets/",
+        "difficulty": "Easy"
+      },
+      {
+        "platform": "LeetCode",
+        "title": "Patients With a Condition",
+        "url": "https://leetcode.com/problems/patients-with-a-condition/",
+        "difficulty": "Easy"
+      },
+      {
+        "platform": "LeetCode",
+        "title": "Find Customer Referee",
+        "url": "https://leetcode.com/problems/find-customer-referee/",
+        "difficulty": "Easy"
+      },
+      {
+        "platform": "LeetCode",
+        "title": "Find Users With Valid E-Mails",
+        "url": "https://leetcode.com/problems/find-users-with-valid-e-mails/",
+        "difficulty": "Medium"
+      },
+      {
+        "platform": "LeetCode",
+        "title": "The Number of Passengers in Each Bus I",
+        "url": "https://leetcode.com/problems/the-number-of-passengers-in-each-bus-i/",
+        "difficulty": "Hard"
+      }
+    ]
+  },
+  {
+    "day": 3,
+    "topic": "ORDER BY, LIMIT, and OFFSET",
+    "resource": {
+      "title": "SQLBolt – Filtering and Sorting Query Results",
+      "url": "https://sqlbolt.com/lesson/filtering_sorting_query_results"
+    },
+    "concepts": [
+      "ORDER BY with ASC and DESC",
+      "Sorting by multiple columns and column position",
+      "LIMIT for restricting result count",
+      "OFFSET for pagination",
+      "LIMIT … OFFSET combined patterns",
+      "NULL ordering behavior in ORDER BY"
+    ],
+    "questions": [
+      {
+        "platform": "LeetCode",
+        "title": "Customer Placing the Largest Number of Orders",
+        "url": "https://leetcode.com/problems/customer-placing-the-largest-number-of-orders/",
+        "difficulty": "Easy"
+      },
+      {
+        "platform": "LeetCode",
+        "title": "Number of Unique Subjects Taught by Each Teacher",
+        "url": "https://leetcode.com/problems/number-of-unique-subjects-taught-by-each-teacher/",
+        "difficulty": "Easy"
+      },
+      {
+        "platform": "LeetCode",
+        "title": "Second Highest Salary",
+        "url": "https://leetcode.com/problems/second-highest-salary/",
+        "difficulty": "Medium"
+      },
+      {
+        "platform": "LeetCode",
+        "title": "Nth Highest Salary",
+        "url": "https://leetcode.com/problems/nth-highest-salary/",
+        "difficulty": "Medium"
+      },
+      {
+        "platform": "DataLemur",
+        "title": "LinkedIn Power Creators (Part 2)",
+        "url": "https://datalemur.com/questions/linkedin-power-creators-part2",
+        "difficulty": "Medium"
+      }
+    ]
+  },
+  {
+    "day": 4,
+    "topic": "DISTINCT and Deduplication",
+    "resource": {
+      "title": "Mode Analytics – SELECT DISTINCT",
+      "url": "https://mode.com/sql-tutorial/sql-distinct/"
+    },
+    "concepts": [
+      "DISTINCT on single and multiple columns",
+      "COUNT(DISTINCT col) for unique value counts",
+      "DISTINCT vs GROUP BY — when to use each",
+      "Performance implications of DISTINCT",
+      "Removing duplicates from aggregation results",
+      "DISTINCT with NULL values"
+    ],
+    "questions": [
+      {
+        "platform": "LeetCode",
+        "title": "Duplicate Emails",
+        "url": "https://leetcode.com/problems/duplicate-emails/",
+        "difficulty": "Easy"
+      },
+      {
+        "platform": "LeetCode",
+        "title": "Find Followers Count",
+        "url": "https://leetcode.com/problems/find-followers-count/",
+        "difficulty": "Easy"
+      },
+      {
+        "platform": "LeetCode",
+        "title": "Classes More Than 5 Students",
+        "url": "https://leetcode.com/problems/classes-more-than-5-students/",
+        "difficulty": "Medium"
+      },
+      {
+        "platform": "DataLemur",
+        "title": "Duplicate Job Listings",
+        "url": "https://datalemur.com/questions/duplicate-job-listings",
+        "difficulty": "Medium"
+      },
+      {
+        "platform": "LeetCode",
+        "title": "Customers Who Bought All Products",
+        "url": "https://leetcode.com/problems/customers-who-bought-all-products/",
+        "difficulty": "Hard"
+      }
+    ]
+  },
+  {
+    "day": 5,
+    "topic": "NULL Handling: IS NULL, IS NOT NULL, NULLs in Logic",
+    "resource": {
+      "title": "Mode Analytics – SQL IS NULL and IS NOT NULL",
+      "url": "https://mode.com/sql-tutorial/sql-is-null/"
+    },
+    "concepts": [
+      "NULL semantics: NULL ≠ NULL, three-valued logic (TRUE/FALSE/UNKNOWN)",
+      "IS NULL vs = NULL — why = NULL always returns false",
+      "NULLs in aggregate functions (ignored by COUNT/SUM/AVG/MIN/MAX)",
+      "NULLs in JOIN conditions",
+      "NULLs in ORDER BY (sort position differs by engine)",
+      "Eliminating NULLs from result sets"
+    ],
+    "questions": [
+      {
+        "platform": "LeetCode",
+        "title": "Employees With Missing Information",
+        "url": "https://leetcode.com/problems/employees-with-missing-information/",
+        "difficulty": "Easy"
+      },
+      {
+        "platform": "LeetCode",
+        "title": "Customers Who Never Order",
+        "url": "https://leetcode.com/problems/customers-who-never-order/",
+        "difficulty": "Easy"
+      },
+      {
+        "platform": "LeetCode",
+        "title": "Market Analysis I",
+        "url": "https://leetcode.com/problems/market-analysis-i/",
+        "difficulty": "Medium"
+      },
+      {
+        "platform": "DataLemur",
+        "title": "Page With No Likes",
+        "url": "https://datalemur.com/questions/sql-page-with-no-likes",
+        "difficulty": "Medium"
+      },
+      {
+        "platform": "LeetCode",
+        "title": "Market Analysis II",
+        "url": "https://leetcode.com/problems/market-analysis-ii/",
+        "difficulty": "Hard"
+      }
+    ]
+  },
+  {
+    "day": 6,
+    "topic": "COUNT: Counting Rows and Values",
+    "resource": {
+      "title": "Mode Analytics – SQL Aggregate Functions",
+      "url": "https://mode.com/sql-tutorial/sql-aggregate-functions/"
+    },
+    "concepts": [
+      "COUNT(*) vs COUNT(col) — NULL behavior difference",
+      "COUNT(DISTINCT col) for unique counts",
+      "Conditional counting: COUNT(CASE WHEN … END)",
+      "COUNT with GROUP BY",
+      "Counting rows matching a condition vs total rows",
+      "When COUNT returns 0 vs no rows"
+    ],
+    "questions": [
+      {
+        "platform": "LeetCode",
+        "title": "Actors and Directors Who Cooperated At Least Three Times",
+        "url": "https://leetcode.com/problems/actors-and-directors-who-cooperated-at-least-three-times/",
+        "difficulty": "Easy"
+      },
+      {
+        "platform": "LeetCode",
+        "title": "The Number of Employees Which Report to Each Employee",
+        "url": "https://leetcode.com/problems/the-number-of-employees-which-report-to-each-employee/",
+        "difficulty": "Easy"
+      },
+      {
+        "platform": "LeetCode",
+        "title": "Students and Examinations",
+        "url": "https://leetcode.com/problems/students-and-examinations/",
+        "difficulty": "Medium"
+      },
+      {
+        "platform": "LeetCode",
+        "title": "Managers with at Least 5 Direct Reports",
+        "url": "https://leetcode.com/problems/managers-with-at-least-5-direct-reports/",
+        "difficulty": "Medium"
+      },
+      {
+        "platform": "DataLemur",
+        "title": "Data Science Skills",
+        "url": "https://datalemur.com/questions/matching-skills",
+        "difficulty": "Hard"
+      }
+    ]
+  },
+  {
+    "day": 7,
+    "topic": "SUM and AVG: Summing and Averaging Data",
+    "resource": {
+      "title": "Mode Analytics – SQL SUM, AVG, and GROUP BY",
+      "url": "https://mode.com/sql-tutorial/sql-aggregate-functions/"
+    },
+    "concepts": [
+      "SUM() for totaling numeric columns",
+      "AVG() and how NULLs affect the divisor",
+      "Weighted average using SUM(value * weight) / SUM(weight)",
+      "Combining SUM with CASE WHEN for conditional sums",
+      "Rounding with ROUND() on AVG results",
+      "SUM/AVG across partitions (preview of window functions)"
+    ],
+    "questions": [
+      {
+        "platform": "LeetCode",
+        "title": "Warehouse Manager",
+        "url": "https://leetcode.com/problems/warehouse-manager/",
+        "difficulty": "Easy"
+      },
+      {
+        "platform": "LeetCode",
+        "title": "Calculate Special Bonus",
+        "url": "https://leetcode.com/problems/calculate-special-bonus/",
+        "difficulty": "Easy"
+      },
+      {
+        "platform": "LeetCode",
+        "title": "Average Selling Price",
+        "url": "https://leetcode.com/problems/average-selling-price/",
+        "difficulty": "Medium"
+      },
+      {
+        "platform": "LeetCode",
+        "title": "Project Employees I",
+        "url": "https://leetcode.com/problems/project-employees-i/",
+        "difficulty": "Medium"
+      },
+      {
+        "platform": "LeetCode",
+        "title": "Restaurant Growth",
+        "url": "https://leetcode.com/problems/restaurant-growth/",
+        "difficulty": "Hard"
+      }
+    ]
+  },
+  {
+    "day": 8,
+    "topic": "MIN and MAX: Finding Extremes",
+    "resource": {
+      "title": "SQLBolt – Queries with Aggregates",
+      "url": "https://sqlbolt.com/lesson/select_queries_with_aggregates"
+    },
+    "concepts": [
+      "MIN() and MAX() on numeric, date, and string columns",
+      "Finding the row with the min/max value (not just the value)",
+      "MIN/MAX with GROUP BY for per-group extremes",
+      "Nested aggregation anti-pattern: MAX(COUNT(...))",
+      "Using MIN/MAX for date range extraction",
+      "MIN/MAX vs ORDER BY LIMIT 1 — when each is appropriate"
+    ],
+    "questions": [
+      {
+        "platform": "LeetCode",
+        "title": "Game Play Analysis I",
+        "url": "https://leetcode.com/problems/game-play-analysis-i/",
+        "difficulty": "Easy"
+      },
+      {
+        "platform": "LeetCode",
+        "title": "Maximum Transaction Each Day",
+        "url": "https://leetcode.com/problems/maximum-transaction-each-day/",
+        "difficulty": "Easy"
+      },
+      {
+        "platform": "LeetCode",
+        "title": "Highest Grade For Each Student",
+        "url": "https://leetcode.com/problems/highest-grade-for-each-student/",
+        "difficulty": "Medium"
+      },
+      {
+        "platform": "DataLemur",
+        "title": "Cards Issued Difference",
+        "url": "https://datalemur.com/questions/cards-issued-difference",
+        "difficulty": "Medium"
+      },
+      {
+        "platform": "LeetCode",
+        "title": "Game Play Analysis V",
+        "url": "https://leetcode.com/problems/game-play-analysis-v/",
+        "difficulty": "Hard"
+      }
+    ]
+  },
+  {
+    "day": 9,
+    "topic": "GROUP BY: Aggregating Data into Groups",
+    "resource": {
+      "title": "Mode Analytics – SQL GROUP BY",
+      "url": "https://mode.com/sql-tutorial/sql-group-by/"
+    },
+    "concepts": [
+      "GROUP BY mechanics and row grouping",
+      "Every non-aggregate SELECT column must appear in GROUP BY",
+      "GROUP BY on multiple columns (hierarchical grouping)",
+      "GROUP BY with JOINs — grouping after joining",
+      "GROUP BY on expressions: GROUP BY DATE_TRUNC('month', created_at)",
+      "GROUP BY vs PARTITION BY — key conceptual difference"
+    ],
+    "questions": [
+      {
+        "platform": "DataLemur",
+        "title": "Average Post Hiatus (Part 2)",
+        "url": "https://datalemur.com/questions/sql-average-post-hiatus-2",
+        "difficulty": "Medium"
+      },
+      {
+        "platform": "LeetCode",
+        "title": "Daily Leads and Partners",
+        "url": "https://leetcode.com/problems/daily-leads-and-partners/",
+        "difficulty": "Easy"
+      },
+      {
+        "platform": "LeetCode",
+        "title": "Monthly Transactions I",
+        "url": "https://leetcode.com/problems/monthly-transactions-i/",
+        "difficulty": "Medium"
+      },
+      {
+        "platform": "LeetCode",
+        "title": "Friend Requests II: Who Has the Most Friends",
+        "url": "https://leetcode.com/problems/friend-requests-ii-who-has-the-most-friends/",
+        "difficulty": "Medium"
+      },
+      {
+        "platform": "LeetCode",
+        "title": "The Number of Passengers in Each Bus II",
+        "url": "https://leetcode.com/problems/the-number-of-passengers-in-each-bus-ii/",
+        "difficulty": "Hard"
+      }
+    ]
+  },
+  {
+    "day": 10,
+    "topic": "HAVING: Filtering Aggregated Groups",
+    "resource": {
+      "title": "Mode Analytics – SQL HAVING",
+      "url": "https://mode.com/sql-tutorial/sql-having/"
+    },
+    "concepts": [
+      "HAVING vs WHERE — execution order difference",
+      "HAVING filters after GROUP BY; WHERE filters before",
+      "HAVING with COUNT, SUM, AVG, MIN, MAX",
+      "Multiple conditions in HAVING with AND/OR",
+      "Using HAVING without GROUP BY (rare but valid)",
+      "Performance: push conditions to WHERE whenever possible"
+    ],
+    "questions": [
+      {
+        "platform": "LeetCode",
+        "title": "Find the Team Size",
+        "url": "https://leetcode.com/problems/find-the-team-size/",
+        "difficulty": "Easy"
+      },
+      {
+        "platform": "LeetCode",
+        "title": "Game Play Analysis II",
+        "url": "https://leetcode.com/problems/game-play-analysis-ii/",
+        "difficulty": "Easy"
+      },
+      {
+        "platform": "LeetCode",
+        "title": "Get Highest Answer Rate Question",
+        "url": "https://leetcode.com/problems/get-highest-answer-rate-question/",
+        "difficulty": "Medium"
+      },
+      {
+        "platform": "LeetCode",
+        "title": "Count Student Number in Departments",
+        "url": "https://leetcode.com/problems/count-student-number-in-departments/",
+        "difficulty": "Medium"
+      },
+      {
+        "platform": "HackerRank",
+        "title": "Placements",
+        "url": "https://www.hackerrank.com/challenges/placements/problem",
+        "difficulty": "Medium"
+      }
+    ]
+  },
+  {
+    "day": 11,
+    "topic": "INNER JOIN: Combining Matching Rows",
+    "resource": {
+      "title": "SQLBolt – Multi-Table Queries with JOINs",
+      "url": "https://sqlbolt.com/lesson/select_queries_with_joins"
+    },
+    "concepts": [
+      "INNER JOIN syntax and semantics — only matching rows returned",
+      "JOIN ON vs WHERE clause for join conditions",
+      "USING() shorthand when column names are identical",
+      "Multi-column join keys",
+      "Self-documenting aliases for joined tables",
+      "Performance: join on indexed columns"
+    ],
+    "questions": [
+      {
+        "platform": "LeetCode",
+        "title": "Employee Bonus",
+        "url": "https://leetcode.com/problems/employee-bonus/",
+        "difficulty": "Easy"
+      },
+      {
+        "platform": "LeetCode",
+        "title": "Product Sales Analysis I",
+        "url": "https://leetcode.com/problems/product-sales-analysis-i/",
+        "difficulty": "Easy"
+      },
+      {
+        "platform": "LeetCode",
+        "title": "Sales Analysis I",
+        "url": "https://leetcode.com/problems/sales-analysis-i/",
+        "difficulty": "Medium"
+      },
+      {
+        "platform": "LeetCode",
+        "title": "Sales Analysis II",
+        "url": "https://leetcode.com/problems/sales-analysis-ii/",
+        "difficulty": "Medium"
+      },
+      {
+        "platform": "DataLemur",
+        "title": "App Click-through Rate (CTR)",
+        "url": "https://datalemur.com/questions/click-through-rate",
+        "difficulty": "Hard"
+      }
+    ]
+  },
+  {
+    "day": 12,
+    "topic": "LEFT JOIN: Preserving All Left-Side Rows",
+    "resource": {
+      "title": "SQLBolt – Outer JOINs",
+      "url": "https://sqlbolt.com/lesson/select_queries_with_outer_joins"
+    },
+    "concepts": [
+      "LEFT JOIN vs INNER JOIN — NULLs for non-matching right rows",
+      "Anti-pattern: filtering LEFT JOIN with WHERE right.col = value (converts to INNER)",
+      "LEFT JOIN + IS NULL to find rows with no match (anti-join pattern)",
+      "LEFT JOIN vs LEFT OUTER JOIN — they are identical",
+      "Filtering LEFT JOIN results in ON vs WHERE",
+      "Multiple LEFT JOINs — order matters for readability"
+    ],
+    "questions": [
+      {
+        "platform": "LeetCode",
+        "title": "Combine Two Tables",
+        "url": "https://leetcode.com/problems/combine-two-tables/",
+        "difficulty": "Easy"
+      },
+      {
+        "platform": "LeetCode",
+        "title": "Replace Employee ID With The Unique Identifier",
+        "url": "https://leetcode.com/problems/replace-employee-id-with-the-unique-identifier/",
+        "difficulty": "Easy"
+      },
+      {
+        "platform": "LeetCode",
+        "title": "Customer Who Visited but Did Not Make Any Transactions",
+        "url": "https://leetcode.com/problems/customer-who-visited-but-did-not-make-any-transactions/",
+        "difficulty": "Medium"
+      },
+      {
+        "platform": "LeetCode",
+        "title": "Sales Analysis III",
+        "url": "https://leetcode.com/problems/sales-analysis-iii/",
+        "difficulty": "Medium"
+      },
+      {
+        "platform": "DataLemur",
+        "title": "International Call Percentage",
+        "url": "https://datalemur.com/questions/international-call-percentage",
+        "difficulty": "Hard"
+      }
+    ]
+  },
+  {
+    "day": 13,
+    "topic": "RIGHT JOIN, FULL OUTER JOIN, and CROSS JOIN",
+    "resource": {
+      "title": "PostgreSQL Documentation – Table Expressions and JOIN Types",
+      "url": "https://www.postgresql.org/docs/current/queries-table-expressions.html"
+    },
+    "concepts": [
+      "RIGHT JOIN — mirror of LEFT JOIN; less common in practice",
+      "FULL OUTER JOIN — returns all rows from both sides with NULLs for non-matches",
+      "Simulating FULL OUTER JOIN with UNION of LEFT JOIN + RIGHT JOIN",
+      "CROSS JOIN — Cartesian product of two tables",
+      "CROSS JOIN use cases: generating date ranges, test data, combinations",
+      "Implicit cross join from comma-separated tables in FROM"
+    ],
+    "questions": [
+      {
+        "platform": "LeetCode",
+        "title": "Students With Invalid Departments",
+        "url": "https://leetcode.com/problems/students-with-invalid-departments/",
+        "difficulty": "Easy"
+      },
+      {
+        "platform": "LeetCode",
+        "title": "Rising Temperature",
+        "url": "https://leetcode.com/problems/rising-temperature/",
+        "difficulty": "Easy"
+      },
+      {
+        "platform": "LeetCode",
+        "title": "Shortest Distance in a Plane",
+        "url": "https://leetcode.com/problems/shortest-distance-in-a-plane/",
+        "difficulty": "Medium"
+      },
+      {
+        "platform": "LeetCode",
+        "title": "Team Scores in Football Tournament",
+        "url": "https://leetcode.com/problems/team-scores-in-football-tournament/",
+        "difficulty": "Medium"
+      },
+      {
+        "platform": "LeetCode",
+        "title": "Students Report By Geography",
+        "url": "https://leetcode.com/problems/students-report-by-geography/",
+        "difficulty": "Hard"
+      }
+    ]
+  },
+  {
+    "day": 14,
+    "topic": "SELF JOIN: Joining a Table to Itself",
+    "resource": {
+      "title": "Mode Analytics – SQL Self Joins",
+      "url": "https://mode.com/sql-tutorial/sql-joins/"
+    },
+    "concepts": [
+      "Self JOIN mechanics — aliasing the same table twice",
+      "Use cases: hierarchical data, comparing rows within a group, finding pairs",
+      "Manager-employee relationships modeled as self JOIN",
+      "Finding consecutive rows using self JOIN on adjacent values",
+      "Self JOIN vs window functions — when each is cleaner",
+      "Avoiding Cartesian products in self JOINs with proper conditions"
+    ],
+    "questions": [
+      {
+        "platform": "LeetCode",
+        "title": "Employees Earning More Than Their Managers",
+        "url": "https://leetcode.com/problems/employees-earning-more-than-their-managers/",
+        "difficulty": "Easy"
+      },
+      {
+        "platform": "LeetCode",
+        "title": "Delete Duplicate Emails",
+        "url": "https://leetcode.com/problems/delete-duplicate-emails/",
+        "difficulty": "Easy"
+      },
+      {
+        "platform": "LeetCode",
+        "title": "Consecutive Numbers",
+        "url": "https://leetcode.com/problems/consecutive-numbers/",
+        "difficulty": "Medium"
+      },
+      {
+        "platform": "LeetCode",
+        "title": "Second Degree Follower",
+        "url": "https://leetcode.com/problems/second-degree-follower/",
+        "difficulty": "Medium"
+      },
+      {
+        "platform": "HackerRank",
+        "title": "Draw the Triangle 1",
+        "url": "https://www.hackerrank.com/challenges/draw-the-triangle-1/problem",
+        "difficulty": "Hard"
+      }
+    ]
+  },
+  {
+    "day": 15,
+    "topic": "Multi-Table JOINs: Joining 3+ Tables",
+    "resource": {
+      "title": "SQLBolt – Queries with Expressions and Multiple JOINs",
+      "url": "https://sqlbolt.com/lesson/select_queries_with_expressions"
+    },
+    "concepts": [
+      "Chaining multiple JOINs in a single query",
+      "Join order and readability conventions",
+      "Mixing JOIN types: INNER with LEFT JOIN in the same query",
+      "Aliasing multiple tables to avoid ambiguity",
+      "Snowflake/star schema query patterns",
+      "Bridge tables for many-to-many relationships"
+    ],
+    "questions": [
+      {
+        "platform": "LeetCode",
+        "title": "Game Play Analysis III",
+        "url": "https://leetcode.com/problems/game-play-analysis-iii/",
+        "difficulty": "Easy"
+      },
+      {
+        "platform": "LeetCode",
+        "title": "Project Employees II",
+        "url": "https://leetcode.com/problems/project-employees-ii/",
+        "difficulty": "Easy"
+      },
+      {
+        "platform": "LeetCode",
+        "title": "Product Sales Analysis II",
+        "url": "https://leetcode.com/problems/product-sales-analysis-ii/",
+        "difficulty": "Medium"
+      },
+      {
+        "platform": "LeetCode",
+        "title": "Project Employees III",
+        "url": "https://leetcode.com/problems/project-employees-iii/",
+        "difficulty": "Medium"
+      },
+      {
+        "platform": "LeetCode",
+        "title": "Find the Quiet Students in All Exams",
+        "url": "https://leetcode.com/problems/find-the-quiet-students-in-all-exams/",
+        "difficulty": "Hard"
+      }
+    ]
+  },
+  {
+    "day": 16,
+    "topic": "CASE WHEN: Conditional Logic in SQL",
+    "resource": {
+      "title": "Mode Analytics – SQL CASE",
+      "url": "https://mode.com/sql-tutorial/sql-case/"
+    },
+    "concepts": [
+      "Simple CASE vs searched CASE WHEN syntax",
+      "CASE WHEN in SELECT for conditional column derivation",
+      "CASE WHEN inside aggregates: SUM(CASE WHEN … END), COUNT(CASE WHEN … END)",
+      "CASE WHEN for pivot/cross-tab transformations",
+      "ELSE clause and NULL default behavior",
+      "Nesting CASE WHEN — and when to avoid it"
+    ],
+    "questions": [
+      {
+        "platform": "LeetCode",
+        "title": "Capital Gain/Loss",
+        "url": "https://leetcode.com/problems/capital-gainloss/",
+        "difficulty": "Easy"
+      },
+      {
+        "platform": "LeetCode",
+        "title": "Swap Salary",
+        "url": "https://leetcode.com/problems/swap-salary/",
+        "difficulty": "Easy"
+      },
+      {
+        "platform": "LeetCode",
+        "title": "Reformat Department Table",
+        "url": "https://leetcode.com/problems/reformat-department-table/",
+        "difficulty": "Medium"
+      },
+      {
+        "platform": "LeetCode",
+        "title": "Tree Node",
+        "url": "https://leetcode.com/problems/tree-node/",
+        "difficulty": "Medium"
+      },
+      {
+        "platform": "LeetCode",
+        "title": "Sales by Day of the Week",
+        "url": "https://leetcode.com/problems/sales-by-day-of-the-week/",
+        "difficulty": "Hard"
+      }
+    ]
+  },
+  {
+    "day": 17,
+    "topic": "COALESCE, NULLIF, and NULL-Safe Functions",
+    "resource": {
+      "title": "PostgreSQL Documentation – Conditional Expressions (COALESCE, NULLIF, GREATEST)",
+      "url": "https://www.postgresql.org/docs/current/functions-conditional.html"
+    },
+    "concepts": [
+      "COALESCE(a, b, c) — returns first non-NULL argument",
+      "NULLIF(a, b) — returns NULL when a equals b, useful to avoid division by zero",
+      "IFNULL / NVL as database-specific alternatives to COALESCE",
+      "GREATEST and LEAST — NULL-aware comparison across columns",
+      "Replacing NULLs in aggregation output with COALESCE(SUM(...), 0)",
+      "Using COALESCE in JOIN conditions for optional lookups"
+    ],
+    "questions": [
+      {
+        "platform": "LeetCode",
+        "title": "Bank Account Summary II",
+        "url": "https://leetcode.com/problems/bank-account-summary-ii/",
+        "difficulty": "Easy"
+      },
+      {
+        "platform": "LeetCode",
+        "title": "Triangle Judgement",
+        "url": "https://leetcode.com/problems/triangle-judgement/",
+        "difficulty": "Easy"
+      },
+      {
+        "platform": "LeetCode",
+        "title": "Bank Account Summary",
+        "url": "https://leetcode.com/problems/bank-account-summary/",
+        "difficulty": "Medium"
+      },
+      {
+        "platform": "DataLemur",
+        "title": "Fill Missing Client Data",
+        "url": "https://datalemur.com/questions/fill-missing-client-data",
+        "difficulty": "Medium"
+      },
+      {
+        "platform": "HackerRank",
+        "title": "15 Days of Learning SQL",
+        "url": "https://www.hackerrank.com/challenges/15-days-of-learning-sql/problem",
+        "difficulty": "Hard"
+      }
+    ]
+  },
+  {
+    "day": 18,
+    "topic": "String Functions: Manipulating Text Data",
+    "resource": {
+      "title": "PostgreSQL Documentation – String Functions and Operators",
+      "url": "https://www.postgresql.org/docs/current/functions-string.html"
+    },
+    "concepts": [
+      "UPPER(), LOWER() for case normalization",
+      "CONCAT() and || operator for string concatenation",
+      "SUBSTRING() / SUBSTR() for extracting parts of a string",
+      "LENGTH() / CHAR_LENGTH() for string length",
+      "TRIM(), LTRIM(), RTRIM() for removing whitespace",
+      "REPLACE(), REGEXP_REPLACE() for substitution",
+      "SPLIT_PART() and LIKE/ILIKE for searching"
+    ],
+    "questions": [
+      {
+        "platform": "LeetCode",
+        "title": "Fix Names in a Table",
+        "url": "https://leetcode.com/problems/fix-names-in-a-table/",
+        "difficulty": "Easy"
+      },
+      {
+        "platform": "LeetCode",
+        "title": "Fix Product Name Format",
+        "url": "https://leetcode.com/problems/fix-product-name-format/",
+        "difficulty": "Easy"
+      },
+      {
+        "platform": "LeetCode",
+        "title": "Group Sold Products By The Date",
+        "url": "https://leetcode.com/problems/group-sold-products-by-the-date/",
+        "difficulty": "Medium"
+      },
+      {
+        "platform": "DataLemur",
+        "title": "Well-Paid Employees",
+        "url": "https://datalemur.com/questions/well-paid-employees",
+        "difficulty": "Medium"
+      },
+      {
+        "platform": "LeetCode",
+        "title": "Dynamic Pivoting of a Table",
+        "url": "https://leetcode.com/problems/dynamic-pivoting-of-a-table/",
+        "difficulty": "Hard"
+      }
+    ]
+  },
+  {
+    "day": 19,
+    "topic": "Date and Time Functions",
+    "resource": {
+      "title": "PostgreSQL Documentation – Date/Time Functions",
+      "url": "https://www.postgresql.org/docs/current/functions-datetime.html"
+    },
+    "concepts": [
+      "DATE_TRUNC('month'/'week'/'day', timestamp) for rounding dates",
+      "EXTRACT(YEAR/MONTH/DOW FROM date) for date parts",
+      "DATE_DIFF / AGE() for computing intervals between dates",
+      "DATE_ADD / INTERVAL arithmetic: date + INTERVAL '7 days'",
+      "Converting between timestamps, dates, and strings",
+      "NOW(), CURRENT_DATE, CURRENT_TIMESTAMP for current time"
+    ],
+    "questions": [
+      {
+        "platform": "LeetCode",
+        "title": "The Latest Login in 2020",
+        "url": "https://leetcode.com/problems/the-latest-login-in-2020/",
+        "difficulty": "Easy"
+      },
+      {
+        "platform": "LeetCode",
+        "title": "Find Total Time Spent by Each Employee",
+        "url": "https://leetcode.com/problems/find-total-time-spent-by-each-employee/",
+        "difficulty": "Easy"
+      },
+      {
+        "platform": "LeetCode",
+        "title": "Product Price at a Given Date",
+        "url": "https://leetcode.com/problems/product-price-at-a-given-date/",
+        "difficulty": "Medium"
+      },
+      {
+        "platform": "HackerRank",
+        "title": "Symmetric Pairs",
+        "url": "https://www.hackerrank.com/challenges/symmetric-pairs/problem",
+        "difficulty": "Medium"
+      },
+      {
+        "platform": "HackerRank",
+        "title": "Print Prime Numbers",
+        "url": "https://www.hackerrank.com/challenges/print-prime-numbers/problem",
+        "difficulty": "Hard"
+      }
+    ]
+  },
+  {
+    "day": 20,
+    "topic": "Combined Practice: CASE, String, Date, and Multi-Join Queries",
+    "resource": {
+      "title": "DataLemur – SQL Tutorial: Intermediate SQL",
+      "url": "https://datalemur.com/sql-tutorial/intermediate-sql-tutorial"
+    },
+    "concepts": [
+      "Combining CASE WHEN with date functions for time-bucketed metrics",
+      "Using string functions inside GROUP BY and ORDER BY",
+      "Multi-step transformation: clean → aggregate → format",
+      "Picking the right function for the job (CASE vs COALESCE vs NULLIF)",
+      "Writing readable multi-concept queries with CTE-like aliases",
+      "Performance awareness: which operations are expensive"
+    ],
+    "questions": [
+      {
+        "platform": "LeetCode",
+        "title": "Weather Type in Each Country",
+        "url": "https://leetcode.com/problems/weather-type-in-each-country/",
+        "difficulty": "Easy"
+      },
+      {
+        "platform": "LeetCode",
+        "title": "Users That Actively Request Confirmation Messages",
+        "url": "https://leetcode.com/problems/users-that-actively-request-confirmation-messages/",
+        "difficulty": "Easy"
+      },
+      {
+        "platform": "LeetCode",
+        "title": "New Users Daily Count",
+        "url": "https://leetcode.com/problems/new-users-daily-count/",
+        "difficulty": "Medium"
+      },
+      {
+        "platform": "LeetCode",
+        "title": "Movie Rating",
+        "url": "https://leetcode.com/problems/movie-rating/",
+        "difficulty": "Medium"
+      },
+      {
+        "platform": "LeetCode",
+        "title": "Hopper Company Queries I",
+        "url": "https://leetcode.com/problems/hopper-company-queries-i/",
+        "difficulty": "Hard"
+      }
+    ]
+  },
+  {
+    "day": 21,
+    "topic": "Basic Subqueries: Scalar and List Subqueries",
+    "resource": {
+      "title": "SQLBolt – Queries with Subqueries",
+      "url": "https://sqlbolt.com/lesson/select_queries_with_subqueries"
+    },
+    "concepts": [
+      "Scalar subquery — returns exactly one row, one column; used anywhere a value fits",
+      "List subquery — returns one column, multiple rows; used with IN / NOT IN",
+      "Subquery in SELECT clause for inline computed values",
+      "Subquery in WHERE clause: WHERE salary > (SELECT AVG(salary) FROM …)",
+      "Subquery in FROM clause (derived table / inline view)",
+      "Execution order: subquery runs first, outer query uses its result"
+    ],
+    "questions": [
+      {
+        "platform": "LeetCode",
+        "title": "Biggest Single Number",
+        "url": "https://leetcode.com/problems/biggest-single-number/",
+        "difficulty": "Easy"
+      },
+      {
+        "platform": "LeetCode",
+        "title": "NPV Queries",
+        "url": "https://leetcode.com/problems/npv-queries/",
+        "difficulty": "Easy"
+      },
+      {
+        "platform": "LeetCode",
+        "title": "Unpopular Books",
+        "url": "https://leetcode.com/problems/unpopular-books/",
+        "difficulty": "Medium"
+      },
+      {
+        "platform": "LeetCode",
+        "title": "Active Businesses",
+        "url": "https://leetcode.com/problems/active-businesses/",
+        "difficulty": "Medium"
+      },
+      {
+        "platform": "DataLemur",
+        "title": "Booking Referral Source",
+        "url": "https://datalemur.com/questions/booking-referral-source",
+        "difficulty": "Hard"
+      }
+    ]
+  },
+  {
+    "day": 22,
+    "topic": "Correlated Subqueries",
+    "resource": {
+      "title": "Mode Analytics – Advanced SQL: Subqueries",
+      "url": "https://mode.com/sql-tutorial/sql-subqueries/"
+    },
+    "concepts": [
+      "Correlated subquery references a column from the outer query",
+      "Execution model: correlated subquery runs once per outer row",
+      "Use case: finding rows where value > average within its group",
+      "EXISTS vs correlated subquery — when each is cleaner",
+      "Performance danger: O(n) executions — replace with window functions when possible",
+      "Rewriting correlated subqueries as JOINs or CTEs"
+    ],
+    "questions": [
+      {
+        "platform": "LeetCode",
+        "title": "Find Customers With Positive Revenue this Year",
+        "url": "https://leetcode.com/problems/find-customers-with-positive-revenue-this-year/",
+        "difficulty": "Easy"
+      },
+      {
+        "platform": "LeetCode",
+        "title": "Shortest Distance in a Line",
+        "url": "https://leetcode.com/problems/shortest-distance-in-a-line/",
+        "difficulty": "Easy"
+      },
+      {
+        "platform": "LeetCode",
+        "title": "Game Play Analysis IV",
+        "url": "https://leetcode.com/problems/game-play-analysis-iv/",
+        "difficulty": "Medium"
+      },
+      {
+        "platform": "LeetCode",
+        "title": "Investments in 2016",
+        "url": "https://leetcode.com/problems/investments-in-2016/",
+        "difficulty": "Medium"
+      },
+      {
+        "platform": "LeetCode",
+        "title": "Customers with Maximum Number of Transactions on Consecutive Days",
+        "url": "https://leetcode.com/problems/customers-with-maximum-number-of-transactions-on-consecutive-days/",
+        "difficulty": "Hard"
+      }
+    ]
+  },
+  {
+    "day": 23,
+    "topic": "EXISTS and NOT EXISTS",
+    "resource": {
+      "title": "PostgreSQL Documentation – Subquery Expressions (EXISTS)",
+      "url": "https://www.postgresql.org/docs/current/functions-subquery.html"
+    },
+    "concepts": [
+      "EXISTS returns TRUE if the subquery returns any row — the values don't matter",
+      "NOT EXISTS — rows in outer query with no matching subquery row (anti-join)",
+      "EXISTS short-circuits: stops scanning once first match found",
+      "EXISTS vs IN: EXISTS is often faster on large datasets",
+      "Semi-join vs anti-join mental model",
+      "EXISTS with correlated subquery — canonical pattern"
+    ],
+    "questions": [
+      {
+        "platform": "LeetCode",
+        "title": "Rearrange Products Table",
+        "url": "https://leetcode.com/problems/rearrange-products-table/",
+        "difficulty": "Easy"
+      },
+      {
+        "platform": "DataLemur",
+        "title": "Unfinished Parts",
+        "url": "https://datalemur.com/questions/unfinished-parts",
+        "difficulty": "Easy"
+      },
+      {
+        "platform": "LeetCode",
+        "title": "Customers Who Bought Products A and B but Not C",
+        "url": "https://leetcode.com/problems/customers-who-bought-products-a-and-b-but-not-c/",
+        "difficulty": "Medium"
+      },
+      {
+        "platform": "LeetCode",
+        "title": "Page Recommendations",
+        "url": "https://leetcode.com/problems/page-recommendations/",
+        "difficulty": "Medium"
+      },
+      {
+        "platform": "LeetCode",
+        "title": "Leetcodify Friends Recommendations",
+        "url": "https://leetcode.com/problems/leetcodify-friends-recommendations/",
+        "difficulty": "Hard"
+      }
+    ]
+  },
+  {
+    "day": 24,
+    "topic": "Derived Tables: Subqueries in the FROM Clause",
+    "resource": {
+      "title": "Mode Analytics – SQL Subqueries as Derived Tables",
+      "url": "https://mode.com/sql-tutorial/sql-subqueries/"
+    },
+    "concepts": [
+      "Derived table — a subquery in FROM given an alias, treated as a virtual table",
+      "Aggregating a derived table: wrap aggregation then filter in outer query",
+      "Derived tables vs CTEs — performance is usually identical; CTEs improve readability",
+      "Multi-level derived tables (outer query on top of inner query on top of …)",
+      "Lateral joins (CROSS JOIN LATERAL) for row-level subqueries",
+      "When to break a derived table into a CTE for maintainability"
+    ],
+    "questions": [
+      {
+        "platform": "LeetCode",
+        "title": "Average Time of Process per Machine",
+        "url": "https://leetcode.com/problems/average-time-of-process-per-machine/",
+        "difficulty": "Easy"
+      },
+      {
+        "platform": "LeetCode",
+        "title": "Queries Quality and Percentage",
+        "url": "https://leetcode.com/problems/queries-quality-and-percentage/",
+        "difficulty": "Easy"
+      },
+      {
+        "platform": "LeetCode",
+        "title": "Immediate Food Delivery II",
+        "url": "https://leetcode.com/problems/immediate-food-delivery-ii/",
+        "difficulty": "Medium"
+      },
+      {
+        "platform": "LeetCode",
+        "title": "Get the Second Most Recent Activity",
+        "url": "https://leetcode.com/problems/get-the-second-most-recent-activity/",
+        "difficulty": "Medium"
+      },
+      {
+        "platform": "LeetCode",
+        "title": "Build the Equation",
+        "url": "https://leetcode.com/problems/build-the-equation/",
+        "difficulty": "Hard"
+      }
+    ]
+  },
+  {
+    "day": 25,
+    "topic": "Subquery Patterns: IN vs EXISTS vs JOIN",
+    "resource": {
+      "title": "DataLemur – SQL Interview Cheat Sheet: Subqueries vs JOINs",
+      "url": "https://datalemur.com/blog/sql-interview-questions"
+    },
+    "concepts": [
+      "IN (list subquery) vs EXISTS (correlated) — correctness with NULLs in the list",
+      "NOT IN pitfall: if subquery returns any NULL, NOT IN returns no rows",
+      "Semi-join rewrite: EXISTS → INNER JOIN DISTINCT",
+      "Anti-join rewrite: NOT EXISTS → LEFT JOIN WHERE right.col IS NULL",
+      "ALL, ANY, SOME operators with subqueries",
+      "Interview rule of thumb: prefer EXISTS over NOT IN for safety"
+    ],
+    "questions": [
+      {
+        "platform": "LeetCode",
+        "title": "Top Travellers",
+        "url": "https://leetcode.com/problems/top-travellers/",
+        "difficulty": "Easy"
+      },
+      {
+        "platform": "LeetCode",
+        "title": "List the Products Ordered in a Period",
+        "url": "https://leetcode.com/problems/list-the-products-ordered-in-a-period/",
+        "difficulty": "Easy"
+      },
+      {
+        "platform": "LeetCode",
+        "title": "Article Views II",
+        "url": "https://leetcode.com/problems/article-views-ii/",
+        "difficulty": "Medium"
+      },
+      {
+        "platform": "LeetCode",
+        "title": "Countries You Can Safely Invest In",
+        "url": "https://leetcode.com/problems/countries-you-can-safely-invest-in/",
+        "difficulty": "Medium"
+      },
+      {
+        "platform": "LeetCode",
+        "title": "The Number of Seniors and Juniors to Join the Company",
+        "url": "https://leetcode.com/problems/the-number-of-seniors-and-juniors-to-join-the-company/",
+        "difficulty": "Hard"
+      }
+    ]
+  },
+  {
+    "day": 26,
+    "topic": "CTEs (WITH Clause): Named Subqueries",
+    "resource": {
+      "title": "PostgreSQL Documentation – WITH Queries (Common Table Expressions)",
+      "url": "https://www.postgresql.org/docs/current/queries-with.html"
+    },
+    "concepts": [
+      "CTE syntax: WITH cte_name AS (SELECT …) SELECT … FROM cte_name",
+      "CTE vs derived table — identical execution plan, better readability",
+      "Naming CTEs like functions: describe what they return, not how they compute",
+      "CTEs can be referenced multiple times in the same query (materialized once in some engines)",
+      "Columnar output: explicitly aliasing CTE columns for clarity",
+      "Snowflake / BigQuery materialization behavior differences"
+    ],
+    "questions": [
+      {
+        "platform": "LeetCode",
+        "title": "Percentage of Users Attended a Contest",
+        "url": "https://leetcode.com/problems/percentage-of-users-attended-a-contest/",
+        "difficulty": "Easy"
+      },
+      {
+        "platform": "LeetCode",
+        "title": "Primary Department for Each Employee",
+        "url": "https://leetcode.com/problems/primary-department-for-each-employee/",
+        "difficulty": "Easy"
+      },
+      {
+        "platform": "LeetCode",
+        "title": "Confirmation Rate",
+        "url": "https://leetcode.com/problems/confirmation-rate/",
+        "difficulty": "Medium"
+      },
+      {
+        "platform": "DataLemur",
+        "title": "Sending vs. Opening Snaps",
+        "url": "https://datalemur.com/questions/sending-vs-opening-snaps",
+        "difficulty": "Medium"
+      },
+      {
+        "platform": "LeetCode",
+        "title": "Find Interview Candidates",
+        "url": "https://leetcode.com/problems/find-interview-candidates/",
+        "difficulty": "Hard"
+      }
+    ]
+  },
+  {
+    "day": 27,
+    "topic": "Multiple CTEs and CTE Chaining",
+    "resource": {
+      "title": "DataLemur – SQL CTEs Tutorial",
+      "url": "https://datalemur.com/sql-tutorial/sql-cte-tutorial"
+    },
+    "concepts": [
+      "Multiple CTEs defined in a single WITH block, separated by commas",
+      "CTE chaining: later CTEs can reference earlier CTEs",
+      "Breaking complex queries into logical stages with named CTEs",
+      "Debugging strategy: run each CTE in isolation to verify intermediate results",
+      "Avoid re-using CTEs that involve aggregation in engines that re-execute them",
+      "Combining CTEs with window functions for staged analytics"
+    ],
+    "questions": [
+      {
+        "platform": "LeetCode",
+        "title": "Unique Orders and Customers Per Month",
+        "url": "https://leetcode.com/problems/unique-orders-and-customers-per-month/",
+        "difficulty": "Easy"
+      },
+      {
+        "platform": "LeetCode",
+        "title": "Customer Order Frequency",
+        "url": "https://leetcode.com/problems/customer-order-frequency/",
+        "difficulty": "Easy"
+      },
+      {
+        "platform": "LeetCode",
+        "title": "Running Total for Different Genders",
+        "url": "https://leetcode.com/problems/running-total-for-different-genders/",
+        "difficulty": "Medium"
+      },
+      {
+        "platform": "LeetCode",
+        "title": "The Most Frequently Ordered Products for Each Customer",
+        "url": "https://leetcode.com/problems/the-most-frequently-ordered-products-for-each-customer/",
+        "difficulty": "Medium"
+      },
+      {
+        "platform": "DataLemur",
+        "title": "Y-on-Y Growth Rate",
+        "url": "https://datalemur.com/questions/yoy-growth-rate",
+        "difficulty": "Hard"
+      }
+    ]
+  },
+  {
+    "day": 28,
+    "topic": "Recursive CTEs: Hierarchies and Sequences",
+    "resource": {
+      "title": "PostgreSQL Documentation – Recursive Queries",
+      "url": "https://www.postgresql.org/docs/current/queries-with.html#QUERIES-WITH-RECURSIVE"
+    },
+    "concepts": [
+      "Recursive CTE structure: anchor member UNION ALL recursive member",
+      "Termination condition: recursive member returns zero rows",
+      "Generating number sequences: 1 to N without a numbers table",
+      "Traversing org charts and hierarchical parent-child relationships",
+      "Computing path length or depth in a tree/DAG",
+      "CYCLE detection to prevent infinite recursion (PostgreSQL 14+)"
+    ],
+    "questions": [
+      {
+        "platform": "LeetCode",
+        "title": "Find the Missing IDs",
+        "url": "https://leetcode.com/problems/find-the-missing-ids/",
+        "difficulty": "Easy"
+      },
+      {
+        "platform": "LeetCode",
+        "title": "All People Report to the Given Manager",
+        "url": "https://leetcode.com/problems/all-people-report-to-the-given-manager/",
+        "difficulty": "Easy"
+      },
+      {
+        "platform": "LeetCode",
+        "title": "Find the Start and End Number of Continuous Ranges",
+        "url": "https://leetcode.com/problems/find-the-start-and-end-number-of-continuous-ranges/",
+        "difficulty": "Medium"
+      },
+      {
+        "platform": "LeetCode",
+        "title": "Change Null Values in a Table to the Previous Value",
+        "url": "https://leetcode.com/problems/change-null-values-in-a-table-to-the-previous-value/",
+        "difficulty": "Medium"
+      },
+      {
+        "platform": "LeetCode",
+        "title": "Longest Winning Streak",
+        "url": "https://leetcode.com/problems/longest-winning-streak/",
+        "difficulty": "Hard"
+      }
+    ]
+  },
+  {
+    "day": 29,
+    "topic": "Advanced Recursive CTE Patterns: Calendars and Path Finding",
+    "resource": {
+      "title": "Snowflake Documentation – Recursive CTEs",
+      "url": "https://docs.snowflake.com/en/user-guide/queries-cte.html#recursive-ctes"
+    },
+    "concepts": [
+      "Calendar table generation using recursive CTE: generate all dates in a range",
+      "Filling time series gaps by LEFT JOINing a generated calendar CTE",
+      "Cumulative path tracking: recording the route in a hierarchy traversal",
+      "Bill of materials (BOM) explosion: recursive product component lookup",
+      "Fibonacci and mathematical sequences with recursive CTEs",
+      "Performance: recursive CTEs iterate row-by-row — use with care on large data"
+    ],
+    "questions": [
+      {
+        "platform": "HackerRank",
+        "title": "Revising Aggregations - The Count Function",
+        "url": "https://www.hackerrank.com/challenges/revising-aggregations-the-count-function/problem",
+        "difficulty": "Easy"
+      },
+      {
+        "platform": "LeetCode",
+        "title": "Ads Performance",
+        "url": "https://leetcode.com/problems/ads-performance/",
+        "difficulty": "Easy"
+      },
+      {
+        "platform": "LeetCode",
+        "title": "Number of Calls Between Two Persons",
+        "url": "https://leetcode.com/problems/number-of-calls-between-two-persons/",
+        "difficulty": "Medium"
+      },
+      {
+        "platform": "LeetCode",
+        "title": "Group Employees of the Same Salary",
+        "url": "https://leetcode.com/problems/group-employees-of-the-same-salary/",
+        "difficulty": "Medium"
+      },
+      {
+        "platform": "LeetCode",
+        "title": "Popularity Percentage",
+        "url": "https://leetcode.com/problems/popularity-percentage/",
+        "difficulty": "Hard"
+      }
+    ]
+  },
+  {
+    "day": 30,
+    "topic": "CTE vs Subquery: Patterns, Readability, and Optimization",
+    "resource": {
+      "title": "BigQuery Documentation – WITH Clause (CTEs)",
+      "url": "https://cloud.google.com/bigquery/docs/reference/standard-sql/query-syntax#with_clause"
+    },
+    "concepts": [
+      "When to use a CTE vs subquery vs temp table vs view",
+      "CTEs improve readability but may or may not improve performance (engine-dependent)",
+      "Materialized CTEs in PostgreSQL 12+ (WITH MATERIALIZED / NOT MATERIALIZED)",
+      "Snowflake: CTEs are always inlined (not cached)",
+      "BigQuery: subqueries and CTEs behave identically in execution",
+      "Testing strategy: validate each CTE step with standalone SELECT"
+    ],
+    "questions": [
+      {
+        "platform": "LeetCode",
+        "title": "Number of Comments per Post",
+        "url": "https://leetcode.com/problems/number-of-comments-per-post/",
+        "difficulty": "Easy"
+      },
+      {
+        "platform": "LeetCode",
+        "title": "Friendly Movies Streamed Last Month",
+        "url": "https://leetcode.com/problems/friendly-movies-streamed-last-month/",
+        "difficulty": "Easy"
+      },
+      {
+        "platform": "LeetCode",
+        "title": "Leetflex Banned Accounts",
+        "url": "https://leetcode.com/problems/leetflex-banned-accounts/",
+        "difficulty": "Medium"
+      },
+      {
+        "platform": "LeetCode",
+        "title": "Users With Two Purchases Within Seven Days",
+        "url": "https://leetcode.com/problems/users-with-two-purchases-within-seven-days/",
+        "difficulty": "Medium"
+      },
+      {
+        "platform": "LeetCode",
+        "title": "Hopper Company Queries II",
+        "url": "https://leetcode.com/problems/hopper-company-queries-ii/",
+        "difficulty": "Hard"
+      }
+    ]
+  },
+  {
+    "day": 31,
+    "topic": "Window Functions: Intro and ROW_NUMBER()",
+    "resource": {
+      "title": "Mode Analytics – Window Functions Introduction",
+      "url": "https://mode.com/sql-tutorial/sql-window-functions/"
+    },
+    "concepts": [
+      "Window function concept: aggregate WITHOUT collapsing rows",
+      "Syntax: function() OVER (PARTITION BY … ORDER BY …)",
+      "ROW_NUMBER() — unique sequential integer per partition (no ties)",
+      "Window frame clause: ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW",
+      "Difference between ROW_NUMBER, RANK, DENSE_RANK (preview)",
+      "Use case: deduplication — keep row with ROW_NUMBER() = 1 per group"
+    ],
+    "questions": [
+      {
+        "platform": "DataLemur",
+        "title": "User's Third Transaction",
+        "url": "https://datalemur.com/questions/sql-third-transaction",
+        "difficulty": "Easy"
+      },
+      {
+        "platform": "DataLemur",
+        "title": "Laptop vs. Mobile Viewership",
+        "url": "https://datalemur.com/questions/laptop-mobile-viewership",
+        "difficulty": "Easy"
+      },
+      {
+        "platform": "LeetCode",
+        "title": "The Most Recent Three Orders",
+        "url": "https://leetcode.com/problems/the-most-recent-three-orders/",
+        "difficulty": "Medium"
+      },
+      {
+        "platform": "LeetCode",
+        "title": "The Airport With the Most Traffic",
+        "url": "https://leetcode.com/problems/the-airport-with-the-most-traffic/",
+        "difficulty": "Medium"
+      },
+      {
+        "platform": "LeetCode",
+        "title": "The Category of Each Member in the Contest",
+        "url": "https://leetcode.com/problems/the-category-of-each-member-in-the-contest/",
+        "difficulty": "Hard"
+      }
+    ]
+  },
+  {
+    "day": 32,
+    "topic": "RANK() and DENSE_RANK()",
+    "resource": {
+      "title": "DataLemur – SQL Window Functions Tutorial: RANK vs DENSE_RANK",
+      "url": "https://datalemur.com/sql-tutorial/sql-rank-dense-rank-row-number"
+    },
+    "concepts": [
+      "RANK() — same value gets same rank; next rank skips (1, 2, 2, 4)",
+      "DENSE_RANK() — same value gets same rank; no gaps (1, 2, 2, 3)",
+      "ROW_NUMBER vs RANK vs DENSE_RANK — choosing the right one",
+      "Top-N per group pattern: WHERE rank <= N using CTE/subquery wrapper",
+      "Using RANK() for percentile-based bucketing",
+      "Interview trick: DENSE_RANK for 'second highest' is safer than LIMIT/OFFSET"
+    ],
+    "questions": [
+      {
+        "platform": "LeetCode",
+        "title": "Rank Scores",
+        "url": "https://leetcode.com/problems/rank-scores/",
+        "difficulty": "Easy"
+      },
+      {
+        "platform": "LeetCode",
+        "title": "Activity Participants",
+        "url": "https://leetcode.com/problems/activity-participants/",
+        "difficulty": "Easy"
+      },
+      {
+        "platform": "LeetCode",
+        "title": "Winning Candidate",
+        "url": "https://leetcode.com/problems/winning-candidate/",
+        "difficulty": "Medium"
+      },
+      {
+        "platform": "LeetCode",
+        "title": "Product Sales Analysis III",
+        "url": "https://leetcode.com/problems/product-sales-analysis-iii/",
+        "difficulty": "Medium"
+      },
+      {
+        "platform": "DataLemur",
+        "title": "Top 5 Artists",
+        "url": "https://datalemur.com/questions/top-fans-rank",
+        "difficulty": "Hard"
+      }
+    ]
+  },
+  {
+    "day": 33,
+    "topic": "LAG() and LEAD(): Accessing Adjacent Rows",
+    "resource": {
+      "title": "Mode Analytics – Window Functions: LAG and LEAD",
+      "url": "https://mode.com/sql-tutorial/sql-window-functions/"
+    },
+    "concepts": [
+      "LAG(col, n, default) — accesses the row n positions before the current row",
+      "LEAD(col, n, default) — accesses the row n positions after the current row",
+      "Default value (third argument) for when there is no preceding/following row",
+      "Computing period-over-period change: col - LAG(col) OVER (ORDER BY date)",
+      "Detecting streaks and consecutive events using LAG comparison",
+      "LAG/LEAD vs self-JOIN — window function approach is cleaner and faster"
+    ],
+    "questions": [
+      {
+        "platform": "StrataScratch",
+        "title": "Find the Monthly Revenue",
+        "url": "https://platform.stratascratch.com/coding/9897-find-the-monthly-revenue",
+        "difficulty": "Easy"
+      },
+      {
+        "platform": "LeetCode",
+        "title": "Biggest Window Between Visits",
+        "url": "https://leetcode.com/problems/biggest-window-between-visits/",
+        "difficulty": "Easy"
+      },
+      {
+        "platform": "LeetCode",
+        "title": "League Statistics",
+        "url": "https://leetcode.com/problems/league-statistics/",
+        "difficulty": "Medium"
+      },
+      {
+        "platform": "LeetCode",
+        "title": "The Change in Global Rankings",
+        "url": "https://leetcode.com/problems/the-change-in-global-rankings/",
+        "difficulty": "Medium"
+      },
+      {
+        "platform": "LeetCode",
+        "title": "Consecutive Transactions with Increasing Amounts",
+        "url": "https://leetcode.com/problems/consecutive-transactions-with-increasing-amounts/",
+        "difficulty": "Hard"
+      }
+    ]
+  },
+  {
+    "day": 34,
+    "topic": "SUM() OVER and AVG() OVER: Running Aggregations",
+    "resource": {
+      "title": "DataLemur – SQL Window Functions: Running Totals and Moving Averages",
+      "url": "https://datalemur.com/sql-tutorial/sql-running-total"
+    },
+    "concepts": [
+      "SUM(col) OVER (ORDER BY date ROWS UNBOUNDED PRECEDING) — running total",
+      "AVG(col) OVER (ORDER BY date ROWS 6 PRECEDING) — 7-day moving average",
+      "ROWS vs RANGE frame mode — how ties are handled differently",
+      "COUNT() OVER () — counts total rows in partition (no ORDER BY)",
+      "PARTITION BY combined with cumulative SUM: per-group running totals",
+      "Use case: cumulative revenue, daily active users over time"
+    ],
+    "questions": [
+      {
+        "platform": "DataLemur",
+        "title": "Rolling Average Posts",
+        "url": "https://datalemur.com/questions/rolling-average-tweets",
+        "difficulty": "Easy"
+      },
+      {
+        "platform": "DataLemur",
+        "title": "Average Review Ratings",
+        "url": "https://datalemur.com/questions/sql-avg-review-ratings",
+        "difficulty": "Easy"
+      },
+      {
+        "platform": "LeetCode",
+        "title": "Products With Three or More Orders in Two Consecutive Years",
+        "url": "https://leetcode.com/problems/products-with-three-or-more-orders-in-two-consecutive-years/",
+        "difficulty": "Medium"
+      },
+      {
+        "platform": "LeetCode",
+        "title": "Suspicious Bank Accounts",
+        "url": "https://leetcode.com/problems/suspicious-bank-accounts/",
+        "difficulty": "Medium"
+      },
+      {
+        "platform": "DataLemur",
+        "title": "Histogram of Users and Purchases",
+        "url": "https://datalemur.com/questions/histogram-users-purchases",
+        "difficulty": "Hard"
+      }
+    ]
+  },
+  {
+    "day": 35,
+    "topic": "PARTITION BY: Per-Group Window Calculations",
+    "resource": {
+      "title": "PostgreSQL Documentation – Window Functions: PARTITION BY",
+      "url": "https://www.postgresql.org/docs/current/tutorial-window.html"
+    },
+    "concepts": [
+      "PARTITION BY resets the window for each group (like GROUP BY but keeps all rows)",
+      "PARTITION BY + ORDER BY together: rank within groups, running total per group",
+      "Multiple PARTITION BY columns for nested grouping",
+      "No PARTITION BY = entire result set is one window",
+      "Combining window function results with regular GROUP BY using CTE",
+      "Pattern: compare each row's value to its group's aggregate value"
+    ],
+    "questions": [
+      {
+        "platform": "LeetCode",
+        "title": "Grand Slam Titles",
+        "url": "https://leetcode.com/problems/grand-slam-titles/",
+        "difficulty": "Easy"
+      },
+      {
+        "platform": "LeetCode",
+        "title": "Orders With Maximum Quantity Above Average",
+        "url": "https://leetcode.com/problems/orders-with-maximum-quantity-above-average/",
+        "difficulty": "Easy"
+      },
+      {
+        "platform": "LeetCode",
+        "title": "Calculate Salaries",
+        "url": "https://leetcode.com/problems/calculate-salaries/",
+        "difficulty": "Medium"
+      },
+      {
+        "platform": "LeetCode",
+        "title": "Order Two Columns Independently",
+        "url": "https://leetcode.com/problems/order-two-columns-independently/",
+        "difficulty": "Medium"
+      },
+      {
+        "platform": "LeetCode",
+        "title": "Generate the Invoice",
+        "url": "https://leetcode.com/problems/generate-the-invoice/",
+        "difficulty": "Hard"
+      }
+    ]
+  },
+  {
+    "day": 36,
+    "topic": "FIRST_VALUE(), LAST_VALUE(), and NTH_VALUE()",
+    "resource": {
+      "title": "PostgreSQL Documentation – Window Functions Reference: FIRST_VALUE, LAST_VALUE",
+      "url": "https://www.postgresql.org/docs/current/functions-window.html"
+    },
+    "concepts": [
+      "FIRST_VALUE(col) OVER (PARTITION BY … ORDER BY …) — first value in window",
+      "LAST_VALUE() — last value in window frame; frame default often excludes future rows!",
+      "LAST_VALUE frame fix: ROWS BETWEEN UNBOUNDED PRECEDING AND UNBOUNDED FOLLOWING",
+      "NTH_VALUE(col, n) — Nth value in the window frame",
+      "Comparing each row to the first/last in its group for relative analysis",
+      "Using FIRST_VALUE to bring attributes of the first event into each row"
+    ],
+    "questions": [
+      {
+        "platform": "DataLemur",
+        "title": "First Transaction",
+        "url": "https://datalemur.com/questions/sql-first-transaction",
+        "difficulty": "Easy"
+      },
+      {
+        "platform": "LeetCode",
+        "title": "The Most Recent Orders for Each Product",
+        "url": "https://leetcode.com/problems/the-most-recently-ordered-products/",
+        "difficulty": "Easy"
+      },
+      {
+        "platform": "LeetCode",
+        "title": "Number of Trusted Contacts of a Customer",
+        "url": "https://leetcode.com/problems/number-of-trusted-contacts-of-a-customer/",
+        "difficulty": "Medium"
+      },
+      {
+        "platform": "LeetCode",
+        "title": "Calculate the Influence of Each Salesperson",
+        "url": "https://leetcode.com/problems/calculate-the-influence-of-each-salesperson/",
+        "difficulty": "Medium"
+      },
+      {
+        "platform": "LeetCode",
+        "title": "First and Last Call On the Same Day",
+        "url": "https://leetcode.com/problems/first-and-last-call-on-the-same-day/",
+        "difficulty": "Hard"
+      }
+    ]
+  },
+  {
+    "day": 37,
+    "topic": "NTILE(), PERCENT_RANK(), and CUME_DIST()",
+    "resource": {
+      "title": "PostgreSQL Documentation – Window Functions: Ranking and Distribution",
+      "url": "https://www.postgresql.org/docs/current/functions-window.html"
+    },
+    "concepts": [
+      "NTILE(n) — divides rows into n equal buckets, returns bucket number",
+      "PERCENT_RANK() — (rank - 1) / (total rows - 1); ranges from 0.0 to 1.0",
+      "CUME_DIST() — fraction of rows <= current row; ranges from > 0 to 1.0",
+      "Use NTILE for quartile (n=4), decile (n=10), percentile (n=100) analysis",
+      "NTILE with unequal group sizes — rows distributed from first bucket",
+      "Interview use case: flagging top 10% customers by revenue bucket"
+    ],
+    "questions": [
+      {
+        "platform": "LeetCode",
+        "title": "Compute the Rank as a Percentage",
+        "url": "https://leetcode.com/problems/compute-the-rank-as-a-percentage/",
+        "difficulty": "Easy"
+      },
+      {
+        "platform": "LeetCode",
+        "title": "Product Sales Analysis V",
+        "url": "https://leetcode.com/problems/product-sales-analysis-v/",
+        "difficulty": "Easy"
+      },
+      {
+        "platform": "LeetCode",
+        "title": "Product Sales Analysis IV",
+        "url": "https://leetcode.com/problems/product-sales-analysis-iv/",
+        "difficulty": "Medium"
+      },
+      {
+        "platform": "DataLemur",
+        "title": "Median Google Search Frequency",
+        "url": "https://datalemur.com/questions/median-search-freq",
+        "difficulty": "Medium"
+      },
+      {
+        "platform": "DataLemur",
+        "title": "Compressed Mode",
+        "url": "https://datalemur.com/questions/compressed-mode",
+        "difficulty": "Hard"
+      }
+    ]
+  },
+  {
+    "day": 38,
+    "topic": "Moving Averages and Rolling Window Frames",
+    "resource": {
+      "title": "Snowflake Documentation – Window Frame Specification",
+      "url": "https://docs.snowflake.com/en/sql-reference/functions-analytic.html#window-frame-syntax"
+    },
+    "concepts": [
+      "ROWS BETWEEN N PRECEDING AND CURRENT ROW — fixed-size rolling window",
+      "ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW — cumulative/running",
+      "RANGE BETWEEN INTERVAL '7 days' PRECEDING AND CURRENT ROW — time-based window",
+      "ROWS vs RANGE — RANGE uses ORDER BY value for grouping, ROWS uses physical position",
+      "3-day / 7-day / 28-day moving average patterns",
+      "Handling incomplete windows at the start of a time series (NULLs)"
+    ],
+    "questions": [
+      {
+        "platform": "LeetCode",
+        "title": "Find Cutoff Score for Each School",
+        "url": "https://leetcode.com/problems/find-cutoff-score-for-each-school/",
+        "difficulty": "Easy"
+      },
+      {
+        "platform": "LeetCode",
+        "title": "Count the Number of Experiments",
+        "url": "https://leetcode.com/problems/count-the-number-of-experiments/",
+        "difficulty": "Easy"
+      },
+      {
+        "platform": "LeetCode",
+        "title": "Tasks Count in the Weekend",
+        "url": "https://leetcode.com/problems/tasks-count-in-the-weekend/",
+        "difficulty": "Medium"
+      },
+      {
+        "platform": "LeetCode",
+        "title": "Number of Times a Driver Was a Passenger",
+        "url": "https://leetcode.com/problems/number-of-times-a-driver-was-a-passenger/",
+        "difficulty": "Medium"
+      },
+      {
+        "platform": "HackerRank",
+        "title": "SQL Project Planning",
+        "url": "https://www.hackerrank.com/challenges/sql-projects/problem",
+        "difficulty": "Hard"
+      }
+    ]
+  },
+  {
+    "day": 39,
+    "topic": "Complex Window Patterns: Combining LAG + RANK + SUM OVER",
+    "resource": {
+      "title": "DataLemur – Advanced SQL Window Function Patterns",
+      "url": "https://datalemur.com/blog/advanced-sql-window-functions"
+    },
+    "concepts": [
+      "Multi-window query: several window functions with different PARTITION BY in one SELECT",
+      "Using ROW_NUMBER to deduplicate before ranking",
+      "Chaining window functions in CTEs: compute rank in CTE1, filter in outer query",
+      "Delta metrics: (current - LAG) / LAG * 100 for percentage change",
+      "Window function inside CASE WHEN for conditional ranking",
+      "Interview pattern: 'find users who increased spend 3 months in a row'"
+    ],
+    "questions": [
+      {
+        "platform": "LeetCode",
+        "title": "Strong Friendship",
+        "url": "https://leetcode.com/problems/strong-friendship/",
+        "difficulty": "Easy"
+      },
+      {
+        "platform": "LeetCode",
+        "title": "All the Pairs With the Maximum Number of Common Followers",
+        "url": "https://leetcode.com/problems/all-the-pairs-with-the-maximum-number-of-common-followers/",
+        "difficulty": "Easy"
+      },
+      {
+        "platform": "LeetCode",
+        "title": "Accepted Candidates From the Interviews",
+        "url": "https://leetcode.com/problems/accepted-candidates-from-the-interviews/",
+        "difficulty": "Medium"
+      },
+      {
+        "platform": "LeetCode",
+        "title": "Drop Type 1 Orders for Customers With Type 0 Orders",
+        "url": "https://leetcode.com/problems/drop-type-1-orders-for-customers-with-type-0-orders/",
+        "difficulty": "Medium"
+      },
+      {
+        "platform": "LeetCode",
+        "title": "Finding the Topic of Each Post",
+        "url": "https://leetcode.com/problems/finding-the-topic-of-each-post/",
+        "difficulty": "Hard"
+      }
+    ]
+  },
+  {
+    "day": 40,
+    "topic": "Window Functions Master Practice",
+    "resource": {
+      "title": "DataLemur – Window Functions Practice Problems",
+      "url": "https://datalemur.com/sql-tutorial/advanced-sql-tutorial"
+    },
+    "concepts": [
+      "Choosing the right window function for each problem type",
+      "ROW_NUMBER for dedup, RANK for rankings, DENSE_RANK for interview-style 'second highest'",
+      "LAG/LEAD for time-series delta, SUM OVER for running totals, NTILE for buckets",
+      "Using multiple window functions in the same query efficiently",
+      "Debugging window queries: isolate each window function in a CTE",
+      "Performance: window functions vs equivalent self-joins and correlated subqueries"
+    ],
+    "questions": [
+      {
+        "platform": "LeetCode",
+        "title": "The Number of Rich Customers",
+        "url": "https://leetcode.com/problems/the-number-of-rich-customers/",
+        "difficulty": "Easy"
+      },
+      {
+        "platform": "LeetCode",
+        "title": "The Winner University",
+        "url": "https://leetcode.com/problems/the-winner-university/",
+        "difficulty": "Easy"
+      },
+      {
+        "platform": "LeetCode",
+        "title": "Number of Accounts That Did Not Stream",
+        "url": "https://leetcode.com/problems/number-of-accounts-that-did-not-stream/",
+        "difficulty": "Medium"
+      },
+      {
+        "platform": "LeetCode",
+        "title": "Arrange Table by Gender",
+        "url": "https://leetcode.com/problems/arrange-table-by-gender/",
+        "difficulty": "Medium"
+      },
+      {
+        "platform": "DataLemur",
+        "title": "Active User Retention",
+        "url": "https://datalemur.com/questions/user-retention",
+        "difficulty": "Hard"
+      }
+    ]
+  },
+  {
+    "day": 41,
+    "topic": "Top N Per Group: The Most Common Interview Pattern",
+    "resource": {
+      "title": "DataLemur – SQL Top N Per Group Pattern",
+      "url": "https://datalemur.com/blog/sql-top-n-per-group"
+    },
+    "concepts": [
+      "Pattern: ROW_NUMBER() OVER (PARTITION BY group ORDER BY metric DESC) = 1..N",
+      "Handling ties: ROW_NUMBER picks one arbitrarily, RANK keeps all tied rows",
+      "Three implementations: window function CTE, correlated subquery, lateral join",
+      "Top-1 per group: ROW_NUMBER vs MAX() + JOIN — which is cleaner",
+      "Top N across groups simultaneously: single CTE, filter with WHERE rn <= N",
+      "Interview frequency: appears in almost every FAANG SQL round"
+    ],
+    "questions": [
+      {
+        "platform": "DataLemur",
+        "title": "Supercloud Customer",
+        "url": "https://datalemur.com/questions/supercloud-customer",
+        "difficulty": "Easy"
+      },
+      {
+        "platform": "HackerRank",
+        "title": "Top Earners",
+        "url": "https://www.hackerrank.com/challenges/earnings-of-employees/problem",
+        "difficulty": "Easy"
+      },
+      {
+        "platform": "StrataScratch",
+        "title": "Premium vs Freemium",
+        "url": "https://platform.stratascratch.com/coding/10300-premium-vs-freemium",
+        "difficulty": "Medium"
+      },
+      {
+        "platform": "StrataScratch",
+        "title": "Activity Rank",
+        "url": "https://platform.stratascratch.com/coding/10351-activity-rank",
+        "difficulty": "Medium"
+      },
+      {
+        "platform": "DataLemur",
+        "title": "Monthly Merchant Balance",
+        "url": "https://datalemur.com/questions/merchant-balance",
+        "difficulty": "Hard"
+      }
+    ]
+  },
+  {
+    "day": 42,
+    "topic": "PERCENT_RANK, CUME_DIST, and Statistical Distributions",
+    "resource": {
+      "title": "PostgreSQL Documentation – Aggregate Functions: ordered-set aggregates, PERCENTILE_CONT",
+      "url": "https://www.postgresql.org/docs/current/functions-aggregate.html#FUNCTIONS-ORDEREDSET-TABLE"
+    },
+    "concepts": [
+      "PERCENTILE_CONT(0.5) WITHIN GROUP (ORDER BY salary) — continuous median",
+      "PERCENTILE_DISC(0.5) WITHIN GROUP (ORDER BY salary) — discrete median",
+      "MODE() WITHIN GROUP (ORDER BY val) — most frequent value",
+      "CUME_DIST: what percentile is this row in its group",
+      "Statistical outlier detection: rows in the top 5% by CUME_DIST",
+      "Snowflake: APPROX_PERCENTILE for large datasets"
+    ],
+    "questions": [
+      {
+        "platform": "LeetCode",
+        "title": "Sort the Olympic Table",
+        "url": "https://leetcode.com/problems/sort-the-olympic-table/",
+        "difficulty": "Easy"
+      },
+      {
+        "platform": "StrataScratch",
+        "title": "Salaries Differences",
+        "url": "https://platform.stratascratch.com/coding/10308-salaries-differences",
+        "difficulty": "Easy"
+      },
+      {
+        "platform": "StrataScratch",
+        "title": "New Products",
+        "url": "https://platform.stratascratch.com/coding/10318-new-products",
+        "difficulty": "Medium"
+      },
+      {
+        "platform": "LeetCode",
+        "title": "Friend Requests I: Overall Acceptance Rate",
+        "url": "https://leetcode.com/problems/friend-requests-i-overall-acceptance-rate/",
+        "difficulty": "Medium"
+      },
+      {
+        "platform": "DataLemur",
+        "title": "Patient Support Analysis (Part 3)",
+        "url": "https://datalemur.com/questions/patient-support-analysis-3",
+        "difficulty": "Hard"
+      }
+    ]
+  },
+  {
+    "day": 43,
+    "topic": "Conditional Aggregation and PIVOT Patterns",
+    "resource": {
+      "title": "Mode Analytics – SQL Pivoting Rows into Columns",
+      "url": "https://mode.com/sql-tutorial/sql-pivot-table/"
+    },
+    "concepts": [
+      "PIVOT via CASE WHEN in SELECT: SUM(CASE WHEN category='A' THEN amount END) AS a",
+      "Pivot using conditional COUNT: COUNT(CASE WHEN status='active' THEN 1 END)",
+      "Dynamic vs static pivot — static is portable, dynamic requires dynamic SQL",
+      "UNPIVOT: transforming columns into rows (UNION ALL approach or UNPIVOT keyword)",
+      "GROUP BY after CASE to bucket continuous values into categories",
+      "Interview pattern: 'show monthly totals as columns per product'"
+    ],
+    "questions": [
+      {
+        "platform": "LeetCode",
+        "title": "Apples & Oranges",
+        "url": "https://leetcode.com/problems/apples-oranges/",
+        "difficulty": "Easy"
+      },
+      {
+        "platform": "StrataScratch",
+        "title": "Employee and Manager Salaries",
+        "url": "https://platform.stratascratch.com/coding/9894-employee-and-manager-salaries",
+        "difficulty": "Easy"
+      },
+      {
+        "platform": "LeetCode",
+        "title": "Monthly Transactions II",
+        "url": "https://leetcode.com/problems/monthly-transactions-ii/",
+        "difficulty": "Medium"
+      },
+      {
+        "platform": "LeetCode",
+        "title": "Exchange Seats",
+        "url": "https://leetcode.com/problems/exchange-seats/",
+        "difficulty": "Medium"
+      },
+      {
+        "platform": "DataLemur",
+        "title": "Twitter Top 10 Hashtags",
+        "url": "https://datalemur.com/questions/top-hashtags",
+        "difficulty": "Hard"
+      }
+    ]
+  },
+  {
+    "day": 44,
+    "topic": "Gaps and Islands: Finding Contiguous Ranges",
+    "resource": {
+      "title": "DataLemur – SQL Gaps and Islands Problem Pattern",
+      "url": "https://datalemur.com/blog/sql-gaps-and-islands"
+    },
+    "concepts": [
+      "Island: a group of consecutive values with no gaps",
+      "Classic approach: ROW_NUMBER() - value creates a constant group ID within each island",
+      "Alternative: LAG to detect when the previous row is non-consecutive",
+      "Grouping islands: GROUP BY the constant (value - ROW_NUMBER)",
+      "Finding the start and end of each island: MIN and MAX within group",
+      "Date-based gaps: days with no events (calendar CTE + LEFT JOIN IS NULL)"
+    ],
+    "questions": [
+      {
+        "platform": "LeetCode",
+        "title": "Bikes Last Time Used",
+        "url": "https://leetcode.com/problems/bikes-last-time-used/",
+        "difficulty": "Easy"
+      },
+      {
+        "platform": "StrataScratch",
+        "title": "Bikes Last Used",
+        "url": "https://platform.stratascratch.com/coding/10176-bikes-last-used",
+        "difficulty": "Easy"
+      },
+      {
+        "platform": "LeetCode",
+        "title": "Active Users",
+        "url": "https://leetcode.com/problems/active-users/",
+        "difficulty": "Medium"
+      },
+      {
+        "platform": "StrataScratch",
+        "title": "User Activity Rank",
+        "url": "https://platform.stratascratch.com/coding/9926-find-the-rate-of-processed-tickets-for-each-type",
+        "difficulty": "Medium"
+      },
+      {
+        "platform": "DataLemur",
+        "title": "User Session Activity",
+        "url": "https://datalemur.com/questions/user-session-activity",
+        "difficulty": "Hard"
+      }
+    ]
+  },
+  {
+    "day": 45,
+    "topic": "Consecutive Events and Streaks",
+    "resource": {
+      "title": "DataLemur – SQL Consecutive Events Pattern",
+      "url": "https://datalemur.com/blog/sql-streak-problem"
+    },
+    "concepts": [
+      "Streak detection: group consecutive dates with ROW_NUMBER subtraction trick",
+      "Login streak: DATE(login_date) - ROW_NUMBER() OVER (ORDER BY login_date) = constant",
+      "Finding longest streak: MAX(COUNT(*)) within each island group",
+      "3+ consecutive events with same property using LAG/LEAD comparison",
+      "Streak reset: detect when the streak breaks with LAG, assign new group",
+      "Interview frequency: user engagement streaks are a Meta / Airbnb favorite"
+    ],
+    "questions": [
+      {
+        "platform": "LeetCode",
+        "title": "All Valid Triplets That Can Represent a Country",
+        "url": "https://leetcode.com/problems/all-valid-triplets-that-can-represent-a-country/",
+        "difficulty": "Easy"
+      },
+      {
+        "platform": "LeetCode",
+        "title": "Employees With Deductions",
+        "url": "https://leetcode.com/problems/employees-with-deductions/",
+        "difficulty": "Easy"
+      },
+      {
+        "platform": "StrataScratch",
+        "title": "Premium vs Freemium (Streak)",
+        "url": "https://platform.stratascratch.com/coding/10300-premium-vs-freemium",
+        "difficulty": "Medium"
+      },
+      {
+        "platform": "DataLemur",
+        "title": "Tweet Histogram",
+        "url": "https://datalemur.com/questions/sql-histogram-tweets",
+        "difficulty": "Medium"
+      },
+      {
+        "platform": "LeetCode",
+        "title": "Find the Subtasks That Did Not Execute",
+        "url": "https://leetcode.com/problems/find-the-subtasks-that-did-not-execute/",
+        "difficulty": "Hard"
+      }
+    ]
+  },
+  {
+    "day": 46,
+    "topic": "ROLLUP: Hierarchical Subtotals",
+    "resource": {
+      "title": "PostgreSQL Documentation – ROLLUP, CUBE, and GROUPING SETS",
+      "url": "https://www.postgresql.org/docs/current/queries-table-expressions.html#QUERIES-GROUPING-SETS"
+    },
+    "concepts": [
+      "ROLLUP(a, b, c) produces subtotals: (a,b,c), (a,b), (a), () — total",
+      "ROLLUP is a shortcut for a specific hierarchy of GROUPING SETS",
+      "GROUPING() function: returns 1 if the column is aggregated at this level",
+      "GROUPING_ID() for multiple columns — bitmask for the grouping combination",
+      "Replacing NULL subtotal labels: COALESCE(dept, 'All Departments')",
+      "Reporting use case: monthly → quarterly → annual rollup"
+    ],
+    "questions": [
+      {
+        "platform": "HackerRank",
+        "title": "The PADS",
+        "url": "https://www.hackerrank.com/challenges/the-pads/problem",
+        "difficulty": "Easy"
+      },
+      {
+        "platform": "HackerRank",
+        "title": "Weather Observation Station 5",
+        "url": "https://www.hackerrank.com/challenges/weather-observation-station-5/problem",
+        "difficulty": "Easy"
+      },
+      {
+        "platform": "StrataScratch",
+        "title": "Highest Energy Consumption",
+        "url": "https://platform.stratascratch.com/coding/10064-highest-energy-consumption",
+        "difficulty": "Medium"
+      },
+      {
+        "platform": "LeetCode",
+        "title": "Reported Posts II",
+        "url": "https://leetcode.com/problems/reported-posts-ii/",
+        "difficulty": "Medium"
+      },
+      {
+        "platform": "StrataScratch",
+        "title": "Matching Hosts and Guests in a Date Range",
+        "url": "https://platform.stratascratch.com/coding/10078-find-matching-hosts-and-guests-in-a-date-range-based-on-free-nights",
+        "difficulty": "Hard"
+      }
+    ]
+  },
+  {
+    "day": 47,
+    "topic": "CUBE: All Grouping Combinations",
+    "resource": {
+      "title": "Snowflake Documentation – GROUP BY CUBE",
+      "url": "https://docs.snowflake.com/en/sql-reference/constructs/group-by.html#group-by-cube"
+    },
+    "concepts": [
+      "CUBE(a, b, c) produces ALL 2^n combinations of groupings including total",
+      "CUBE vs ROLLUP: CUBE is for symmetric dimensions, ROLLUP for hierarchies",
+      "Use case: cross-tabulation report — subtotals for every dimension combination",
+      "Filtering CUBE output with HAVING or WHERE GROUPING() = 0",
+      "Performance: CUBE is expensive — use GROUPING SETS for targeted subsets",
+      "Practical use: product × region × month sales cube for BI reporting"
+    ],
+    "questions": [
+      {
+        "platform": "HackerRank",
+        "title": "African Cities",
+        "url": "https://www.hackerrank.com/challenges/african-cities/problem",
+        "difficulty": "Easy"
+      },
+      {
+        "platform": "LeetCode",
+        "title": "User Activity for the Past 30 Days II",
+        "url": "https://leetcode.com/problems/user-activity-for-the-past-30-days-ii/",
+        "difficulty": "Easy"
+      },
+      {
+        "platform": "StrataScratch",
+        "title": "Highest Number of Orders",
+        "url": "https://platform.stratascratch.com/coding/10187-days-at-number-1",
+        "difficulty": "Medium"
+      },
+      {
+        "platform": "HackerRank",
+        "title": "Binary Tree Nodes",
+        "url": "https://www.hackerrank.com/challenges/binary-search-tree-1/problem",
+        "difficulty": "Medium"
+      },
+      {
+        "platform": "LeetCode",
+        "title": "Dynamic Unpivoting of a Table",
+        "url": "https://leetcode.com/problems/dynamic-unpivoting-of-a-table/",
+        "difficulty": "Hard"
+      }
+    ]
+  },
+  {
+    "day": 48,
+    "topic": "GROUPING SETS: Targeted Multi-Level Aggregation",
+    "resource": {
+      "title": "BigQuery Documentation – GROUP BY GROUPING SETS",
+      "url": "https://cloud.google.com/bigquery/docs/reference/standard-sql/query-syntax#grouping_sets_clause"
+    },
+    "concepts": [
+      "GROUPING SETS((a,b), (a), ()) — exactly specifies which grouping levels to compute",
+      "More efficient than UNION ALL of multiple GROUP BY queries",
+      "Each set in GROUPING SETS corresponds to one GROUP BY aggregation level",
+      "GROUPING SETS is the generalization: ROLLUP and CUBE are special cases",
+      "Real-world: produce daily + weekly + monthly metrics in a single scan",
+      "NULL in GROUPING SETS output = 'all values for that dimension'"
+    ],
+    "questions": [
+      {
+        "platform": "HackerRank",
+        "title": "Average Population of Each Continent",
+        "url": "https://www.hackerrank.com/challenges/average-population-of-each-continent/problem",
+        "difficulty": "Easy"
+      },
+      {
+        "platform": "StrataScratch",
+        "title": "Revenue Over Time",
+        "url": "https://platform.stratascratch.com/coding/10263-revenue-over-time",
+        "difficulty": "Easy"
+      },
+      {
+        "platform": "LeetCode",
+        "title": "Rectangles Area",
+        "url": "https://leetcode.com/problems/rectangles-area/",
+        "difficulty": "Medium"
+      },
+      {
+        "platform": "HackerRank",
+        "title": "Harry Potter and the Wands",
+        "url": "https://www.hackerrank.com/challenges/harry-potter-and-wands/problem",
+        "difficulty": "Medium"
+      },
+      {
+        "platform": "HackerRank",
+        "title": "Draw the Triangle 2",
+        "url": "https://www.hackerrank.com/challenges/draw-the-triangle-2/problem",
+        "difficulty": "Hard"
+      }
+    ]
+  },
+  {
+    "day": 49,
+    "topic": "Conditional Aggregation: FILTER Clause and Advanced CASE in Agg",
+    "resource": {
+      "title": "PostgreSQL Documentation – Aggregate Functions with FILTER",
+      "url": "https://www.postgresql.org/docs/current/sql-expressions.html#SYNTAX-AGGREGATES"
+    },
+    "concepts": [
+      "FILTER (WHERE condition) — cleaner alternative to CASE WHEN inside aggregate",
+      "COUNT(*) FILTER (WHERE status='active') vs COUNT(CASE WHEN status='active' THEN 1 END)",
+      "Multiple conditional aggregates in one pass over the data",
+      "Pivoting with conditional aggregation: one row per user, one column per event type",
+      "Ratio metrics: COUNT(*) FILTER (WHERE event='click') / COUNT(*)::float",
+      "FILTER availability: standard PostgreSQL; CASE WHEN works across all databases"
+    ],
+    "questions": [
+      {
+        "platform": "DataLemur",
+        "title": "Pharmacy Analytics (Part 1)",
+        "url": "https://datalemur.com/questions/top-profitable-drugs",
+        "difficulty": "Easy"
+      },
+      {
+        "platform": "DataLemur",
+        "title": "Pharmacy Analytics (Part 2)",
+        "url": "https://datalemur.com/questions/non-profitable-drugs",
+        "difficulty": "Easy"
+      },
+      {
+        "platform": "DataLemur",
+        "title": "Second Day Confirmation",
+        "url": "https://datalemur.com/questions/second-day-confirmation",
+        "difficulty": "Medium"
+      },
+      {
+        "platform": "StrataScratch",
+        "title": "Lyft Driver Wages",
+        "url": "https://platform.stratascratch.com/coding/2006-lyft-driver-wages",
+        "difficulty": "Medium"
+      },
+      {
+        "platform": "LeetCode",
+        "title": "Number of Seniors and Juniors to Join the Company II",
+        "url": "https://leetcode.com/problems/the-number-of-seniors-and-juniors-to-join-the-company-ii/",
+        "difficulty": "Hard"
+      }
+    ]
+  },
+  {
+    "day": 50,
+    "topic": "Complex Multi-Dimensional Aggregations and Reporting Queries",
+    "resource": {
+      "title": "Snowflake Documentation – Aggregate and Window Functions for Analytics",
+      "url": "https://docs.snowflake.com/en/user-guide/querying-window-functions.html"
+    },
+    "concepts": [
+      "Layering multiple aggregation levels in a single query using CTEs",
+      "Star schema query: JOIN fact + dimension tables, GROUP BY dimension attributes",
+      "Sparse vs dense aggregation — handling missing dimension combinations",
+      "Pre-aggregation vs in-query aggregation — materialized views in Snowflake/BigQuery",
+      "Combining ROLLUP with conditional aggregation for summary + detail in one query",
+      "Interview pattern: 'write a query for an executive dashboard'"
+    ],
+    "questions": [
+      {
+        "platform": "DataLemur",
+        "title": "Pharmacy Analytics (Part 3)",
+        "url": "https://datalemur.com/questions/total-drugs-manufactured",
+        "difficulty": "Easy"
+      },
+      {
+        "platform": "StrataScratch",
+        "title": "Find the Rate of Processed Tickets",
+        "url": "https://platform.stratascratch.com/coding/9924-find-the-rate-of-processed-tickets-for-each-type",
+        "difficulty": "Easy"
+      },
+      {
+        "platform": "HackerRank",
+        "title": "Type of Triangle",
+        "url": "https://www.hackerrank.com/challenges/what-type-of-triangle/problem",
+        "difficulty": "Easy"
+      },
+      {
+        "platform": "StrataScratch",
+        "title": "Top 3 Wineries in the World",
+        "url": "https://platform.stratascratch.com/coding/10035-top-3-wineries-in-the-world",
+        "difficulty": "Medium"
+      },
+      {
+        "platform": "HackerRank",
+        "title": "Revising the Select Query I",
+        "url": "https://www.hackerrank.com/challenges/revising-the-select-query/problem",
+        "difficulty": "Easy"
+      }
+    ]
+  },
+  {
+    "day": 51,
+    "topic": "Interview Pattern: Top N Per Group with Ties",
+    "resource": {
+      "title": "DataLemur – SQL Interview Patterns: Top N with Ties",
+      "url": "https://datalemur.com/blog/sql-interview-questions"
+    },
+    "concepts": [
+      "Top N keeping ties: use RANK() or DENSE_RANK() instead of ROW_NUMBER()",
+      "Top 1 per group: ROW_NUMBER vs MAX + HAVING — which handles ties differently",
+      "Pagination: RANK() for stable page content, ROW_NUMBER() for strict pagination",
+      "Top N per group across multiple dimensions: RANK() OVER (PARTITION BY a, b)",
+      "Tie-breaking: add secondary ORDER BY column for deterministic ROW_NUMBER",
+      "Anti-pattern: correlated subquery for top N is O(n*log n) per group — use window function"
+    ],
+    "questions": [
+      {
+        "platform": "DataLemur",
+        "title": "Highest-Grossing Items",
+        "url": "https://datalemur.com/questions/sql-highest-grossing",
+        "difficulty": "Easy"
+      },
+      {
+        "platform": "HackerRank",
+        "title": "Revising the Select Query II",
+        "url": "https://www.hackerrank.com/challenges/revising-the-select-query-2/problem",
+        "difficulty": "Easy"
+      },
+      {
+        "platform": "HackerRank",
+        "title": "The Report",
+        "url": "https://www.hackerrank.com/challenges/the-report/problem",
+        "difficulty": "Medium"
+      },
+      {
+        "platform": "HackerRank",
+        "title": "Select All",
+        "url": "https://www.hackerrank.com/challenges/select-all-sql/problem",
+        "difficulty": "Easy"
+      },
+      {
+        "platform": "HackerRank",
+        "title": "Select By ID",
+        "url": "https://www.hackerrank.com/challenges/select-by-id/problem",
+        "difficulty": "Easy"
+      }
+    ]
+  },
+  {
+    "day": 52,
+    "topic": "Interview Pattern: Running Totals and Cumulative Metrics",
+    "resource": {
+      "title": "DataLemur – SQL Running Total Tutorial",
+      "url": "https://datalemur.com/sql-tutorial/sql-running-total"
+    },
+    "concepts": [
+      "Cumulative sum: SUM(revenue) OVER (ORDER BY date ROWS UNBOUNDED PRECEDING)",
+      "Cumulative distinct users: harder — use COUNT(DISTINCT) workaround via CTE",
+      "Running average vs simple average — when the business wants each",
+      "Running total resetting each period: PARTITION BY YEAR(date) ORDER BY date",
+      "Waterfall chart data: positive/negative contributions to a running total",
+      "Interview tip: clarify 'cumulative' — cumulative from day 1 or within month?"
+    ],
+    "questions": [
+      {
+        "platform": "DataLemur",
+        "title": "Cumulative Purchases by Product Type",
+        "url": "https://datalemur.com/questions/sql-cumulative-purchases",
+        "difficulty": "Easy"
+      },
+      {
+        "platform": "HackerRank",
+        "title": "New Companies",
+        "url": "https://www.hackerrank.com/challenges/the-company/problem",
+        "difficulty": "Easy"
+      },
+      {
+        "platform": "HackerRank",
+        "title": "Challenges",
+        "url": "https://www.hackerrank.com/challenges/challenges/problem",
+        "difficulty": "Medium"
+      },
+      {
+        "platform": "HackerRank",
+        "title": "Japanese Cities' Attributes",
+        "url": "https://www.hackerrank.com/challenges/japanese-cities-attributes/problem",
+        "difficulty": "Easy"
+      },
+      {
+        "platform": "HackerRank",
+        "title": "Japanese Cities' Names",
+        "url": "https://www.hackerrank.com/challenges/japanese-cities-name/problem",
+        "difficulty": "Easy"
+      }
+    ]
+  },
+  {
+    "day": 53,
+    "topic": "Interview Pattern: User Retention and Cohort Analysis",
+    "resource": {
+      "title": "Mode Analytics – Cohort Analysis in SQL",
+      "url": "https://mode.com/sql-tutorial/sql-cohort-analysis/"
+    },
+    "concepts": [
+      "Day-1 retention: % of users who return the day after signup",
+      "N-day retention formula: COUNT(DISTINCT user_id at day N) / COUNT(DISTINCT new users)",
+      "Cohort definition: group users by signup week/month using DATE_TRUNC",
+      "Retention matrix: rows = cohort, columns = week 0, week 1, week 2 …",
+      "SELF JOIN approach: join activity table to itself with date difference",
+      "Window function approach: LAG to find previous login, GROUP BY cohort + period"
+    ],
+    "questions": [
+      {
+        "platform": "HackerRank",
+        "title": "The Blunder",
+        "url": "https://www.hackerrank.com/challenges/the-blunder/problem",
+        "difficulty": "Easy"
+      },
+      {
+        "platform": "DataLemur",
+        "title": "Cities With Completed Trades",
+        "url": "https://datalemur.com/questions/completed-trades",
+        "difficulty": "Easy"
+      },
+      {
+        "platform": "StrataScratch",
+        "title": "User Feature Experimentation",
+        "url": "https://platform.stratascratch.com/coding/10292-user-feature-experimentation",
+        "difficulty": "Medium"
+      },
+      {
+        "platform": "HackerRank",
+        "title": "Ollivander's Inventory",
+        "url": "https://www.hackerrank.com/challenges/harry-potter-and-wands/problem",
+        "difficulty": "Medium"
+      },
+      {
+        "platform": "DataLemur",
+        "title": "Compressed Mean",
+        "url": "https://datalemur.com/questions/mean-compressed-distribution",
+        "difficulty": "Easy"
+      }
+    ]
+  },
+  {
+    "day": 54,
+    "topic": "Interview Pattern: Funnel Analysis and Conversion Rates",
+    "resource": {
+      "title": "DataLemur – Funnel Analysis SQL Tutorial",
+      "url": "https://datalemur.com/blog/sql-funnel-analysis"
+    },
+    "concepts": [
+      "Funnel: count users at each stage — page_view → signup → purchase",
+      "Step completion: for each user, did they reach step N given they reached step N-1?",
+      "Ordered funnel: user must complete steps in sequence — use LEAD/LAG with timestamps",
+      "Unordered funnel: user must complete all steps regardless of order",
+      "Conversion rate: COUNT(reached step N) / COUNT(reached step 1) * 100",
+      "Drop-off analysis: which step has highest abandonment"
+    ],
+    "questions": [
+      {
+        "platform": "StrataScratch",
+        "title": "Find the Number of Employees",
+        "url": "https://platform.stratascratch.com/coding/9782-find-the-number-of-employees",
+        "difficulty": "Easy"
+      },
+      {
+        "platform": "LeetCode",
+        "title": "Immediate Food Delivery I",
+        "url": "https://leetcode.com/problems/immediate-food-delivery-i/",
+        "difficulty": "Easy"
+      },
+      {
+        "platform": "StrataScratch",
+        "title": "Order Details",
+        "url": "https://platform.stratascratch.com/coding/9913-order-details",
+        "difficulty": "Easy"
+      },
+      {
+        "platform": "DataLemur",
+        "title": "Follow-Up Airpod Percentage",
+        "url": "https://datalemur.com/questions/follow-up-airpod-percentage",
+        "difficulty": "Medium"
+      },
+      {
+        "platform": "StrataScratch",
+        "title": "Count the Number of Movies Per Director",
+        "url": "https://platform.stratascratch.com/coding/10168-count-the-number-of-movies-each-director-has-in-the-respective-genre",
+        "difficulty": "Easy"
+      }
+    ]
+  },
+  {
+    "day": 55,
+    "topic": "Interview Pattern: Period-over-Period Analysis and Growth Rates",
+    "resource": {
+      "title": "DataLemur – SQL Window Functions: Period-over-Period Analysis",
+      "url": "https://datalemur.com/blog/sql-year-over-year-growth"
+    },
+    "concepts": [
+      "Month-over-month growth: (current - prev) / prev * 100 using LAG(col, 1)",
+      "Year-over-year growth: LAG(col, 12) OVER (PARTITION BY product ORDER BY month)",
+      "Same period last year: DATE_TRUNC('month', date) - INTERVAL '1 year'",
+      "Cohort-level growth vs absolute growth — which metric the business wants",
+      "Missing periods: use LEFT JOIN with calendar CTE to fill 0s for missing months",
+      "Alert pattern: flag rows where growth < -20% as anomalies"
+    ],
+    "questions": [
+      {
+        "platform": "LeetCode",
+        "title": "Count Salary Categories",
+        "url": "https://leetcode.com/problems/count-salary-categories/",
+        "difficulty": "Medium"
+      },
+      {
+        "platform": "DataLemur",
+        "title": "Retweet Frequency",
+        "url": "https://datalemur.com/questions/retweet-frequency",
+        "difficulty": "Medium"
+      },
+      {
+        "platform": "LeetCode",
+        "title": "Page Recommendations II",
+        "url": "https://leetcode.com/problems/page-recommendations-ii/",
+        "difficulty": "Hard"
+      },
+      {
+        "platform": "LeetCode",
+        "title": "Last Person to Fit in the Bus",
+        "url": "https://leetcode.com/problems/last-person-to-fit-in-the-bus/",
+        "difficulty": "Medium"
+      },
+      {
+        "platform": "HackerRank",
+        "title": "Interviews",
+        "url": "https://www.hackerrank.com/challenges/interviews/problem",
+        "difficulty": "Hard"
+      }
+    ]
+  },
+  {
+    "day": 56,
+    "topic": "Hard LeetCode SQL Marathon: Classic Hard Problems",
+    "resource": {
+      "title": "LeetCode – Hard SQL Problems List",
+      "url": "https://leetcode.com/problemset/database/?difficulty=HARD"
+    },
+    "concepts": [
+      "Approach: read problem → identify the aggregation level → identify the join pattern → check edge cases",
+      "Hard SQL patterns: gaps/islands, recursive hierarchy, multi-level window aggregation",
+      "Edge cases that break easy solutions: NULLs, ties, empty groups, single-row tables",
+      "Time-boxing technique: if stuck for 10 minutes, write the simplest correct solution first",
+      "Verify with small examples before writing the final query",
+      "Comment your query: label each CTE's purpose for clarity during interviews"
+    ],
+    "questions": [
+      {
+        "platform": "HackerRank",
+        "title": "The Company",
+        "url": "https://www.hackerrank.com/challenges/the-company/problem",
+        "difficulty": "Medium"
+      },
+      {
+        "platform": "HackerRank",
+        "title": "Occupations",
+        "url": "https://www.hackerrank.com/challenges/occupations/problem",
+        "difficulty": "Medium"
+      },
+      {
+        "platform": "DataLemur",
+        "title": "Odd and Even Measurements",
+        "url": "https://datalemur.com/questions/odd-even-measurements",
+        "difficulty": "Medium"
+      },
+      {
+        "platform": "DataLemur",
+        "title": "Signup Confirmation Rate",
+        "url": "https://datalemur.com/questions/signup-confirmation-rate",
+        "difficulty": "Medium"
+      },
+      {
+        "platform": "LeetCode",
+        "title": "Status of Flight Tickets",
+        "url": "https://leetcode.com/problems/status-of-flight-tickets/",
+        "difficulty": "Hard"
+      }
+    ]
+  },
+  {
+    "day": 57,
+    "topic": "Hard DataLemur Marathon: Real Company SQL Problems",
+    "resource": {
+      "title": "DataLemur – Hard SQL Interview Questions",
+      "url": "https://datalemur.com/questions?difficulty=Hard"
+    },
+    "concepts": [
+      "Amazon, Meta, Uber, Airbnb, Google SQL interview problem patterns",
+      "Real-world data modeling: events table with user_id, timestamp, event_type",
+      "Window function patterns that appear repeatedly: first purchase, last login, nth event",
+      "Data quality issues in interview problems: duplicates, NULLs, out-of-order events",
+      "Communicating your query approach before writing (think aloud)",
+      "How to handle ambiguous requirements: ask clarifying questions"
+    ],
+    "questions": [
+      {
+        "platform": "DataLemur",
+        "title": "Bad Delivery Rate",
+        "url": "https://datalemur.com/questions/bad-delivery-rate",
+        "difficulty": "Hard"
+      },
+      {
+        "platform": "DataLemur",
+        "title": "Amazon Best Sellers",
+        "url": "https://datalemur.com/questions/amazon-best-sellers",
+        "difficulty": "Hard"
+      },
+      {
+        "platform": "DataLemur",
+        "title": "Advertiser Status",
+        "url": "https://datalemur.com/questions/advertiser-status",
+        "difficulty": "Hard"
+      },
+      {
+        "platform": "DataLemur",
+        "title": "Consulting Bench Time",
+        "url": "https://datalemur.com/questions/consulting-bench-time",
+        "difficulty": "Hard"
+      },
+      {
+        "platform": "StrataScratch",
+        "title": "Most Profitable Companies",
+        "url": "https://platform.stratascratch.com/coding/10047-most-profitable-companies",
+        "difficulty": "Medium"
+      }
+    ]
+  },
+  {
+    "day": 58,
+    "topic": "Real Business Intelligence Scenarios",
+    "resource": {
+      "title": "StrataScratch – Real Company SQL Interview Problems",
+      "url": "https://platform.stratascratch.com/coding?is_sample_solution_available=true&filters=eyJkaWZmaWN1bHR5IjpbM119"
+    },
+    "concepts": [
+      "DAU / WAU / MAU: Daily, Weekly, Monthly Active Users computation",
+      "Stickiness ratio: DAU / MAU — cohort health metric",
+      "ARPU (Average Revenue Per User): SUM(revenue) / COUNT(DISTINCT user_id)",
+      "LTV proxy in SQL: sum of purchases per cohort over N periods",
+      "Churn rate: users active last period but NOT active this period",
+      "A/B test analysis in SQL: event counts, conversion rates, t-test approximation"
+    ],
+    "questions": [
+      {
+        "platform": "HackerRank",
+        "title": "Weather Observation Station 15",
+        "url": "https://www.hackerrank.com/challenges/weather-observation-station-15/problem",
+        "difficulty": "Easy"
+      },
+      {
+        "platform": "StrataScratch",
+        "title": "Finding Updated Records",
+        "url": "https://platform.stratascratch.com/coding/10299-finding-updated-records",
+        "difficulty": "Medium"
+      },
+      {
+        "platform": "HackerRank",
+        "title": "Contest Leaderboard",
+        "url": "https://www.hackerrank.com/challenges/contest-leaderboard/problem",
+        "difficulty": "Medium"
+      },
+      {
+        "platform": "StrataScratch",
+        "title": "New vs Returning Customers",
+        "url": "https://platform.stratascratch.com/coding/9571-find-the-percentage-of-shipable-orders",
+        "difficulty": "Medium"
+      },
+      {
+        "platform": "StrataScratch",
+        "title": "Largest Olympics",
+        "url": "https://platform.stratascratch.com/coding/10015-largest-olympics",
+        "difficulty": "Medium"
+      }
+    ]
+  },
+  {
+    "day": 59,
+    "topic": "Mixed Hard Problems: Simulate Full Interview Round",
+    "resource": {
+      "title": "DataLemur – SQL Interview Questions by Company",
+      "url": "https://datalemur.com/questions"
+    },
+    "concepts": [
+      "Full interview simulation: solve 2 medium + 1 hard in 45 minutes",
+      "Reading the problem carefully: what is the unit of output? one row per user? per date?",
+      "Checking edge cases before submitting: what if a user has no rows? Zero revenue?",
+      "Refactoring for readability: name CTEs clearly, alias columns meaningfully",
+      "Optimizing for Snowflake/BigQuery: avoid SELECT *, push filters early, avoid UDFs",
+      "Reviewing your solution: does it handle NULLs, duplicates, empty inputs?"
+    ],
+    "questions": [
+      {
+        "platform": "StrataScratch",
+        "title": "Popularity of Hack",
+        "url": "https://platform.stratascratch.com/coding/10061-popularity-of-hack",
+        "difficulty": "Medium"
+      },
+      {
+        "platform": "StrataScratch",
+        "title": "Find the Rate of Activated Accounts by State",
+        "url": "https://platform.stratascratch.com/coding/10142-find-the-rate-of-activated-accounts-by-state",
+        "difficulty": "Medium"
+      },
+      {
+        "platform": "LeetCode",
+        "title": "Tournament Winners",
+        "url": "https://leetcode.com/problems/tournament-winners/",
+        "difficulty": "Hard"
+      },
+      {
+        "platform": "LeetCode",
+        "title": "The Number of Seniors and Juniors to Join the Company II",
+        "url": "https://leetcode.com/problems/the-number-of-seniors-and-juniors-to-join-the-company-ii/",
+        "difficulty": "Hard"
+      },
+      {
+        "platform": "LeetCode",
+        "title": "Department Top Three Salaries",
+        "url": "https://leetcode.com/problems/department-top-three-salaries/",
+        "difficulty": "Hard"
+      }
+    ]
+  },
+  {
+    "day": 60,
+    "topic": "Day 60 Mock Interview: Full Interview Simulation",
+    "resource": {
+      "title": "DataLemur – SQL Mock Interview Questions",
+      "url": "https://datalemur.com/sql-interview-questions"
+    },
+    "concepts": [
+      "Mock interview format: 3 SQL questions in 45 minutes, think aloud",
+      "Question 1 (Warm-up): aggregation + window function, 10 min",
+      "Question 2 (Core): business metric like retention, funnel, or top-N, 20 min",
+      "Question 3 (Hard): gaps/islands, recursive, or multi-CTE, 15 min",
+      "After finishing: explain your query line by line to the interviewer",
+      "Confidence check: you have solved 300 SQL problems — you are ready"
+    ],
+    "questions": [
+      {
+        "platform": "DataLemur",
+        "title": "LinkedIn Power Creators (Part 1)",
+        "url": "https://datalemur.com/questions/linkedin-power-creators",
+        "difficulty": "Easy"
+      },
+      {
+        "platform": "LeetCode",
+        "title": "Trips and Users",
+        "url": "https://leetcode.com/problems/trips-and-users/",
+        "difficulty": "Hard"
+      },
+      {
+        "platform": "LeetCode",
+        "title": "Human Traffic of Stadium",
+        "url": "https://leetcode.com/problems/human-traffic-of-stadium/",
+        "difficulty": "Hard"
+      },
+      {
+        "platform": "LeetCode",
+        "title": "The First Day of the Maximum Recorded Degree in Each City",
+        "url": "https://leetcode.com/problems/the-first-day-of-the-maximum-recorded-degree-in-each-city/",
+        "difficulty": "Medium"
+      },
+      {
+        "platform": "StrataScratch",
+        "title": "Number of Violations",
+        "url": "https://platform.stratascratch.com/coding/10156-number-of-violations",
+        "difficulty": "Medium"
+      }
+    ]
+  }
+]

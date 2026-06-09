@@ -1,0 +1,527 @@
+[
+  {
+    "day": 1,
+    "topic": "What is Data Engineering — Batch, Streaming, Lake, Warehouse, Lakehouse",
+    "resource": {
+      "title": "What is Data Engineering? — Databricks Glossary",
+      "url": "https://www.databricks.com/glossary/data-engineering"
+    },
+    "concepts": [
+      "Data Engineering: building systems that move, store, and transform data reliably at scale",
+      "Producers: systems that generate data (apps, IoT devices, databases, APIs)",
+      "Consumers: systems that use data (analysts, ML models, dashboards, downstream apps)",
+      "Batch processing: process a fixed chunk of data on a schedule (hourly, daily)",
+      "Stream processing: process data continuously in real-time as events arrive",
+      "Data Warehouse: structured, schema-enforced, optimized for SQL analytics (Snowflake, BigQuery, Redshift)",
+      "Data Lake: raw data in any format at any scale stored cheaply in object storage (S3, ADLS, GCS)",
+      "Lakehouse: combines Data Lake storage cost with Data Warehouse reliability and query performance",
+      "ETL (Extract → Transform → Load): transform data before loading — traditional approach",
+      "ELT (Extract → Load → Transform): load raw data first, transform using warehouse compute — modern approach"
+    ],
+    "architecture_tasks": [
+      "Draw a batch pipeline end-to-end: Source DB → Extract → Transform → Load → Data Warehouse. Label each arrow with what data looks like at that step.",
+      "Draw a streaming pipeline end-to-end: Event Source → Kafka → Stream Processor → Sink. Label what happens at each stage.",
+      "Sketch the difference between a Data Lake and a Data Warehouse side-by-side. Label: data format, schema enforcement, cost, query speed, who uses it.",
+      "Draw an ETL flow and an ELT flow for the same use case (daily sales data). Highlight where transformation happens in each.",
+      "Draw a Lakehouse architecture showing: raw zone, curated zone, analytics layer, and which tools sit at each layer."
+    ],
+    "interview_questions": [
+      "What is the difference between a Data Lake and a Data Warehouse? When would a company use each?",
+      "Why would a company choose ELT over ETL? What does using warehouse compute for transformation assume?",
+      "What is a Lakehouse and what problem does it solve that neither a Data Lake nor Data Warehouse could solve alone?",
+      "What is the difference between batch and stream processing? Give a real-world example where you would choose each.",
+      "Explain what a Data Engineer does day-to-day at a company like Uber or Airbnb. How is it different from a Data Scientist or a Software Engineer?"
+    ],
+    "design_exercise": "Design a simple batch pipeline for a retail company that collects daily sales transactions from a PostgreSQL production database and loads them into a data warehouse for analyst reporting. Draw the architecture, name every component, explain why you chose batch over streaming for this use case, and identify one failure mode."
+  },
+  {
+    "day": 2,
+    "topic": "Data Warehouse Design — Star Schema, OLAP vs OLTP, Columnar Storage",
+    "resource": {
+      "title": "Designing a Modern Cloud Data Warehouse — Snowflake Documentation",
+      "url": "https://docs.snowflake.com/en/user-guide/intro-key-concepts"
+    },
+    "concepts": [
+      "OLTP (Online Transaction Processing): write-heavy, normalized, low-latency row lookups — source of truth systems",
+      "OLAP (Online Analytical Processing): read-heavy, denormalized, aggregate queries across millions of rows",
+      "Star Schema: one central fact table surrounded by denormalized dimension tables — simple, fast queries",
+      "Snowflake Schema: fact table with normalized dimension tables that have sub-dimensions — saves storage, slower joins",
+      "One Big Table (OBT): fully denormalized single table — fastest reads, expensive to maintain and update",
+      "Fact table: stores measurable, numeric business events (orders, clicks, payments) — grows continuously",
+      "Dimension table: stores descriptive context for facts (customer, product, date, location) — changes slowly",
+      "Slowly Changing Dimension (SCD): how you track changes in dimension data over time (Type 1: overwrite, Type 2: new row)",
+      "Columnar storage: data stored column-by-column instead of row-by-row — dramatically faster analytics scans",
+      "Partitioning and clustering: organize table data by date or key columns to reduce scan scope"
+    ],
+    "architecture_tasks": [
+      "Design a Star Schema for an e-commerce company. Identify 1 fact table (orders) and at least 4 dimension tables. Label primary keys and foreign keys.",
+      "Draw a Snowflake Schema for the same e-commerce dataset by normalizing the product and location dimensions. Note what changed vs the Star Schema.",
+      "Sketch how columnar storage differs from row-based storage for a 5-column, 4-row table. Show which bytes are read for a query that sums only the revenue column.",
+      "Design an SCD Type 2 product dimension table that can track product price changes over time. Include effective_date, end_date, and is_current columns.",
+      "Design a date dimension table with at least 10 useful columns that analysts would use in GROUP BY and WHERE clauses."
+    ],
+    "interview_questions": [
+      "What is the difference between OLTP and OLAP? Why can you not run analytics queries directly on a production OLTP database at scale?",
+      "When would you choose a Star Schema over a Snowflake Schema? What is the main tradeoff between them?",
+      "What is a Slowly Changing Dimension? Describe the difference between SCD Type 1 and SCD Type 2 with an example.",
+      "Why does columnar storage give better query performance for analytics workloads? What does it sacrifice compared to row-based storage?",
+      "You have a fact table with 10 billion rows. An analyst query scanning the entire table runs for 45 minutes. Name two architectural strategies to reduce that query time."
+    ],
+    "design_exercise": "Design a data warehouse schema for a ride-sharing company like Uber. Analysts need to answer: total rides per city per day, average driver rating per month, revenue per customer segment, and peak hour analysis per region. Design the fact and dimension tables in a Star Schema. Label all keys. Identify which columns you would partition or cluster on and explain why."
+  },
+  {
+    "day": 3,
+    "topic": "Lakehouse Architecture — Delta Lake, ACID Transactions, and Medallion Layers",
+    "resource": {
+      "title": "Delta Lake — Introduction and Getting Started",
+      "url": "https://docs.delta.io/latest/delta-intro.html"
+    },
+    "concepts": [
+      "Why Data Lakes became data swamps: no ACID, no schema enforcement, no versioning — files accumulate, trust collapses",
+      "Delta Lake: open-source storage layer that adds ACID transactions, schema enforcement, and versioning to object storage",
+      "ACID: Atomicity (all or nothing), Consistency (valid state always), Isolation (concurrent writes don't interfere), Durability (committed writes survive failures)",
+      "Transaction log (_delta_log): JSON files recording every write operation — the source of truth for Delta table state",
+      "Time Travel: query any historical version of a table using VERSION AS OF or TIMESTAMP AS OF — enables auditing and rollback",
+      "Schema enforcement: Delta rejects writes that do not match the table schema — prevents schema drift",
+      "Schema evolution: controlled changes to the table schema using ALTER TABLE — add columns, rename, change types",
+      "MERGE INTO (Upsert): atomically update existing rows and insert new rows in one operation",
+      "Medallion Architecture: Bronze (raw ingest) → Silver (cleaned, validated) → Gold (aggregated, business-ready)",
+      "Apache Iceberg and Apache Hudi: alternative open table formats with similar ACID capabilities to Delta Lake"
+    ],
+    "architecture_tasks": [
+      "Draw the Medallion Architecture for an e-commerce platform. Label what data looks like at Bronze (raw JSON), Silver (cleaned Parquet), and Gold (aggregated Delta). Include at least one transformation between each layer.",
+      "Sketch how Delta Lake's _delta_log records a sequence of 3 write operations. Show how Time Travel uses the log to reconstruct an older table version.",
+      "Draw a MERGE INTO flow for a CDC use case: incoming change events (INSERT, UPDATE, DELETE) merged into a Delta Silver table. Show which rows are updated vs inserted.",
+      "Compare Delta Lake, Apache Iceberg, and Apache Hudi in a table with columns: ACID support, time travel, schema evolution, ecosystem fit, primary users.",
+      "Design a Bronze → Silver pipeline for raw clickstream JSON events. Show: input schema, data quality checks applied, output schema, and what gets rejected to a quarantine table."
+    ],
+    "interview_questions": [
+      "Why did Data Lakes fail in many organizations and how does Delta Lake solve the core problems?",
+      "Explain how Delta Lake achieves ACID transactions on top of S3. S3 is not a transactional system — what mechanism does Delta use?",
+      "What is the Medallion Architecture? What happens at each layer and who consumes data at each layer?",
+      "What is Time Travel in Delta Lake and what real-world problems does it solve? Give two concrete use cases.",
+      "What is the difference between schema enforcement and schema evolution in Delta Lake? When would you use each?"
+    ],
+    "design_exercise": "A data engineering team is migrating from a plain S3 data lake (Parquet files, no table format) to a Delta Lake Lakehouse. Design the Medallion Architecture for their streaming e-commerce events pipeline. Describe the data at each layer, what transformations occur between layers, how you handle schema changes from upstream, and why Delta Lake is better than plain Parquet for their use case."
+  },
+  {
+    "day": 4,
+    "topic": "Data Ingestion — Batch Sources, Incremental Loads, and Idempotency",
+    "resource": {
+      "title": "AWS Database Migration Service — Getting Started Guide",
+      "url": "https://docs.aws.amazon.com/dms/latest/userguide/Welcome.html"
+    },
+    "concepts": [
+      "Ingestion sources: relational databases (MySQL, PostgreSQL), REST APIs, flat files (CSV, JSON, Parquet), SaaS platforms (Salesforce, Stripe)",
+      "Full load: copy the entire source table on every pipeline run — simple but expensive at scale",
+      "Incremental load: copy only rows changed since the last run — efficient but requires a change detection mechanism",
+      "High-watermark pattern: track the max value of updated_at from the last run, query only newer rows — simple but misses deletes",
+      "Idempotent pipeline: running the same pipeline twice produces identical results — critical for safe retries and backfills",
+      "INSERT OVERWRITE partition: overwrite only the target date partition instead of appending — naturally idempotent",
+      "Landing zone / raw zone: the first destination where data lands before any transformation — preserve original fidelity",
+      "Staging table: intermediate table used during ingestion before committing to the final table — enables atomic swaps",
+      "API pagination: REST APIs return paged results — handle cursors, offset/limit, or next page tokens",
+      "Backfill: re-ingesting historical data for a date range — needed after fixing bugs or adding new pipelines"
+    ],
+    "architecture_tasks": [
+      "Draw a full load pipeline from PostgreSQL to S3: source → JDBC extract → raw Parquet on S3 → Delta Bronze. Label what runs daily at 1am.",
+      "Draw an incremental load pipeline using a high-watermark timestamp column. Show: last_watermark stored, WHERE clause applied, new watermark saved after success.",
+      "Design a file-based ingestion pipeline: CSV files arrive in an S3 landing bucket → event triggers Lambda → processed into Delta Bronze.",
+      "Design an API ingestion pipeline for a paginated REST API returning 1,000 records per page across 10,000 pages. How do you handle failures mid-pagination?",
+      "Build a comparison table of full load vs incremental load across: execution time, storage cost, complexity, risk of duplicates, handles deletes."
+    ],
+    "interview_questions": [
+      "What is the difference between a full load and an incremental load? When would you choose each strategy?",
+      "How would you implement incremental ingestion from a MySQL database table that has an updated_at column but no delete tracking?",
+      "What is idempotency in data pipelines and why is it critical? How do you make an append pipeline idempotent?",
+      "Your API ingestion pipeline fails at page 4,000 out of 10,000 pages. How do you recover without reprocessing the first 4,000 pages or producing duplicates?",
+      "What are the limitations of the high-watermark pattern for incremental ingestion? What does it miss?"
+    ],
+    "design_exercise": "Design a batch ingestion pipeline that pulls order data from a PostgreSQL production database every hour and stores it in S3 as partitioned Parquet files. The orders table has 500M existing rows and grows by 100K rows per hour. Define: the incremental load strategy, the S3 partition scheme, how you make the pipeline idempotent, and what happens if the pipeline fails and is retried."
+  },
+  {
+    "day": 5,
+    "topic": "Data Ingestion — CDC, Kafka, and Real-Time Streaming Sources",
+    "resource": {
+      "title": "Change Data Capture with Debezium — Confluent Documentation",
+      "url": "https://docs.confluent.io/platform/current/connect/debezium-overview.html"
+    },
+    "concepts": [
+      "Change Data Capture (CDC): capture every INSERT, UPDATE, DELETE event from a source database in real-time without modifying the source",
+      "Database transaction log: MySQL binlog, PostgreSQL WAL (Write-Ahead Log) — CDC reads these logs not the tables",
+      "Debezium: open-source CDC connector that reads database logs and publishes change events to Kafka topics",
+      "Apache Kafka: distributed append-only event log — producers write events, consumers read independently at their own pace",
+      "Kafka topic: a named, partitioned, ordered log of events — analogous to a table, but append-only",
+      "Kafka partition: unit of parallelism and ordering — one topic split into N partitions for parallel consumption",
+      "Consumer group: N consumers sharing work across partitions — each partition read by exactly one consumer in the group",
+      "At-least-once delivery: a message may be delivered more than once on failure — consumer must handle duplicates",
+      "Exactly-once semantics (EOS): each message processed exactly once — achieved via idempotent producers + transactional consumers",
+      "Kafka Connect: scalable framework for integrating Kafka with external systems using source/sink connectors"
+    ],
+    "architecture_tasks": [
+      "Draw a full CDC pipeline: MySQL orders table → Debezium connector → Kafka topic → Kafka Connect S3 Sink → S3 Parquet files → Delta Bronze table.",
+      "Sketch a Kafka topic with 4 partitions and 2 consumer instances in a consumer group. Show which partitions each consumer reads from and what happens if one consumer crashes.",
+      "Design a CDC-to-Delta-Lake MERGE flow: Kafka change event with op field (c=insert, u=update, d=delete) → Spark Streaming → MERGE INTO Delta Silver table.",
+      "Draw the delivery guarantee spectrum from at-most-once to exactly-once. Show where duplicates can appear in an at-least-once pipeline and how idempotent MERGE fixes it.",
+      "Design a real-time inventory tracking system: POS transactions → CDC from MySQL → Kafka → Flink → running inventory count → low-stock alert dashboard."
+    ],
+    "interview_questions": [
+      "What is Change Data Capture and why is it preferred over high-watermark incremental loads for some use cases? What can CDC do that a watermark cannot?",
+      "How does Debezium capture changes from a MySQL database without modifying the source? What is the MySQL binlog?",
+      "What is a Kafka Consumer Group and how does it enable parallel processing? What guarantees does Kafka provide about partition assignment?",
+      "What is the difference between at-least-once and exactly-once delivery in Kafka? Which is easier to implement and which is more common in practice?",
+      "Design a CDC pipeline from a PostgreSQL database to a Delta Lake table. Walk through each component, the data format at each step, and three potential failure modes."
+    ],
+    "design_exercise": "Design a CDC pipeline that captures all INSERT, UPDATE, and DELETE events from a MySQL orders database and applies them to a Delta Lake Silver table with less than 5 minutes of end-to-end latency. The pipeline must be fault-tolerant (safe to restart), handle at-least-once delivery without creating duplicates, and support 50,000 order changes per hour. Draw the full architecture and explain each design decision."
+  },
+  {
+    "day": 6,
+    "topic": "Cloud Object Storage — S3, ADLS, Storage Layout, and the Small File Problem",
+    "resource": {
+      "title": "Amazon S3 Performance Best Practices — AWS Documentation",
+      "url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/optimizing-performance.html"
+    },
+    "concepts": [
+      "Object storage: stores files (objects) with metadata, no directory hierarchy, no in-place edits — files must be replaced entirely",
+      "S3 bucket: top-level container in AWS — globally unique name, region-scoped",
+      "S3 prefix: simulates folder paths — s3://bucket/raw/orders/year=2024/month=01/day=15/file.parquet",
+      "ADLS Gen2 (Azure Data Lake Storage): Microsoft's object storage with hierarchical namespace — native directory operations, fine-grained ACLs",
+      "GCS (Google Cloud Storage): Google's object store — similar to S3 with strong read-after-write consistency since 2021",
+      "Storage classes: S3 Standard (frequent access), S3-IA (infrequent), Glacier (archival) — choose based on access frequency",
+      "Hive-style partitioning: year=2024/month=01/day=15 prefix pattern — enables partition pruning in Spark and Athena",
+      "Small file problem: thousands of 1-10KB files dramatically hurt query performance — each file costs a metadata lookup",
+      "Target file size: 128MB to 1GB per Parquet file is optimal — balance parallelism vs metadata overhead",
+      "Data lifecycle policy: automatically move objects to cheaper storage class or delete after N days"
+    ],
+    "architecture_tasks": [
+      "Design a multi-zone S3 bucket layout for a data lake: raw, clean, curated, sandbox zones × dev, staging, prod environments. Name every bucket and prefix.",
+      "Design a Hive-style partitioning scheme for a 10TB clickstream events table queried primarily by date and event_type. Balance partition granularity with file size.",
+      "Draw a storage tiering strategy for a data lake: which data goes to S3 Standard, S3-IA, and Glacier, and why. Include approximate cost per GB for each tier.",
+      "Sketch the small file problem: diagram 50,000 files of 10KB vs 50 files of 10MB — explain the metadata lookup cost and query performance difference.",
+      "Design an ADLS Gen2 access control structure for a financial services company with 5 source-system teams and 3 consumer teams (analytics, ML, reporting), each with different read/write permissions."
+    ],
+    "interview_questions": [
+      "What is the small file problem in object storage and what causes it in streaming pipelines? Name two strategies to solve it.",
+      "How do you design an S3 partition scheme for a fact table with 10 billion rows that analysts query primarily by date range and secondarily by region?",
+      "What is the difference between S3 Standard and S3 Intelligent-Tiering? When would you choose each for a data lake?",
+      "Why can you not do in-place updates on object storage like S3, and how do table formats like Delta Lake work around this fundamental limitation?",
+      "Your data lake has 5 teams with different data sensitivity levels. Team A should not see Team B's customer PII. How do you design storage-level access control?"
+    ],
+    "design_exercise": "Design the storage architecture for a data lake that ingests 500GB of raw data per day from 10 source systems across 3 business domains. Define: bucket layout and naming convention, partition strategy for the largest table, file size targets for each zone, storage class assignments for hot and cold data, and data lifecycle policies. Estimate the monthly storage cost at $0.023/GB for Standard and $0.004/GB for Glacier."
+  },
+  {
+    "day": 7,
+    "topic": "File Formats — Parquet, ORC, Avro, and Compression Tradeoffs",
+    "resource": {
+      "title": "Apache Parquet File Format Documentation",
+      "url": "https://parquet.apache.org/docs/file-format/"
+    },
+    "concepts": [
+      "Row-oriented storage (CSV, JSON, Avro): entire row stored contiguously — fast full-row writes, slow column scans",
+      "Columnar storage (Parquet, ORC): each column stored contiguously — slow writes, dramatically fast analytics column reads",
+      "Apache Parquet: open-source columnar binary format — de facto standard in the Spark/Hadoop ecosystem",
+      "ORC (Optimized Row Columnar): columnar format developed by Hive — similar to Parquet, preferred in Hive/Presto environments",
+      "Apache Avro: row-based binary format with schema embedded in the file — excellent for CDC events and Kafka serialization",
+      "JSON: human-readable row-based text format — easy to debug, 5–10x larger than Parquet, slow at scale",
+      "Snappy compression: fast compress/decompress, moderate compression ratio (~2x) — ideal for intermediate shuffle files",
+      "GZIP compression: slow compress/decompress, high ratio (~4x) — good for archival, bad for frequently read data",
+      "ZSTD compression: fast with high ratio (~3-4x) — best of both worlds, increasingly the default in modern systems",
+      "Parquet row group: logical partitioning within a Parquet file — statistics (min/max per column) enable predicate pushdown and row group skipping"
+    ],
+    "architecture_tasks": [
+      "Draw a Parquet file internal structure: file header → row groups → column chunks → pages. Label where compression is applied and where column statistics are stored.",
+      "Create a comparison table for CSV, JSON, Avro, Parquet, and ORC. Columns: read speed for analytics, write speed, compression ratio, schema embedded, best use case.",
+      "Design a file format strategy for a Medallion Architecture: what format at Bronze (raw events), Silver (cleaned), Gold (aggregated for BI)? Justify each choice.",
+      "Sketch how Parquet predicate pushdown works: a query WHERE region='EU' skips row groups where the region column's max value is less than 'EU'.",
+      "Draw a CDC pipeline showing why Avro is used for Kafka messages and Parquet for the data lake — explain why the format changes at the Kafka → S3 boundary."
+    ],
+    "interview_questions": [
+      "Why is Parquet preferred over CSV for analytical workloads in data lakes? Name three specific technical reasons.",
+      "When would you choose Avro over Parquet? Give a concrete real-world use case where Avro is the right choice.",
+      "What are Parquet row group statistics and how do they improve query performance? What is predicate pushdown?",
+      "Your Spark streaming pipeline writes one 5KB Parquet file per Kafka message, every second. After one week of production data, queries take hours. What is the root cause and how do you fix it?",
+      "Compare Snappy and GZIP compression for Parquet files. When would you prefer one over the other in a production data lake?"
+    ],
+    "design_exercise": "Design the file format and compression strategy for a real-time e-commerce events platform. Events arrive via Kafka as Avro messages at 50,000 events per second. Define: format and compression for each Medallion layer, row group size target, how and when you compact small files into right-sized Parquet files, and the estimated storage size difference between landing as JSON vs Parquet with ZSTD compression."
+  },
+  {
+    "day": 8,
+    "topic": "Apache Spark Architecture — Driver, Executors, DAG, Jobs, Stages, and Tasks",
+    "resource": {
+      "title": "Apache Spark Architecture Overview — Databricks Documentation",
+      "url": "https://docs.databricks.com/en/spark/latest/spark-sql/spark-overview.html"
+    },
+    "concepts": [
+      "Spark Driver: the JVM process that orchestrates the job — creates SparkSession, builds the DAG, schedules tasks, tracks state",
+      "Spark Executor: worker JVM on each node — executes tasks, stores cached data, reports status to Driver",
+      "Cluster Manager: allocates physical resources — YARN (Hadoop), Kubernetes, Databricks Clusters, or Spark Standalone",
+      "RDD (Resilient Distributed Dataset): immutable distributed collection — low-level, fault-tolerant via lineage",
+      "DataFrame: distributed table with named columns and schema — built on top of RDD, optimized by Catalyst",
+      "Lazy evaluation: transformations (filter, select, join, groupBy) are recorded but not executed until an action is called",
+      "Transformation: returns a new DataFrame without executing — builds the logical plan (map, filter, join, groupBy, repartition)",
+      "Action: triggers actual execution — show, count, write, collect, take",
+      "DAG (Directed Acyclic Graph): the execution plan Spark builds from chained transformations — visualized in Spark UI",
+      "Job → Stage → Task hierarchy: one action = one job; a stage is a set of tasks that can run without a shuffle; a task processes one partition"
+    ],
+    "architecture_tasks": [
+      "Draw the Spark cluster architecture: Client → Driver → Cluster Manager → Executors. Label where the DAG is built, where tasks are scheduled, and where data is processed.",
+      "Trace a PySpark pipeline (read Delta table → filter by date → join with lookup → groupBy product → write Parquet) through the Job → Stage → Task hierarchy. Identify every stage boundary.",
+      "Draw a DAG for: read table A → join with table B → filter → aggregate → write. Circle every shuffle and label what causes each stage break.",
+      "Sketch lazy vs eager evaluation: show 6 transformations that produce no output, then show how one .write() action triggers all of them simultaneously.",
+      "Design a Databricks cluster for a pipeline that processes 500GB of data daily: choose worker count, cores per worker, memory, and driver size. Justify each choice."
+    ],
+    "interview_questions": [
+      "Explain the difference between a Spark Driver and a Spark Executor. What happens if the Driver crashes? What happens if one Executor crashes?",
+      "What is lazy evaluation in Spark? Why does it matter for performance? Give an example where lazy evaluation allows Spark to avoid unnecessary work.",
+      "What is the difference between a Spark transformation and a Spark action? Give 3 examples of each.",
+      "How does Spark split a job into stages? What event always causes a stage boundary?",
+      "A Spark job has 200 tasks but only 40 executor cores are available. How many tasks run in parallel? If each task takes 1 minute, how long does the stage take?"
+    ],
+    "design_exercise": "A Spark pipeline reads a 2TB Delta fact table, joins it with a 10GB product lookup table, filters for transactions in the last 30 days, aggregates total revenue by product category, and writes the result to a Gold table. Draw the full execution plan showing how many stages you expect, where the shuffles occur, which operation is most expensive, and how you would optimize the join."
+  },
+  {
+    "day": 9,
+    "topic": "Spark Optimization — Partitioning, Shuffles, Skew, and Spill",
+    "resource": {
+      "title": "Spark SQL Performance Tuning — Apache Spark Documentation",
+      "url": "https://spark.apache.org/docs/latest/sql-performance-tuning.html"
+    },
+    "concepts": [
+      "Partition: the atomic unit of parallelism in Spark — one task reads and processes one partition",
+      "spark.sql.shuffle.partitions: controls the number of output partitions after a shuffle (default 200) — must be tuned per job",
+      "repartition(n): triggers a full shuffle to redistribute data into exactly n balanced partitions — expensive but guarantees balance",
+      "coalesce(n): reduces partition count by merging adjacent partitions with no shuffle — cheap but can create uneven partitions",
+      "Shuffle: exchange of data between all executors to group records by key — the most expensive operation in Spark (network + disk I/O)",
+      "Operations that cause shuffles: groupBy, join (sort-merge), distinct, orderBy, repartition",
+      "Data skew: one or a few partitions hold the majority of the data — one slow task blocks the entire stage",
+      "Detecting skew: Spark UI → Stage → Task metrics — look for one task taking 10x longer than median task",
+      "Salting: add a random suffix (0-9) to skewed keys to spread records across more partitions — then aggregate in two steps",
+      "Spill to disk: when a task's partition exceeds executor memory, Spark serializes data to disk — causes dramatic slowdown"
+    ],
+    "architecture_tasks": [
+      "Draw a shuffle operation: 4 executors before the shuffle hold data keyed by user_id — after the shuffle, all records for each user_id land on the same executor. Label the network transfer.",
+      "Visualize data skew: 4 partitions where 90% of records belong to user_id='power_user'. Show how one task takes 100 seconds while the others finish in 1 second.",
+      "Design a salting strategy for the skewed user_id: add a random suffix (0-9) to user_id, repartition to 40 partitions, compute partial aggregates, then strip the suffix and re-aggregate.",
+      "Compare repartition(10) vs coalesce(10) starting from 100 partitions: draw partition counts before and after, label whether a shuffle occurs, and show potential partition size imbalance.",
+      "Sketch partition pruning in a Spark read: table partitioned by date, query filters for last 7 days, Spark reads only 7 partition directories instead of 365."
+    ],
+    "interview_questions": [
+      "What is a shuffle in Spark and why is it the most expensive operation? What happens at the hardware level during a shuffle?",
+      "What is the difference between repartition and coalesce? Which causes a shuffle and which does not? When would you use each?",
+      "What is data skew in Spark? How do you detect it using the Spark UI? How do you fix it with salting and what is the tradeoff of salting?",
+      "Your Spark job has spark.sql.shuffle.partitions=200 but only 10 executor cores. Most executors are idle during the shuffle stage. What is wrong and how do you fix it?",
+      "Explain partition pruning in Spark. How does writing data to a date-partitioned table improve read performance for time-range queries?"
+    ],
+    "design_exercise": "A daily Spark pipeline joins a 5TB user_events table with a 2TB user_profiles table on user_id. The pipeline runs for 4 hours. Investigation shows 80% of events belong to 0.1% of users (power users). Diagnose the root cause, design a complete salting strategy, and explain the performance tradeoff you are making. Estimate how much faster the pipeline could be after the fix."
+  },
+  {
+    "day": 10,
+    "topic": "Spark Optimization — Broadcast Joins, AQE, and Memory Management",
+    "resource": {
+      "title": "Adaptive Query Execution in Spark 3 — Databricks Documentation",
+      "url": "https://docs.databricks.com/en/optimizations/aqe.html"
+    },
+    "concepts": [
+      "Sort-Merge Join (SMJ): both tables repartitioned and sorted by join key, then merged — works for large-large joins, causes two shuffles",
+      "Broadcast Hash Join (BHJ): small table is replicated (broadcast) to all executors — each executor joins its partition locally, zero shuffles",
+      "spark.sql.autoBroadcastJoinThreshold: if one side is smaller than this value (default 10MB), Spark auto-selects BHJ",
+      "Shuffle Hash Join: one side bucketed by join key into hash map, other side probed — avoids sorting, requires one side to fit in memory",
+      "Adaptive Query Execution (AQE): Spark 3.x feature that re-optimizes the physical plan at runtime using actual partition statistics",
+      "AQE: coalescing shuffle partitions — after a shuffle, AQE merges many small partitions into fewer, larger ones automatically",
+      "AQE: join strategy switching — if at runtime one side of a join turns out smaller than the threshold, AQE switches SMJ → BHJ",
+      "AQE: skew join handling — AQE automatically splits oversized skewed partitions into multiple sub-partitions",
+      "Spark executor memory: divided into heap (storage memory + execution memory) and off-heap memory",
+      "Execution memory: used for shuffles, sorting, aggregations — if exhausted, Spark spills to disk"
+    ],
+    "architecture_tasks": [
+      "Draw Sort-Merge Join step by step: repartition both tables by join key (shuffle 1), sort each partition (sort 2), merge-join tasks on matching partitions. Label total shuffles.",
+      "Draw Broadcast Hash Join: Driver serializes the small table → broadcasts it to all executors → each executor builds a hash map and joins locally. Compare shuffle count vs SMJ.",
+      "Create a decision matrix for Spark join strategies: columns = join type, when to use, shuffle cost, memory requirement, best for which table size combination.",
+      "Draw the AQE runtime optimization loop: plan compiled → first shuffle stage executes → real partition statistics collected → Catalyst reoptimizes downstream stages.",
+      "Sketch a Spark executor memory layout: total heap (e.g., 16GB) split into: reserved memory, Spark fraction (storage + execution), user memory. Label spark.memory.fraction."
+    ],
+    "interview_questions": [
+      "What is the difference between a Sort-Merge Join and a Broadcast Hash Join in Spark? How does Spark decide which one to use?",
+      "What is Adaptive Query Execution (AQE) in Spark 3? Describe two specific runtime optimizations it performs and why they help.",
+      "You have a Spark join between a 1TB fact table and a 50MB dimension table. The job is taking 40 minutes. What single optimization would give the biggest speedup and why?",
+      "What happens in Spark when execution memory is exhausted during a sort? What do you see in logs and how do you prevent it?",
+      "You increase spark.sql.autoBroadcastJoinThreshold from 10MB to 200MB. What are the benefits and risks of this change?"
+    ],
+    "design_exercise": "Optimize a Spark pipeline that joins a 1TB fact table with three dimension tables: 80MB (products), 600MB (customers), 8GB (merchant_history). The pipeline runs every hour and has a 15-minute SLA. Currently it takes 52 minutes. For each join, decide the optimal join strategy, explain how AQE would help at runtime, calculate expected speedup, and redesign the execution order to minimize total shuffle cost."
+  },
+  {
+    "day": 11,
+    "topic": "Pipeline Orchestration — Airflow, DAGs, Scheduling, and Production Patterns",
+    "resource": {
+      "title": "Apache Airflow Core Concepts — Official Documentation",
+      "url": "https://airflow.apache.org/docs/apache-airflow/stable/core-concepts/index.html"
+    },
+    "concepts": [
+      "Orchestration: coordinating which pipeline tasks run, in what order, on what schedule, and handling failures automatically",
+      "Apache Airflow: open-source workflow orchestration platform — DAG-based, widely used in data engineering",
+      "DAG (Directed Acyclic Graph): a pipeline defined as a graph of tasks with directed edges representing dependencies",
+      "Operator: defines what a task does — PythonOperator, BashOperator, SparkSubmitOperator, S3KeySensor, DatabricksRunNowOperator",
+      "Task instance: a specific run of a task for a given execution date — has states: queued, running, success, failed, skipped",
+      "Scheduler: Airflow component that reads DAG definitions and creates task instances when their schedule and dependencies are met",
+      "Executor: runs task instances — LocalExecutor (single machine), CeleryExecutor (distributed), KubernetesExecutor (k8s pods)",
+      "Sensor: a special operator that waits for an external condition — S3KeySensor, ExternalTaskSensor, HttpSensor",
+      "XCom: cross-communication mechanism for passing small values between tasks — stored in Airflow metadata DB, not for large data",
+      "Backfill: running a DAG for past execution dates — airflow dags backfill -s 2024-01-01 -e 2024-01-31 my_dag"
+    ],
+    "architecture_tasks": [
+      "Draw an Airflow DAG for a daily data pipeline: ingest_raw >> validate_schema >> transform_silver >> load_gold >> trigger_tableau >> notify_slack. Label each operator type.",
+      "Design a fan-out DAG: one upstream ingest task triggers 5 parallel transformation tasks for 5 regions, then all 5 converge into a single merge_all task.",
+      "Sketch the Airflow architecture: Web Server, Scheduler, Executor, Workers, Metadata DB, and Message Queue (Celery/Redis). Draw how a task flows from DAG definition to execution.",
+      "Design a sensor-based pipeline: S3KeySensor waits for a daily file to appear in s3://landing/orders/date={{ds}}/ before triggering the downstream transform task.",
+      "Design a DAG with SLA and alerting: each task has a time limit; if the daily pipeline is not complete by 6am, trigger a PagerDuty alert and send a Slack message with the stuck task."
+    ],
+    "interview_questions": [
+      "What is a DAG in Airflow? Why must it be acyclic? What would happen if it had a cycle?",
+      "What is the difference between a Sensor and a regular Operator in Airflow? When would you use an ExternalTaskSensor vs just adding a task dependency?",
+      "How does Airflow handle task retries? How would you configure a task to retry 3 times with 5-minute exponential backoff?",
+      "What is an XCom in Airflow? When is it appropriate to use XComs and when should you avoid them?",
+      "Your daily production DAG failed at 2am in the transform step. Analysts need data by 6am. Walk through your exact recovery process step by step."
+    ],
+    "design_exercise": "Design an Airflow DAG for a daily pipeline with the following requirements: (1) ingest data from 3 source systems in parallel, (2) validate row counts match expected values for each source, (3) join and transform the 3 datasets into a Silver table, (4) aggregate into a Gold table, (5) trigger a Tableau workbook refresh, (6) send a Slack notification with row counts and SLA status. Draw the complete DAG, label every operator type, define retry logic, and explain what happens if step 2 validation fails."
+  },
+  {
+    "day": 12,
+    "topic": "Pipeline Reliability — Idempotency, Data Quality, SLAs, and Incident Recovery",
+    "resource": {
+      "title": "Data Observability at Scale — Databricks Engineering Blog",
+      "url": "https://www.databricks.com/blog/2022/04/20/data-observability-at-scale-using-databricks.html"
+    },
+    "concepts": [
+      "Idempotency: running a pipeline multiple times always produces the same result — the foundation of safe retries and backfills",
+      "INSERT OVERWRITE partition: write the target partition fresh on each run — naturally idempotent, old data replaced not duplicated",
+      "Append + deduplication: append rows then deduplicate downstream — two-step approach, more complex but sometimes necessary",
+      "Data quality dimensions: completeness (no nulls), accuracy (correct values), uniqueness (no duplicates), timeliness (fresh), consistency (matches source)",
+      "Row count validation: compare expected vs actual row counts at each pipeline layer — simplest and most effective quality check",
+      "Schema validation: ensure the incoming schema matches the expected schema before writing — catch upstream changes early",
+      "Great Expectations: open-source Python framework for defining, running, and documenting data quality expectations",
+      "SLA (Service Level Agreement): a contractual data freshness commitment — e.g., data available in warehouse by 6am daily",
+      "Dead letter queue (DLQ): records that fail processing diverted to a separate queue for inspection and manual reprocessing",
+      "Data lineage: tracking the full path of data from source through every transformation to its final destination — critical for debugging"
+    ],
+    "architecture_tasks": [
+      "Design an idempotent daily pipeline: show how INSERT OVERWRITE WHERE date='2024-01-15' replaces only that partition, making a re-run on failure produce the same result.",
+      "Design a data quality gate between Bronze and Silver: define 5 specific expectations (row count, null checks, range checks, uniqueness), show what happens on pass vs fail.",
+      "Draw a pipeline with a dead letter queue: valid records flow to Silver, records failing quality checks are written to a DLQ Delta table with an error reason column.",
+      "Design an SLA monitoring system: pipeline starts → progress heartbeats logged → SLA calculator predicts completion time → alert fires 30 minutes before estimated breach.",
+      "Sketch a daily reconciliation pattern: count source rows from MySQL, count ingested rows in Bronze, count transformed rows in Silver. Alert if any layer drops more than 0.1%."
+    ],
+    "interview_questions": [
+      "What does idempotency mean in a data pipeline? How would you make a Spark pipeline that appends to a Delta table idempotent?",
+      "Your daily pipeline is supposed to ingest 1M rows. On Tuesday it ingested only 500K. How would you build a system that detects this automatically and alerts the on-call engineer?",
+      "What is a dead letter queue in a streaming pipeline? Why is it better to quarantine bad records than to fail the entire pipeline?",
+      "How would you design a data quality framework that sits between Bronze and Silver in a Medallion Architecture? Name 5 types of checks you would include.",
+      "Your pipeline has a 6am SLA and it's 5:20am with the pipeline at 60% completion. How do you build early warning systems that predict SLA breaches before they happen?"
+    ],
+    "design_exercise": "Design a production-grade reliability layer for a financial reporting pipeline with a strict 6am SLA. The pipeline must: never produce duplicate rows (safe to retry at any time), alert the on-call engineer if the SLA is at risk with 45 minutes to spare, validate that row counts match the source system within 0.1%, quarantine invalid records without failing the pipeline, and produce a data quality report with each run. Draw the full architecture including all monitoring components."
+  },
+  {
+    "day": 13,
+    "topic": "System Design — Clickstream Analytics Pipeline and Real-Time Dashboard",
+    "resource": {
+      "title": "Real-Time Exactly-Once Ad Event Processing — Uber Engineering Blog",
+      "url": "https://www.uber.com/en-US/blog/real-time-exactly-once-ad-event-processing/"
+    },
+    "concepts": [
+      "Clickstream data: user interaction events (page views, clicks, searches, add-to-cart) — high volume, semi-structured, time-series",
+      "Lambda Architecture: batch + streaming dual paths — streaming for low latency, batch for correctness; complexity is the main drawback",
+      "Kappa Architecture: streaming-only using a replayable Kafka log — simpler than Lambda, now dominant in modern systems",
+      "Hot path (speed layer): real-time stream processing for metrics with acceptable approximation — e.g., last 5 minutes of page views",
+      "Cold path (batch layer): reprocesses the full history for accurate metrics — runs nightly, corrects streaming approximations",
+      "Apache Flink: stateful distributed stream processor — used at Uber, Netflix, Airbnb for exactly-once event processing at scale",
+      "Tumbling window: fixed non-overlapping time window — count clicks in each 5-minute bucket",
+      "Sliding window: overlapping windows — count clicks in last 5 minutes updated every 1 minute",
+      "Watermark: a timestamp that tells the stream processor to stop waiting for late data and close a window",
+      "OLAP serving layer: ClickHouse, Apache Druid, or BigQuery — optimized for sub-second aggregation queries on billions of rows"
+    ],
+    "architecture_tasks": [
+      "Draw a Lambda Architecture for clickstream: browser events → Kafka → (streaming path: Flink → Redis) and (batch path: Spark → Delta Gold) → serving layer reads both.",
+      "Draw a Kappa Architecture for the same use case: browser events → Kafka (retained 7 days for replay) → Flink → Delta Gold → ClickHouse → Grafana dashboard.",
+      "Design a real-time dashboard with 60-second refresh: browser events → Kafka → Flink 1-minute tumbling window → ClickHouse materialized view → dashboard API.",
+      "Sketch how late-arriving data is handled: event arrives 3 minutes after its event timestamp, watermark has already passed, show how Flink decides to accept or drop it.",
+      "Design the pre-aggregated data model for a real-time dashboard: what materialized tables do you maintain to answer top-10-products-in-last-5-minutes in under 50ms?"
+    ],
+    "interview_questions": [
+      "Design a clickstream analytics system that processes 100,000 page view events per second and displays the top 10 most viewed pages in the last 5 minutes on a real-time dashboard.",
+      "What is the difference between Lambda and Kappa architecture for stream processing? Why have most companies moved toward Kappa in recent years?",
+      "How does a stream processor handle late-arriving events? What is a watermark and what tradeoff does it represent?",
+      "Your real-time dashboard shows 1.2M page views today but the nightly batch report shows 1.18M. Both are correct for their respective processing models. How do you explain this to a business stakeholder?",
+      "How does Kafka's log retention enable the Kappa architecture's replayability? What would you do if you need to reprocess 6 months of historical clickstream data?"
+    ],
+    "design_exercise": "Design an end-to-end real-time clickstream analytics platform for an e-commerce site with 2M daily active users. Requirements: process page view, click, and add-to-cart events; show a real-time dashboard with top 10 products updated every 60 seconds; calculate hourly conversion rates (views to purchases); ensure daily totals from streaming match the nightly batch report within 0.5%. Draw the full architecture end-to-end, name every component, and explain how you reconcile the streaming and batch numbers."
+  },
+  {
+    "day": 14,
+    "topic": "System Design — E-commerce Data Platform and CDC Pipeline from Scratch",
+    "resource": {
+      "title": "Data Infrastructure at Airbnb — Airbnb Engineering Blog",
+      "url": "https://medium.com/airbnb-engineering/data-infrastructure-at-airbnb-8adfb34f169c"
+    },
+    "concepts": [
+      "E-commerce data platform: centralized system ingesting data from all source systems to support analytics, ML, and operations",
+      "Source systems: OLTP databases (orders, inventory), event streams (clicks, sessions), SaaS (Stripe payments, Salesforce CRM)",
+      "Data contract: an explicit agreement between data producers and consumers on schema, SLA, semantics, and breaking change policy",
+      "Schema Registry (Confluent): centralized store of Avro/Protobuf schemas — enforces compatibility on Kafka topics",
+      "Metrics layer: a single place where business metrics (revenue, DAU, conversion rate) are defined and computed — prevents metric disagreements",
+      "Reverse ETL: loading processed warehouse data back into operational tools (CRM, marketing automation, sales dashboards) — Hightouch, Census",
+      "Data lineage: tracking every transformation a piece of data undergoes from source to Gold table — enables impact analysis on schema changes",
+      "Data catalog: searchable inventory of all data assets — column descriptions, owners, quality scores, sample data — Apache Atlas, DataHub, Collibra",
+      "Data mesh: decentralized ownership where each domain team owns, maintains, and publishes their data product to a shared catalog",
+      "Cost attribution: tracking which teams and pipelines consume the most compute and storage — enables showback and chargeback"
+    ],
+    "architecture_tasks": [
+      "Draw a complete e-commerce data platform: 5 source systems → ingestion layer (CDC + batch) → Bronze/Silver/Gold → serving layer (BI, ML, operations) → consumers.",
+      "Design a Debezium → Kafka → Spark Streaming → Delta Lake MERGE CDC pipeline for the orders table. Show the change event schema and how DELETE events are applied.",
+      "Design a data contract for the Kafka orders topic: specify Avro schema, required fields, nullable fields, SLA, owner team, and policy for breaking vs non-breaking schema changes.",
+      "Design a metrics layer: show how the definition of 'gross revenue' is centralized so Finance, Marketing, and Product all compute it the same way from the same Gold table.",
+      "Draw a data lineage graph for the 'weekly_revenue_by_region' Gold table: trace it backward through Silver transformations to Bronze ingestion to the source MySQL orders table."
+    ],
+    "interview_questions": [
+      "Design a data platform for an e-commerce company with 10M orders per day. It must support: real-time inventory tracking, daily analyst reporting, and ML model feature engineering.",
+      "What is a data contract and why does it matter in a large organization with many data-producing teams? What happens when you don't have them?",
+      "What is Reverse ETL? Give a concrete example of when a data engineering team would implement it.",
+      "An analyst reports that the revenue figure in the Finance dashboard differs from the Marketing dashboard by 3%. Both use data from your platform. What systemic problem caused this and how do you fix it permanently?",
+      "What is a data catalog? What information would you store in it and who are the primary users in a company with 50 data engineers and 200 analysts?"
+    ],
+    "design_exercise": "Design a full CDC pipeline from a MySQL orders database (5M order changes per day) to a Delta Lake Lakehouse. Requirements: capture all INSERT, UPDATE, and DELETE events; allow analysts to query the state of any order at any historical point in time; deliver data to the Silver table within 10 minutes of the source change; handle upstream schema changes (new columns added) without breaking the pipeline. Draw the architecture from MySQL binlog to Gold Delta table and explain each design decision."
+  },
+  {
+    "day": 15,
+    "topic": "Full System Design Mock Interview — End-to-End Data Platform Architecture",
+    "resource": {
+      "title": "Databricks Reference Architecture — Lakehouse for Data Engineering",
+      "url": "https://docs.databricks.com/en/architecture/index.html"
+    },
+    "concepts": [
+      "Interview structure: clarify requirements (5 min) → estimate scale (3 min) → high-level design (10 min) → deep dive one component (10 min) → tradeoffs (5 min)",
+      "Functional requirements: what the system must do — ingest, store, transform, serve, monitor",
+      "Non-functional requirements: latency SLA, throughput (events/sec), availability (99.9%), consistency, cost ceiling",
+      "Back-of-envelope estimation: 1M users × 100 events/day = 100M events/day ÷ 86,400 seconds ≈ 1,200 events/second",
+      "High-level design first: draw boxes and arrows before adding detail — confirm the design direction with the interviewer",
+      "Bottleneck identification: where does the system slow down at 10x current load?",
+      "Tradeoff framing: every decision has a cost — always name both sides (speed vs cost, simplicity vs flexibility, consistency vs availability)",
+      "Interview communication: think out loud, ask clarifying questions, confirm assumptions, propose then refine",
+      "Common system failure modes: hot partitions, fan-out write storms, cascading pipeline failures, backpressure accumulation",
+      "Capacity planning: estimate daily storage growth rate, monthly compute cost, query cost per analyst team"
+    ],
+    "architecture_tasks": [
+      "Draw a complete Data Lake Architecture from scratch: 5 diverse source systems → ingestion tier (CDC + batch + streaming) → Medallion layers → serving tier (BI + ML + operations) → governance layer.",
+      "Design an end-to-end clickstream analytics pipeline for 5M DAU: browser SDK → Kafka → Flink (real-time) + Spark (batch) → ClickHouse (serving) → dashboard. Include the reconciliation mechanism.",
+      "Design a banking CDC pipeline: core banking MySQL → Debezium → Kafka → Spark Streaming → Delta Lake (immutable history) → fraud detection feature store → real-time fraud scoring service.",
+      "Design an Airflow orchestration layer for 50 production pipelines: scheduling tiers (hourly, daily, weekly), SLA monitoring, on-call alerting, runbook automation, and circuit breaker for upstream failures.",
+      "Draw a complete Databricks Lakehouse: Auto Loader (ingestion) → Delta Live Tables (transformation) → Unity Catalog (governance) → Databricks SQL (BI) → MLflow (ML) → Feature Store."
+    ],
+    "interview_questions": [
+      "Design a data platform for a social media company with 100M daily active users. Support real-time trending topics (updated every 30 seconds), daily analytics for product teams, ML-based content recommendations, and ad targeting pipelines. Walk through your complete architecture.",
+      "Design a financial data platform for a bank. Requirements: ingest all transactions in real-time, detect fraud within 200ms, produce immutable regulatory reports, and maintain 10 years of queryable transaction history. What are the top 3 design challenges and how do you solve each?",
+      "Your company has a 10-petabyte data lake consisting of Parquet files with no metadata, no schema enforcement, no lineage tracking, and no ownership records. Teams duplicate data constantly and no one trusts the numbers. You have been hired to fix it. What is your 90-day plan?",
+      "Walk me through how you would design a pipeline that processes 1 billion events per day end-to-end, from ingestion to analyst query, staying within a $10,000/month cloud budget. What are the top 3 cost drivers and how do you control them?",
+      "You are the first data engineer at a fast-growing startup with 80 engineers and 5 million users, growing 25% month over month. Design the first 90 days of data infrastructure. What do you build in week 1, month 1, and month 3? What do you deliberately not build yet?"
+    ],
+    "design_exercise": "Full mock interview (30 minutes): Design an end-to-end data platform for an e-commerce company with 5M daily active users and 500K daily orders. Requirements: (1) real-time inventory updates visible to users within 30 seconds of a purchase, (2) analyst SQL queries on up to 2 years of order history with sub-10-second response time, (3) daily revenue reports accurate to within 0.01%, (4) fraud detection scoring within 100ms of order creation, (5) ML team needs a feature store updated hourly. Design the complete architecture, name every component, justify every design decision, identify the two biggest technical risks, and explain how you would phase the build over 6 months."
+  }
+]

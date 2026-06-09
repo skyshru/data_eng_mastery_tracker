@@ -1,0 +1,1022 @@
+[
+  {
+    "day": 1,
+    "topic": "Apache Spark Architecture and Core Concepts",
+    "resource": {
+      "title": "Apache Spark Cluster Mode Overview — Official Docs",
+      "url": "https://spark.apache.org/docs/latest/cluster-overview.html"
+    },
+    "concepts": [
+      "Why Spark exists: MapReduce limitations (disk I/O between stages, no DAG, high latency)",
+      "Spark as a unified analytics engine: batch, SQL, streaming, ML, graph on one runtime",
+      "In-memory processing model vs MapReduce disk-based model",
+      "Spark execution hierarchy: Application > Job > Stage > Task",
+      "Driver program: maintains SparkContext, orchestrates execution, holds DAG scheduler",
+      "Executors: JVM processes on worker nodes that execute tasks and cache data",
+      "Cluster Manager types: YARN, Mesos, Kubernetes, Standalone — role of each",
+      "deploy-mode: client vs cluster — where the driver runs and implications for production",
+      "SparkContext vs SparkSession: history and current unified entry point",
+      "RDD as the foundational abstraction: partitioned, immutable, lineage-tracked"
+    ],
+    "hands_on_tasks": [
+      "Install PySpark locally (pip install pyspark) and launch a SparkSession with explicit appName, master=local[*], and two custom config options; print the SparkContext version and defaultParallelism",
+      "Create an RDD from a Python list of 1 million integers, apply map and filter transformations, call count() and observe that nothing runs until the action fires — confirm by adding print statements inside the lambda",
+      "Read a CSV file into a DataFrame, call df.rdd.getNumPartitions() before and after an explicit repartition(8), then explain why the partition count changed",
+      "Open the Spark UI at localhost:4040 after running a job; navigate to the Jobs and Stages tabs and identify which stage produced a shuffle read/write",
+      "Compare deploy-mode=client vs deploy-mode=cluster by writing a small job that logs the driver hostname, and document where logs appear in each mode"
+    ],
+    "interview_questions": [
+      "Explain the difference between a Spark Job, Stage, and Task. What causes a new stage boundary to be created?",
+      "Why is Spark faster than MapReduce for iterative algorithms like k-means or PageRank?",
+      "What is the role of the Driver in a Spark application? What happens to the application if the driver crashes?",
+      "Explain the difference between client deploy mode and cluster deploy mode. Which do you use in production and why?",
+      "What is lazy evaluation in Spark? Why does Spark use it, and what are its practical implications for debugging?"
+    ]
+  },
+  {
+    "day": 2,
+    "topic": "Spark Execution Model: Driver, Executors, and Resource Management",
+    "resource": {
+      "title": "Apache Spark Configuration Reference — Official Docs",
+      "url": "https://spark.apache.org/docs/latest/configuration.html"
+    },
+    "concepts": [
+      "Driver responsibilities: DAG construction, task scheduling, result aggregation, Spark UI hosting",
+      "Executor lifecycle: registration with driver, heartbeat protocol, task execution slots",
+      "Executor memory anatomy: heap (on-heap execution + storage + user), off-heap memory",
+      "spark.executor.memory vs spark.executor.memoryOverhead — container overhead on YARN/Kubernetes",
+      "Dynamic resource allocation: spark.dynamicAllocation.enabled, scale up/down based on pending tasks",
+      "Task slots per executor: spark.executor.cores determines parallelism per executor",
+      "Speculative execution: spark.speculation — detecting and re-launching straggler tasks",
+      "YARN resource negotiation: ApplicationMaster, NodeManager, ResourceManager interaction",
+      "Kubernetes mode: driver as pod, executor pods launched per job, namespace isolation",
+      "Spark event log and history server for post-mortem job analysis"
+    ],
+    "hands_on_tasks": [
+      "Configure a SparkSession with 2 executors, 2 cores each, 2g memory each; run a word count job and observe in the Spark UI that exactly 4 tasks can run concurrently in a shuffle stage",
+      "Enable dynamic resource allocation (spark.dynamicAllocation.enabled=true) and run a job with intentionally varied workload stages; observe executor count changes in the Executors tab",
+      "Write a job that deliberately creates a straggler task (sleep in a UDF for one partition), enable spark.speculation=true, and observe whether a speculative task is launched",
+      "Calculate the correct spark.executor.memoryOverhead for a YARN cluster where executors are 4g heap, and explain why the YARN container must be larger than spark.executor.memory",
+      "Use spark.eventLog.enabled=true to write event logs, then load them in the Spark History Server and reconstruct the job timeline"
+    ],
+    "interview_questions": [
+      "A Spark job on YARN is failing with 'Container killed by YARN for exceeding memory limits'. What are the possible causes and how do you fix each?",
+      "What is the difference between spark.executor.memory and spark.executor.memoryOverhead? What happens if memoryOverhead is too low?",
+      "Explain how dynamic resource allocation works in Spark. What are its benefits and when might it cause problems?",
+      "How does speculative execution work? When would you disable it, and what are the risks of keeping it enabled?",
+      "A job has 100 partitions and 10 executors with 4 cores each. How many tasks run concurrently, and what happens if one task takes 10x longer than the others?"
+    ]
+  },
+  {
+    "day": 3,
+    "topic": "DAG Scheduler, Lazy Evaluation, and Fault Tolerance",
+    "resource": {
+      "title": "Apache Spark RDD Programming Guide — Transformations and Actions",
+      "url": "https://spark.apache.org/docs/latest/rdd-programming-guide.html"
+    },
+    "concepts": [
+      "Directed Acyclic Graph (DAG): how Spark represents the full computation as a graph of RDD/DataFrame operations",
+      "DAGScheduler vs TaskScheduler: high-level stage graph vs low-level task dispatch",
+      "Stage creation rules: wide dependencies (shuffle) create stage boundaries; narrow dependencies stay in one stage",
+      "Pipeline fusion: Spark pipelines narrow transformations within a stage — no intermediate materialization",
+      "Lineage graph as fault tolerance mechanism: lost partitions recomputed from parent RDDs without checkpointing",
+      "Transformations are lazy: no execution until an action is called — plan is optimized before running",
+      "Action types: collect, count, take, show, save — each triggers a full job submission",
+      "Job submission flow: action -> DAGScheduler.runJob -> stage graph -> TaskScheduler -> Executor tasks",
+      "Task serialization: closures must be serializable; common SerializationException causes",
+      "Wide vs narrow dependency impact on fault recovery cost"
+    ],
+    "hands_on_tasks": [
+      "Build a DataFrame pipeline with 5 transformations (filter, select, withColumn, groupBy, orderBy) and call df.explain(extended=True) — identify which transformations are in the same stage vs different stages",
+      "Artificially create a long lineage chain of 20 chained filter operations; call df.rdd.toDebugString() to visualize the lineage, then checkpoint() to truncate it and compare",
+      "Write a closure that captures a non-serializable object (e.g., a database connection), observe the serialization error, then fix it using foreachPartition to create the connection per partition",
+      "Implement a custom accumulator to count records processed vs records skipped, and verify it reports correct values even when tasks are retried due to simulated failure",
+      "Add a listener (SparkListener) that logs job start/end and stage completion events to understand the execution timeline programmatically"
+    ],
+    "interview_questions": [
+      "What is the difference between a narrow dependency and a wide dependency? Give two examples of each and explain how they affect fault recovery.",
+      "Walk me through what happens internally from the moment you call df.count() until the result is returned to the driver.",
+      "Why does Spark use lazy evaluation instead of eager evaluation? What optimization opportunities does laziness enable?",
+      "A task fails three times in a Spark job. What is Spark's default behavior? How does lineage-based fault recovery work for that failed partition?",
+      "What is the difference between the DAGScheduler and the TaskScheduler? What does each one do?"
+    ]
+  },
+  {
+    "day": 4,
+    "topic": "Reading Data: Sources, Formats, and Schema Management",
+    "resource": {
+      "title": "Spark SQL Data Sources Guide — Official Documentation",
+      "url": "https://spark.apache.org/docs/latest/sql-data-sources.html"
+    },
+    "concepts": [
+      "DataFrameReader API: spark.read.format().option().schema().load() pattern",
+      "Supported formats: CSV, JSON, Parquet, ORC, Avro, Delta Lake, JDBC, text",
+      "Schema inference: Spark scans a sample of data to infer types — costly at scale, avoid in production",
+      "Explicit schema definition with StructType/StructField — mandatory in production pipelines",
+      "Parquet format internals: columnar storage, row groups, column chunks, footer metadata, predicate pushdown at file level",
+      "ORC vs Parquet: ACID support in ORC, Hive ecosystem alignment, Parquet preferred for Spark",
+      "CSV options: header, inferSchema, delimiter, quote, escape, nullValue, mode (PERMISSIVE, DROPMALFORMED, FAILFAST)",
+      "Reading partitioned data: Spark auto-discovers partition columns from directory structure (Hive-style partitioning)",
+      "Path globbing: reading multiple files with wildcards, spark.read.load([list_of_paths])",
+      "Schema evolution in Parquet: mergeSchema option, handling added/removed columns across file versions"
+    ],
+    "hands_on_tasks": [
+      "Read a large CSV with inferSchema=True, time it; then define an explicit StructType schema and read again — measure the difference and explain why schema inference is slower",
+      "Write a Parquet file with 5 columns, then add 2 new columns and write another Parquet file; read both together with mergeSchema=True and verify the union schema is correct",
+      "Read a partitioned Parquet directory (e.g., partitioned by date) and query it with a date filter; use explain() to confirm partition pruning is occurring in the physical plan",
+      "Read a JDBC source with partitionColumn, lowerBound, upperBound, and numPartitions set; verify the generated SQL predicates in explain() and measure parallelism improvement",
+      "Implement a function that reads any supported format by detecting file extension, applies an explicit schema, and falls back to DROPMALFORMED mode with corrupted record logging"
+    ],
+    "interview_questions": [
+      "Why should you always define an explicit schema rather than relying on schema inference in production Spark jobs?",
+      "Explain how Parquet's columnar storage format enables predicate pushdown and column pruning. How does this reduce I/O?",
+      "A Spark job reading from a JDBC source is slow because only one partition is created. How do you parallelize JDBC reads and what are the tradeoffs?",
+      "What is schema evolution in Parquet? What happens if you read a Parquet file that has a column that your schema doesn't define?",
+      "How does Spark discover and read Hive-style partitioned data? What are the limitations of partition discovery?"
+    ]
+  },
+  {
+    "day": 5,
+    "topic": "Writing Data: Formats, Modes, and Partitioning Strategies",
+    "resource": {
+      "title": "Spark SQL Data Sources — Parquet, ORC, and Write Semantics",
+      "url": "https://spark.apache.org/docs/latest/sql-data-sources-parquet.html"
+    },
+    "concepts": [
+      "DataFrameWriter API: df.write.format().mode().option().partitionBy().save()",
+      "Save modes: overwrite (replaces all data), append (adds to existing), ignore (no-op if exists), error/errorIfExists (default, fails if exists)",
+      "partitionBy() on write: creates directory hierarchy on disk, enables partition pruning on reads",
+      "bucketBy() on write: distributes rows into fixed number of buckets by hash of key — eliminates shuffle on join/aggregation",
+      "sortBy() in combination with bucketBy: data sorted within each bucket for merge-join optimization",
+      "Compression codecs: snappy (fast, moderate ratio), gzip (slow, high ratio), zstd (balanced), lz4 (fastest), uncompressed",
+      "Output file count: equals number of partitions at write time — controlling file count with repartition/coalesce before write",
+      "Delta Lake write semantics: ACID transactions, _delta_log transaction log, concurrent write handling",
+      "Writing with insertInto() vs saveAsTable() vs save(): catalog integration differences",
+      "Overwrite partition strategy: spark.sql.sources.partitionOverwriteMode=dynamic vs static"
+    ],
+    "hands_on_tasks": [
+      "Write a DataFrame with 200 partitions to Parquet, observe 200 output files; then coalesce to 10 before writing and observe 10 files — discuss the tradeoff between file count and write parallelism",
+      "Write the same DataFrame using four different save modes (overwrite, append, ignore, error) and document exactly what happens to the target directory in each case",
+      "Implement dynamic partition overwrite: write a DataFrame partitioned by date, overwrite only partitions present in the new data batch, and verify that other date partitions are untouched",
+      "Create a bucketed Parquet table with 8 buckets on a join key, write two DataFrames to it, then join them — use explain() to confirm the join does not contain Exchange (shuffle) nodes",
+      "Compare Parquet write with snappy vs zstd vs uncompressed: measure write time, file size, and read time for a 1GB dataset"
+    ],
+    "interview_questions": [
+      "What is the difference between overwrite save mode and dynamic partition overwrite? When would you use each in a production pipeline?",
+      "Explain bucketing in Spark. How does it differ from partitionBy? What specific operations benefit from bucketed tables?",
+      "A write job produces 10,000 small files. What are the downstream consequences of this and how do you prevent it at write time?",
+      "What is the difference between df.write.saveAsTable() and df.write.insertInto()? When does each interact with the Hive metastore?",
+      "How does Delta Lake ensure ACID compliance when multiple writers are writing to the same table concurrently?"
+    ]
+  },
+  {
+    "day": 6,
+    "topic": "DataFrame Transformations: Built-in Functions, Expressions, and UDFs",
+    "resource": {
+      "title": "Spark SQL Built-in Functions Reference",
+      "url": "https://spark.apache.org/docs/latest/api/python/reference/pyspark.sql/functions.html"
+    },
+    "concepts": [
+      "Core transformations: select, selectExpr, filter/where, withColumn, withColumnRenamed, drop, cast, alias",
+      "Aggregations: groupBy().agg(), countDistinct, approx_count_distinct, collect_list, collect_set, first, last",
+      "String functions: regexp_replace, split, concat_ws, trim, upper, lower, substring, instr, like",
+      "Date/time functions: to_date, to_timestamp, date_diff, date_add, date_trunc, year/month/dayofweek, from_unixtime",
+      "Null handling: isNull, isNotNull, coalesce, nvl, fillna/na.fill, dropna/na.drop, when/otherwise",
+      "Array and map functions: explode, explode_outer, posexplode, array_contains, array_distinct, map_keys, map_values",
+      "Window functions: lead, lag, row_number, rank, dense_rank, sum/avg/count over window with partitionBy/orderBy",
+      "Python UDFs: udf() decorator, return type annotation, performance penalty (Python-JVM serialization overhead)",
+      "Pandas UDFs (vectorized UDFs): pandas_udf with PandasUDFType — batch processing with Arrow, much faster than row UDFs",
+      "UDF best practices: prefer built-in functions, use Pandas UDF when UDF is unavoidable, avoid UDFs on large datasets"
+    ],
+    "hands_on_tasks": [
+      "Build a transformation pipeline that uses at least 10 different built-in functions (string, date, null-handling, array) on a realistic dataset and confirm the physical plan shows no Python UDF nodes",
+      "Write a row-level Python UDF, a Pandas UDF, and an equivalent built-in function expression that compute the same result — benchmark all three on 10 million rows and record the speedup ratio",
+      "Implement a window function that computes 7-day rolling average, previous row value (lag), and row rank within group — verify correctness on edge cases (partition start/end, null values)",
+      "Use explode() on an array column to normalize a nested JSON dataset, then use collect_list() with a window to re-aggregate back — confirm round-trip correctness",
+      "Write a complex selectExpr() that uses SQL string expressions for column derivation and compare the execution plan to the equivalent column API expression — confirm they produce identical plans"
+    ],
+    "interview_questions": [
+      "Why are Python UDFs slow in PySpark? What happens at the JVM/Python boundary and how does Pandas UDF (vectorized UDF) solve this?",
+      "What is the difference between approx_count_distinct and countDistinct? When would you use approximate aggregation in production?",
+      "Explain how window functions work in Spark. What does the window frame (ROWS BETWEEN / RANGE BETWEEN) control?",
+      "A withColumn() call on a large DataFrame with a complex expression is slow. What are three strategies to optimize it?",
+      "What is the difference between coalesce() the function and coalesce() the DataFrame method? How does Spark handle null propagation in arithmetic expressions?"
+    ]
+  },
+  {
+    "day": 7,
+    "topic": "Actions, Job Triggering, and the Cost of Operations",
+    "resource": {
+      "title": "Spark Performance Tuning Guide — Spark Official Docs",
+      "url": "https://spark.apache.org/docs/latest/tuning.html"
+    },
+    "concepts": [
+      "Actions that trigger job execution: count, collect, take, show, first, reduce, foreach, foreachPartition, write, save",
+      "Transformations that are lazy vs actions that are eager — the full distinction",
+      "count() internals: triggers a shuffle to count per partition, then driver sums — avoid for existence checks",
+      "collect() risk: pulls all data to driver heap — only safe when data is known to be small",
+      "show() vs collect(): show() is safer (limits rows), but still triggers a full job with LIMIT optimization",
+      "take(n) optimization: Spark may not process all partitions for take() — short-circuit evaluation",
+      "isEmpty() vs count() == 0: isEmpty() is more efficient — uses LIMIT 1 internally",
+      "Multiple actions on same DataFrame: each action re-runs the full computation unless the DataFrame is cached",
+      "Trigger strategies: avoid calling multiple actions on the same lineage — cache before multi-action use",
+      "foreachPartition vs foreach: foreachPartition initializes resources once per partition (e.g., DB connections)"
+    ],
+    "hands_on_tasks": [
+      "Call count(), show(), collect(), take(5), and first() on the same DataFrame and observe in the Spark UI that each creates a separate job — then cache() the DataFrame and repeat, confirming only the first job is a full scan",
+      "Replace count() == 0 with isEmpty() in a conditional check and measure the query plan difference with explain() — observe LIMIT 1 in the isEmpty plan",
+      "Write a job that calls three separate count() actions on the same transformed DataFrame without caching; observe three full scans in the Spark UI, then add cache() and confirm one scan",
+      "Implement a sink using foreachPartition that opens a database connection once per partition and writes a batch of rows — compare to foreach which opens a connection per row",
+      "Use sc.runJob() directly to execute a task on a specific subset of partitions and explain the use case for this lower-level API in incremental processing"
+    ],
+    "interview_questions": [
+      "You call df.count() three times in the same Spark application. How many Spark jobs are submitted and how can you reduce this?",
+      "What is the difference between collect() and take(n) in terms of safety and performance? When would you use each?",
+      "Why is count() expensive? What cheaper alternatives exist when you only need to check if a DataFrame is empty?",
+      "Explain the risk of using collect() in production. What would happen if a 10TB DataFrame had collect() called on it?",
+      "A Spark pipeline calls show() for debugging in production code. What are the performance implications and what should be done instead?"
+    ]
+  },
+  {
+    "day": 8,
+    "topic": "Spark SQL: Temporary Views, Catalog API, and SQL Execution",
+    "resource": {
+      "title": "Spark SQL Programming Guide — Official Documentation",
+      "url": "https://spark.apache.org/docs/latest/sql-programming-guide.html"
+    },
+    "concepts": [
+      "spark.sql() entry point: submit SQL strings to Spark SQL engine, returns DataFrame",
+      "createOrReplaceTempView(): session-scoped view, accessible only within current SparkSession",
+      "createGlobalTempView(): cross-session view in global_temp database, tied to SparkContext lifetime",
+      "Catalog API: spark.catalog.listTables(), listDatabases(), listColumns(), tableExists(), refreshTable()",
+      "Managed vs external tables: managed tables delete data on DROP TABLE, external tables do not",
+      "Hive metastore integration: Spark can use embedded Derby metastore (dev) or external Hive metastore (prod)",
+      "SQL and DataFrame API equivalence: identical execution plans after Catalyst analysis phase",
+      "Subquery support: correlated and uncorrelated subqueries, EXISTS, IN, scalar subqueries in Spark SQL",
+      "SQL window functions: OVER (PARTITION BY ... ORDER BY ... ROWS BETWEEN ...) syntax in Spark SQL",
+      "Cross-session and cross-application state: temp views do not persist across sessions — use tables for persistence"
+    ],
+    "hands_on_tasks": [
+      "Create a temp view from a DataFrame, query it with spark.sql(), join it with another view, and verify that the resulting execution plan is identical to the equivalent DataFrame API join using explain()",
+      "Register a global temp view, create a second SparkSession in the same application, and query the global temp view from the second session — confirm session-scoped temp view is NOT accessible from the second session",
+      "Use the Catalog API to list all tables, check if a table exists before creating it, and call refreshTable() after writing new data — explain when refreshTable() is necessary",
+      "Write a complex analytical SQL query using window functions, CTEs (WITH clause), and subqueries against a temp view; then rewrite it using the DataFrame API and confirm explain() outputs are equivalent",
+      "Create a managed table vs an external table using CREATE TABLE SQL, drop both tables, and verify that the managed table's data is deleted while the external table's files remain"
+    ],
+    "interview_questions": [
+      "What is the difference between createOrReplaceTempView and createGlobalTempView? When would you choose one over the other?",
+      "Does using spark.sql() have any performance difference versus the DataFrame API? Explain the execution path of both through Catalyst.",
+      "What is the difference between a managed table and an external table in Spark/Hive? What are the implications of DROP TABLE on each?",
+      "When would you need to call spark.catalog.refreshTable()? What problem does it solve?",
+      "A SQL query uses a correlated subquery. How does Spark handle correlated subqueries — does it execute them row by row?"
+    ]
+  },
+  {
+    "day": 9,
+    "topic": "Catalyst Optimizer: Logical and Physical Planning",
+    "resource": {
+      "title": "Deep Dive into Spark SQL Catalyst Optimizer — Databricks Blog",
+      "url": "https://www.databricks.com/blog/2015/04/13/deep-dive-into-spark-sqls-catalyst-optimizer.html"
+    },
+    "concepts": [
+      "Catalyst pipeline: Unresolved Logical Plan -> Analyzed Logical Plan -> Optimized Logical Plan -> Physical Plans -> Selected Physical Plan -> Code Generation",
+      "Analysis phase: resolves column names and data types against catalog metadata — produces Analyzed Logical Plan",
+      "Logical optimization rules: predicate pushdown, column pruning, constant folding, null propagation, boolean simplification",
+      "Physical planning: generates multiple candidate physical plans and picks the lowest cost using CBO (Cost-Based Optimizer)",
+      "Cost-Based Optimizer (CBO): uses column statistics (min, max, distinct count, nulls) to estimate cardinality and choose join strategies",
+      "Rule-based optimization vs cost-based optimization: RBO always applies, CBO requires ANALYZE TABLE to collect stats",
+      "Whole-stage code generation (Tungsten): compiles physical plan stages into single JVM bytecode functions, eliminating virtual function calls",
+      "explain() levels: explain() (basic), explain('extended') (all plan stages), explain('codegen') (generated JVM bytecode), explain('cost') (CBO estimates), explain('formatted') (structured)",
+      "df.explain(True) is equivalent to explain('extended') — always use this for debugging",
+      "Common Catalyst optimizations: filter pushdown past joins, join reordering with CBO, subquery unnesting, expression simplification"
+    ],
+    "hands_on_tasks": [
+      "Write a query with a filter applied AFTER a join (logically), then use explain('extended') to observe that Catalyst has pushed the filter BEFORE the join in the optimized logical plan",
+      "Run ANALYZE TABLE on a table and then on an unanalyzed table; write a join query on both and compare the physical plans with explain('cost') — observe how CBO changes the join strategy when statistics are present",
+      "Enable explain('codegen') on a simple filter+aggregate query and examine the generated Java bytecode — identify the single-function compilation that whole-stage code gen produces",
+      "Create a query with a constant expression like 1 + 2 + 3 and use explain('extended') to confirm Catalyst folds it to the constant 6 in the optimized plan",
+      "Disable a specific Catalyst optimizer rule using spark.conf.set('spark.sql.optimizer.excludedRules', 'org.apache.spark.sql.catalyst.optimizer.PushPredicateThroughJoin') and observe the impact on query plan and performance"
+    ],
+    "interview_questions": [
+      "Walk me through the four phases of the Catalyst optimizer. What happens in each phase?",
+      "What is the difference between rule-based optimization and cost-based optimization in Catalyst? What must you do to enable CBO?",
+      "What is whole-stage code generation (Tungsten)? Why is it a significant performance improvement over the Volcano iterator model?",
+      "You write a query that filters data after a join. Does Catalyst reorder this? How can you verify using explain()?",
+      "What are column statistics in the context of CBO? How are they collected and how do they affect physical plan selection?"
+    ]
+  },
+  {
+    "day": 10,
+    "topic": "Spark SQL Advanced: Window Functions, Subqueries, and Complex Expressions",
+    "resource": {
+      "title": "Spark SQL Reference: Window Functions and Analytical Queries",
+      "url": "https://spark.apache.org/docs/latest/sql-ref-syntax-qry-select-window.html"
+    },
+    "concepts": [
+      "Window function anatomy: function() OVER (PARTITION BY cols ORDER BY cols frame_spec)",
+      "Frame specification: ROWS BETWEEN (physical rows), RANGE BETWEEN (value-based range), CURRENT ROW, UNBOUNDED PRECEDING/FOLLOWING",
+      "Ranking functions: row_number (unique rank, no ties), rank (ties leave gaps), dense_rank (ties no gaps), percent_rank, ntile",
+      "Offset functions: lag(col, n, default), lead(col, n, default) — accessing adjacent rows without self-join",
+      "Aggregate window functions: sum, avg, min, max, count with cumulative, sliding, or complete partition frames",
+      "Window function execution: sort per partition + scan — expensive, avoid unnecessary windows",
+      "Subquery types in Spark SQL: scalar subquery, IN/NOT IN subquery, EXISTS/NOT EXISTS, lateral view",
+      "CTEs (Common Table Expressions): WITH clause for query readability and reuse — compiled same as subqueries",
+      "LATERAL VIEW with EXPLODE: unnest arrays/maps inline in SQL queries",
+      "Pivot and unpivot: PIVOT for cross-tabulation, stack() for unpivot"
+    ],
+    "hands_on_tasks": [
+      "Implement three different frame specifications (ROWS BETWEEN 6 PRECEDING AND CURRENT ROW, RANGE BETWEEN INTERVAL 7 DAYS PRECEDING AND CURRENT ROW, and UNBOUNDED PRECEDING) and compare results on a time-series dataset with duplicate timestamps",
+      "Solve the 'top-N per group' problem using row_number() in a window, then rewrite using rank() — explain when each is the correct choice based on tie-breaking requirements",
+      "Write a query that replaces a self-join with a lag()/lead() window function and verify the execution plan is more efficient using explain()",
+      "Implement a sessionization query that assigns a session ID to user events where a new session starts if the gap between events exceeds 30 minutes — use lag() and sum() window functions",
+      "Write a complex CTE chain (3+ levels) and use explain('extended') to verify Catalyst inlines CTEs into the query plan rather than materializing them as separate subqueries"
+    ],
+    "interview_questions": [
+      "Explain the difference between ROWS BETWEEN and RANGE BETWEEN in a window function frame. Give an example where they produce different results.",
+      "How would you implement sessionization in Spark SQL? Describe the window function approach step by step.",
+      "When would you use row_number() vs rank() vs dense_rank()? Give an interview scenario where the wrong choice would produce incorrect results.",
+      "Are CTEs materialized in Spark SQL? How can you tell from the execution plan, and what are the implications for reuse vs. performance?",
+      "How do you implement a running total that resets at the start of each month? Write the SQL or DataFrame API code."
+    ]
+  },
+  {
+    "day": 11,
+    "topic": "Spark Partitioning Fundamentals and Partition Sizing",
+    "resource": {
+      "title": "Spark SQL Performance Tuning — Partition Configuration",
+      "url": "https://spark.apache.org/docs/latest/sql-performance-tuning.html"
+    },
+    "concepts": [
+      "Partition as the unit of parallelism: each partition maps to exactly one task",
+      "Input partitions: determined by file size, spark.sql.files.maxPartitionBytes (default 128MB), number of files",
+      "Shuffle partitions: created during wide transformations, controlled by spark.sql.shuffle.partitions (default 200)",
+      "Why default 200 shuffle partitions is wrong for most jobs: too many for small data, too few for large data",
+      "Optimal partition count heuristic: 2-4x the total number of CPU cores, sized 100-200MB each",
+      "Partition size formula: total_data_size / target_partition_size = target_partition_count",
+      "spark.sql.files.minPartitionNum: minimum partition count regardless of file sizes",
+      "spark.default.parallelism: controls default partitions for RDD operations (not DataFrame shuffle partitions)",
+      "Relationship between partition count and memory pressure: too few = OOM, too many = scheduling overhead",
+      "Checking partition sizes: df.rdd.mapPartitions(lambda it: [sum(1 for _ in it)]).collect() to count rows per partition"
+    ],
+    "hands_on_tasks": [
+      "Read a 1GB Parquet dataset and print the number of input partitions; then change spark.sql.files.maxPartitionBytes to 32MB and 256MB and compare the resulting partition counts and read performance",
+      "Run a groupBy aggregation with spark.sql.shuffle.partitions=200 on a 10MB dataset; observe 200 output files, most nearly empty; then set it to 4 and repeat — compare performance",
+      "Write a function that inspects a DataFrame's partition size distribution using df.rdd.mapPartitions and identifies whether partitions are too small, too large, or skewed",
+      "Create a dataset of 1 billion rows, calculate the optimal number of shuffle partitions for a cluster with 10 executors at 4 cores each, configure it, and verify with explain()",
+      "Use spark.conf.set() to dynamically change spark.sql.shuffle.partitions between pipeline stages that process different data volumes in a single application"
+    ],
+    "interview_questions": [
+      "What is the default value of spark.sql.shuffle.partitions and why is it problematic for most production jobs?",
+      "How do you determine the optimal number of partitions for a Spark job? Walk me through your reasoning process.",
+      "What controls the number of input partitions when reading a Parquet file? What configuration properties can you tune?",
+      "A Spark job has 10 executors with 4 cores each. It is processing 40GB of data with 200 shuffle partitions. Is this optimal? What would you change?",
+      "What is the difference between spark.sql.shuffle.partitions and spark.default.parallelism? Which one matters for DataFrame operations?"
+    ]
+  },
+  {
+    "day": 12,
+    "topic": "Repartition vs Coalesce: When, Why, and How",
+    "resource": {
+      "title": "Spark DataFrame API: repartition and coalesce",
+      "url": "https://spark.apache.org/docs/latest/api/python/reference/pyspark.sql/api/pyspark.sql.DataFrame.repartition.html"
+    },
+    "concepts": [
+      "repartition(n): always performs a full shuffle, distributes data evenly using round-robin, produces exactly n equal-sized partitions",
+      "repartition(n, col): hash-partitions by column, all rows with same key go to same partition — useful before joins and groupBy",
+      "coalesce(n): reduces partition count WITHOUT a shuffle by merging partitions on the same executor — partitions may be unequal",
+      "Why coalesce can create skew: merges adjacent partitions, so if input partitions are skewed, coalesce inherits that skew",
+      "coalesce to 1: only one executor writes, rest are idle — use for small final outputs, never for large data",
+      "repartitionByRange(n, col): partitions by sorted ranges of a column, useful for range-based queries and sorted writes",
+      "When to prefer repartition over coalesce: when you need even distribution, when upstream data is skewed",
+      "When to prefer coalesce over repartition: when reducing partitions for output file count, avoiding unnecessary shuffle",
+      "Impact on downstream operations: repartition before groupBy can pre-hash for shuffle, reducing shuffle work",
+      "Spark UI evidence: repartition shows Exchange node in plan; coalesce shows narrower dependency"
+    ],
+    "hands_on_tasks": [
+      "Create a DataFrame with intentional skew (90% of data in one partition), call coalesce(4) and repartition(4), then inspect partition sizes using mapPartitions — confirm coalesce preserves skew while repartition equalizes",
+      "Use repartition('user_id') before a groupBy('user_id') and verify with explain() that the groupBy no longer requires an additional Exchange (shuffle) node because data is already partitioned correctly",
+      "Measure the time to write a 500MB DataFrame with 1000 partitions vs coalesce(10) then write vs repartition(10) then write — record file counts and write durations",
+      "Implement a pipeline stage function that accepts a target partition count and automatically chooses between repartition and coalesce based on whether the current partition count is increasing or decreasing",
+      "Use repartitionByRange('date') to write time-series data and verify that a subsequent range query with a date filter can use range partition pruning — inspect the scan metrics in the Spark UI"
+    ],
+    "interview_questions": [
+      "What is the fundamental difference between repartition() and coalesce()? When would using coalesce() be a mistake?",
+      "You have a 100-partition DataFrame that you want to write as 5 files. Should you use repartition(5) or coalesce(5)? Justify your choice.",
+      "Explain how repartition(col) differs from repartition(n). How can pre-partitioning by a key improve downstream aggregation performance?",
+      "A coalesce(1) is used in a production pipeline to write a single output file. The job is very slow at the final stage. What is happening and how would you fix it?",
+      "What is repartitionByRange() and how does it differ from repartition()? What use cases make it the better choice?"
+    ]
+  },
+  {
+    "day": 13,
+    "topic": "Narrow and Wide Transformations: Shuffles and Stage Boundaries",
+    "resource": {
+      "title": "Spark Shuffle Documentation and Internals — Spark Tuning Guide",
+      "url": "https://spark.apache.org/docs/latest/tuning.html#data-serialization"
+    },
+    "concepts": [
+      "Narrow transformations: each output partition depends on at most one input partition — map, filter, select, withColumn, union (for same partition scheme)",
+      "Wide transformations: output partitions depend on multiple input partitions — groupBy, join, distinct, orderBy, repartition",
+      "Shuffle mechanics: map phase (write shuffle files partitioned by hash key), reduce phase (fetch and merge shuffle files from all mappers)",
+      "Sort-based shuffle (SortShuffleManager): maps write sorted, partitioned files; reducers merge-sort — current default",
+      "Shuffle write vs shuffle read: shuffle write happens at end of map stage, shuffle read at start of reduce stage",
+      "External shuffle service: allows executor shuffle files to survive executor crashes, required for dynamic allocation",
+      "Shuffle spill: when shuffle data doesn't fit in execution memory, it spills to disk — major source of slowness",
+      "Identifying shuffles: Exchange operator in explain() physical plan, shuffle read/write metrics in Spark UI stage details",
+      "Minimizing shuffles: pre-partition by join/group key, use broadcast join for small tables, push filters before joins",
+      "Network I/O in shuffle: shuffle traffic goes across network — network bandwidth is often the bottleneck in shuffles"
+    ],
+    "hands_on_tasks": [
+      "Build a pipeline with 6 transformations — identify which are narrow and which are wide using explain() — count the number of Exchange nodes and verify it matches the number of wide transformations",
+      "Write two versions of a pipeline: one with filter applied before groupBy, another with filter after — use explain() to show that Catalyst pushes the pre-groupBy filter and confirm with stage metrics that the first has less data shuffled",
+      "Induce a shuffle spill by limiting executor memory (spark.executor.memory=512m) and running a large groupBy — observe the spill metrics in the Spark UI stage details tab",
+      "Measure shuffle read/write bytes in the Spark UI for a sort merge join on two large DataFrames; then rewrite using broadcast join for the smaller DataFrame and compare shuffle metrics",
+      "Read Spark event logs to extract shuffle read/write metrics programmatically using the REST API (localhost:4040/api/v1/applications/{appId}/stages) and build a report of shuffle overhead per stage"
+    ],
+    "interview_questions": [
+      "Give three examples each of narrow and wide transformations. What makes a transformation 'wide' at the physical execution level?",
+      "Describe what happens physically during a Spark shuffle. What are the map and reduce phases?",
+      "What is shuffle spill and why is it so damaging to performance? How do you detect it and what do you do about it?",
+      "A Spark job has an orderBy() at the end of the pipeline. What does this do to the number of partitions, and why is a global sort expensive?",
+      "How does the external shuffle service work and why is it required when dynamic resource allocation is enabled?"
+    ]
+  },
+  {
+    "day": 14,
+    "topic": "Advanced Partitioning: File Partitions, Skew Detection, and Small Files",
+    "resource": {
+      "title": "Databricks Best Practices for Data Layout and Partitioning",
+      "url": "https://docs.databricks.com/en/tables/partitions.html"
+    },
+    "concepts": [
+      "Hive-style partitioning on disk: directory structure like year=2024/month=01/day=15, enables partition pruning at file scan level",
+      "Partition column cardinality: low-cardinality columns (year, month, country) good for partitioning; high-cardinality (user_id) creates too many small files",
+      "Small files problem: millions of tiny files cause excessive metadata operations on the namenode/object store, slow listing, high task scheduling overhead",
+      "File consolidation strategies: periodic OPTIMIZE in Delta Lake, compaction jobs using repartition().write.mode('overwrite')",
+      "Partition skew at file level: one partition date may have 10x more data than others — affects parallelism and causes OOM",
+      "spark.sql.files.maxPartitionBytes: limits how much data Spark puts in a single partition when reading files",
+      "spark.sql.files.openCostInBytes: estimated cost to open a file — used to combine small files into same partition during read",
+      "Auto-compaction in Delta Lake: spark.databricks.delta.autoCompact.enabled, minFileSize, maxFileSize settings",
+      "Z-ordering: multi-dimensional clustering technique in Delta Lake that co-locates related data for better predicate pushdown",
+      "Partition evolution: challenges of changing partition columns on existing data — requires rewrite of all historical data"
+    ],
+    "hands_on_tasks": [
+      "Write a dataset partitioned by (year, month, day) at three different cardinalities; compare the number of files, metadata overhead, and query time for a point query vs a range scan",
+      "Simulate the small files problem: write 10,000 one-row Parquet files, measure the read time; then compact them to 10 files and measure again — calculate the speedup ratio",
+      "Detect partition skew in a real dataset by listing partition sizes using df.groupBy(partition_col).count().orderBy(col('count').desc()) and identify the top 3 largest partitions relative to the median",
+      "Implement a compaction job for a date-partitioned table that reads each date partition, repartitions to target file size, and overwrites that partition only (using dynamic partition overwrite)",
+      "Configure spark.sql.files.openCostInBytes to combine small files and verify in explain() that fewer partitions are created for a directory of many small files"
+    ],
+    "interview_questions": [
+      "What is the small files problem in Spark? What causes it and what are its symptoms in production?",
+      "How do you decide which column to partition a Parquet dataset by? What cardinality is appropriate and what are the risks of high-cardinality partitioning?",
+      "Explain partition pruning. How does Spark determine which files to skip when reading a partitioned dataset?",
+      "A team has been writing daily data to a Parquet table partitioned by date for 3 years. The table now has 3TB of data. How would you compact it without downtime?",
+      "What is Z-ordering in Delta Lake? How does it differ from partitioning and when is it the better choice?"
+    ]
+  },
+  {
+    "day": 15,
+    "topic": "Partition Tuning for Production: AQE Coalescing and Configuration Strategy",
+    "resource": {
+      "title": "Spark SQL Performance Tuning: Adaptive Query Execution",
+      "url": "https://spark.apache.org/docs/latest/sql-performance-tuning.html#adaptive-query-execution"
+    },
+    "concepts": [
+      "Static vs dynamic partition count: setting spark.sql.shuffle.partitions statically vs letting AQE coalesce post-shuffle",
+      "AQE coalescing of shuffle partitions: combines adjacent small shuffle partitions into one based on actual data size after shuffle write",
+      "spark.sql.adaptive.coalescePartitions.minPartitionSize: minimum size threshold for AQE coalescing (default 1MB)",
+      "spark.sql.adaptive.advisoryPartitionSizeInBytes: target partition size for AQE coalescing (default 64MB)",
+      "Setting spark.sql.shuffle.partitions=1000 with AQE: AQE will coalesce down to the right number — safe starting point",
+      "Per-stage partition configuration: using repartition() or coalesce() at specific pipeline points to override AQE globally",
+      "spark.sql.files.maxPartitionBytes effect on input parallelism: larger files need higher maxPartitionBytes to avoid too many small tasks",
+      "Task size guidance: each task should process 100-500MB ideally; tasks under 10MB are too small, over 1GB risk OOM",
+      "Partition count vs executor core count: having 2-4 partitions per core ensures all cores are busy without too much scheduling overhead",
+      "Production tuning workflow: start with AQE enabled, profile Spark UI, identify stage with worst task imbalance, tune that stage first"
+    ],
+    "hands_on_tasks": [
+      "Run the same groupBy query with AQE disabled and spark.sql.shuffle.partitions=200, then with AQE enabled and spark.sql.shuffle.partitions=2000 — compare actual partition counts post-coalesce and end-to-end time",
+      "Build a multi-stage pipeline where different stages process dramatically different data volumes; use different repartition() counts between stages and measure whether explicit control beats AQE",
+      "Write a tuning advisor function that takes a DataFrame, runs a sample job, inspects Spark UI metrics via the REST API, and recommends an optimal shuffle partition count",
+      "Simulate a 100-node cluster configuration (not actual execution, but through config) and calculate optimal values for spark.sql.shuffle.partitions, spark.sql.files.maxPartitionBytes, and task target size for a 1TB daily load",
+      "Implement a pipeline configuration class that sets all partition-related Spark configs as a coherent profile (small/medium/large cluster profiles) and document the reasoning behind each setting"
+    ],
+    "interview_questions": [
+      "You have a cluster with 50 executors at 8 cores each. Your job processes 500GB. What spark.sql.shuffle.partitions value would you set and why?",
+      "Explain how AQE's partition coalescing works. What metric does it use to decide how many partitions to merge?",
+      "A pipeline has three stages processing 10GB, 500GB, and 2GB respectively. Would you use a single shuffle partition setting for all stages? What approach would you take?",
+      "What is the recommended task size for a Spark job? What are the consequences of tasks being too small vs too large?",
+      "How does AQE interact with static shuffle partition configuration? Can AQE override a manually set repartition() call?"
+    ]
+  },
+  {
+    "day": 16,
+    "topic": "Broadcast Join: Internals, Configuration, and Pitfalls",
+    "resource": {
+      "title": "Spark SQL Joins and Join Hints — Official Documentation",
+      "url": "https://spark.apache.org/docs/latest/sql-performance-tuning.html#join-strategy-hints-for-sql-queries"
+    },
+    "concepts": [
+      "Broadcast join mechanics: driver collects entire small table into memory, serializes it, sends a copy to every executor — eliminates shuffle for the large table",
+      "spark.sql.autoBroadcastJoinThreshold: default 10MB (logical plan size estimate) — Spark auto-broadcasts tables smaller than this",
+      "Broadcast hint: /*+ BROADCAST(table) */ in SQL, broadcast() function in DataFrame API — forces broadcast regardless of size",
+      "Broadcast size limitation: entire table must fit in executor memory (one copy per executor); a 1GB table with 100 executors needs 100GB total memory",
+      "Broadcast join physical plan: BroadcastHashJoin operator vs SortMergeJoin — no Exchange (shuffle) on the broadcast side",
+      "Broadcast build side selection: Spark broadcasts the smaller side; you can force the side with BROADCAST hint on specific table",
+      "When broadcast join backfires: broadcasting a large table causes OOM on executors; serializing + sending large broadcast adds latency",
+      "Nested loop join: when no join key exists (Cartesian product or non-equi-join) — extremely expensive, O(N*M)",
+      "Disabling auto-broadcast: set spark.sql.autoBroadcastJoinThreshold=-1 for deterministic join strategies in benchmarks",
+      "Broadcast join with streaming: broadcast joins are supported in structured streaming when the broadcast side is static (batch)"
+    ],
+    "hands_on_tasks": [
+      "Create a large fact table (10M rows) and a small dimension table (1000 rows); run a join without hints and observe the physical plan; then explicitly disable auto-broadcast and observe the plan switch to SortMergeJoin",
+      "Set spark.sql.autoBroadcastJoinThreshold to -1, run the same join, then add a broadcast() hint on the small table — use explain() to confirm BroadcastHashJoin appears",
+      "Deliberately broadcast a table that exceeds executor memory (e.g., set threshold to 2GB, have a 500MB table, set executor memory to 256MB) and observe the OOM error — implement a size check guard",
+      "Measure the end-to-end time for a join with broadcast vs sort-merge on tables of 100MB vs 10MB vs 1MB for the small side — find the crossover point where broadcast stops being beneficial",
+      "Implement a broadcast join in a streaming job where the dimension table is loaded from a static Parquet file and refreshed every hour using foreachBatch"
+    ],
+    "interview_questions": [
+      "Explain exactly what happens during a broadcast join. Where does the broadcast table live and how is it used in each executor?",
+      "When would a broadcast join actually hurt performance instead of help? Give two specific scenarios.",
+      "The spark.sql.autoBroadcastJoinThreshold is based on logical plan size estimates. Why might Spark make the wrong decision, and how do you override it?",
+      "You are joining a 50GB fact table with a 500MB dimension table. Should you broadcast the dimension table? What factors influence your answer?",
+      "How does a broadcast join behave in Spark Structured Streaming? What are the constraints?"
+    ]
+  },
+  {
+    "day": 17,
+    "topic": "Sort Merge Join and Shuffle Hash Join: Internals and Selection",
+    "resource": {
+      "title": "Apache Spark Join Strategies — Internals Documentation",
+      "url": "https://spark.apache.org/docs/latest/sql-performance-tuning.html"
+    },
+    "concepts": [
+      "Sort Merge Join (SMJ): shuffle both sides by join key, sort each partition, merge-join sorted partitions — O(N log N) sort + O(N+M) merge",
+      "SMJ is the default for large-large joins: works for any equi-join, memory-efficient (streaming merge, no full build phase)",
+      "Shuffle Hash Join (SHJ): shuffle both sides, build in-memory hash table from smaller side, probe hash table with larger side",
+      "SHJ vs SMJ memory: SHJ requires smaller side to fit in executor memory for hash table; SMJ can spill sort to disk",
+      "When Spark chooses SHJ: smaller side is significantly smaller, spark.sql.join.preferSortMergeJoin=false, CBO estimates favor it",
+      "Join condition types: equi-join (uses SMJ or SHJ), non-equi-join (falls back to nested loop join — avoid at scale)",
+      "shuffle_hash hint: /*+ SHUFFLE_HASH(table) */ forces shuffle hash join — use when you know smaller side fits in memory",
+      "merge hint: /*+ MERGE(table) */ forces sort merge join — use for consistent, predictable behavior",
+      "shuffle_replicate_nl hint: forces shuffle-and-replicate nested loop join — for non-equi-joins where one side is small",
+      "Join key data type impact: string keys are slower to hash and compare than integer keys — prefer integer surrogate keys"
+    ],
+    "hands_on_tasks": [
+      "Write a join between two 1GB tables; observe the physical plan chooses SortMergeJoin by default; add the SHUFFLE_HASH hint and verify the plan changes to ShuffledHashJoin; compare execution time and memory usage",
+      "Set spark.sql.join.preferSortMergeJoin=false and observe which joins Spark converts to shuffle hash — then run ANALYZE TABLE on both sides to see if CBO statistics change the join selection",
+      "Create a non-equi-join condition (e.g., a.value BETWEEN b.lower AND b.upper) and observe the BroadcastNestedLoopJoin or CartesianProduct plan — document why this is dangerous at scale",
+      "Induce a sort merge join spill to disk (limit execution memory) and observe the spill metrics in Spark UI — then add SHUFFLE_HASH hint and verify if it helps or hurts under memory pressure",
+      "Write a benchmark comparing SMJ vs SHJ on tables of varying size ratios (10:1, 100:1, 1000:1) and determine the optimal crossover point where one strategy consistently outperforms the other"
+    ],
+    "interview_questions": [
+      "Explain the steps of a sort merge join. Why is it the default join strategy for large-large joins in Spark?",
+      "What is the difference between sort merge join and shuffle hash join in terms of memory requirements and use cases?",
+      "When would you explicitly force a shuffle hash join over the default sort merge join?",
+      "What happens when Spark encounters a non-equi-join condition like a.date BETWEEN b.start AND b.end? How do you optimize this?",
+      "A join between two 10GB tables is very slow. Both tables are already shuffled and sorted by the join key from a previous stage. Does Spark reuse that shuffle? Why or why not?"
+    ]
+  },
+  {
+    "day": 18,
+    "topic": "Join Optimization: Salting, Bucketing, and Join Ordering",
+    "resource": {
+      "title": "Databricks Join Optimization and Data Skew in Joins",
+      "url": "https://docs.databricks.com/en/optimizations/skew-join.html"
+    },
+    "concepts": [
+      "Join skew: one join key has massively more rows than others, causing one task to process 100x data — classic OOM and slowness cause",
+      "Identifying join skew: count rows per join key; if top keys are 10x+ the median, you have skew",
+      "Salting technique: add a random integer (0 to N-1) to the skewed key to spread it across N partitions; replicate the smaller side N times to match",
+      "AQE skew join optimization: spark.sql.adaptive.skewJoin.enabled automatically detects and splits skewed partitions, replicate other side",
+      "AQE skew detection thresholds: spark.sql.adaptive.skewJoin.skewedPartitionFactor (default 5) and spark.sql.adaptive.skewJoin.skewedPartitionThresholdInBytes (default 256MB)",
+      "Bucketed join: pre-shuffle data into fixed buckets by join key at table creation time — future joins on same key skip shuffle entirely",
+      "Bucketed join requirements: both tables must be bucketed by the same key with the same number of buckets and sorted",
+      "Join ordering (CBO): larger table as probe side, smaller as build side; Catalyst with CBO statistics reorders joins for optimal cost",
+      "Partial push-down for joins: filtering one side before join reduces data shuffled — always filter before joining",
+      "Cross join / Cartesian product: requires spark.sql.crossJoin.enabled=true, never use on large tables"
+    ],
+    "hands_on_tasks": [
+      "Create a skewed join dataset where 'null' keys represent 40% of rows; implement the salting pattern manually (add salt column, replicate small side, join, drop salt) and measure pre vs post performance",
+      "Enable AQE skew join optimization and run the same skewed join — compare the execution plan and time to the manual salting approach; tune the skewedPartitionFactor to detect your specific skew",
+      "Create two bucketed tables with the same bucket key and count; join them and use explain() to confirm the join plan does NOT contain Exchange (shuffle) nodes — compare execution time with an unbucketed join",
+      "Write a query that filters large tables BEFORE joining them; compare explain() plans where filter is before vs after join — observe how Catalyst optimizer handles both cases with and without explicit filter placement",
+      "Implement a join skew diagnostic function that takes two DataFrames and a join key, computes the skew ratio (max_count / median_count), and recommends either AQE, salting, or broadcasting based on the ratio and table sizes"
+    ],
+    "interview_questions": [
+      "What is join skew? Describe step-by-step how you would implement the salting pattern to fix a skewed join.",
+      "How does AQE's skew join optimization work? What are its advantages over manual salting? When would you still prefer manual salting?",
+      "Explain bucketed joins. What are the exact conditions required for Spark to skip the shuffle in a bucketed join?",
+      "You have a join between a 1TB fact table and a 1GB dimension table. The dimension table has 1% of its keys accounting for 90% of rows in the fact table. How do you handle this?",
+      "What is join reordering in CBO? What must be true for Catalyst to reorder multi-table joins?"
+    ]
+  },
+  {
+    "day": 19,
+    "topic": "Caching and Persistence: Storage Levels and Cache Strategy",
+    "resource": {
+      "title": "Spark RDD Programming Guide: RDD Persistence",
+      "url": "https://spark.apache.org/docs/latest/rdd-programming-guide.html#rdd-persistence"
+    },
+    "concepts": [
+      "cache() shortcut: equivalent to persist(StorageLevel.MEMORY_AND_DISK) for DataFrames (MEMORY_ONLY for RDDs)",
+      "persist(StorageLevel) explicit control: MEMORY_ONLY, MEMORY_AND_DISK, DISK_ONLY, MEMORY_ONLY_SER, MEMORY_AND_DISK_SER, OFF_HEAP",
+      "Storage level tradeoffs: MEMORY_ONLY is fastest but risks OOM; MEMORY_AND_DISK is safer; DISK_ONLY is slow but never OOMs",
+      "Serialized storage (_SER levels): stores data as serialized bytes, uses less memory but requires deserialization on read",
+      "Cache is lazy: cache() marks the DataFrame for caching but doesn't cache until the first action triggers computation",
+      "Cache invalidation: unpersist() removes cached data; stale cached results are NOT automatically invalidated when source data changes",
+      "When to cache: use when a DataFrame is accessed 2+ times in the same job, when it is the result of expensive computation",
+      "When NOT to cache: DataFrames used only once (no benefit), very large DataFrames that don't fit in memory (spills defeat the purpose), DataFrames that will be filtered differently each use",
+      "Cache statistics: view cached DataFrame sizes in Spark UI Storage tab",
+      "Off-heap caching: spark.memory.offHeap.enabled=true — useful to reduce JVM GC pressure for large cached datasets"
+    ],
+    "hands_on_tasks": [
+      "Cache a DataFrame with three different storage levels (MEMORY_ONLY, MEMORY_AND_DISK, DISK_ONLY), call show() to materialize the cache, then observe memory/disk usage in the Spark UI Storage tab for each level",
+      "Create a pipeline that uses the same DataFrame in 5 subsequent queries without caching — observe 5 separate full scans in the Spark UI; then add cache() and confirm one scan with 4 cache hits",
+      "Demonstrate stale cache: cache a DataFrame, update the source file, query again — show that cached results are returned (stale); then call unpersist() and re-query to get fresh data",
+      "Measure the speedup from caching on an iterative algorithm (e.g., a loop computing progressive aggregations on the same base DataFrame) — record time with and without caching for 5 iterations",
+      "Implement a CacheManager utility class that automatically manages cache/unpersist lifecycle based on a reference-counted usage pattern — ensuring cache is evicted when no longer needed"
+    ],
+    "interview_questions": [
+      "What is the difference between cache() and persist() in Spark? What is the default storage level for each?",
+      "Explain the storage levels in Spark. When would you choose MEMORY_AND_DISK_SER over MEMORY_AND_DISK?",
+      "Cache is lazy in Spark. What does this mean and how do you ensure a DataFrame is actually cached before you need it?",
+      "When should you NOT cache a DataFrame? Give three specific scenarios where caching hurts more than it helps.",
+      "A Spark job is running low on memory. You have several cached DataFrames. How does Spark handle memory pressure from the LRU cache eviction policy?"
+    ]
+  },
+  {
+    "day": 20,
+    "topic": "Checkpointing and Lineage Truncation",
+    "resource": {
+      "title": "Spark Structured Streaming and Checkpointing — Databricks Documentation",
+      "url": "https://docs.databricks.com/en/structured-streaming/checkpointing.html"
+    },
+    "concepts": [
+      "Problem with long lineage: iterative algorithms (ML training, graph processing) build lineages thousands of steps deep — recovery from failure requires replaying all steps",
+      "Reliable checkpointing: materializes DataFrame to HDFS/S3/ADLS as Parquet, truncates lineage — recovery reads checkpoint, not original data",
+      "Local checkpointing: faster, written to executor local disk — NOT reliable (lost if executor dies), truncates lineage for GC purposes",
+      "df.checkpoint() vs df.localCheckpoint(): reliable vs local, hdfs/object store vs executor disk",
+      "sparkContext.setCheckpointDir(): must set before using checkpoint() — points to reliable distributed storage",
+      "Checkpoint materialization: checkpoint() is EAGER by default — triggers computation immediately and writes to disk",
+      "Cache vs checkpoint: cache is JVM memory (lost on crash, fast), checkpoint is disk (survives crash, slow to read)",
+      "Streaming checkpointing: stores offsets, state, and metadata between micro-batches — different mechanism from DataFrame checkpoint",
+      "State checkpointing in stateful streaming: mapGroupsWithState, flatMapGroupsWithState use checkpoint for state survival",
+      "When to checkpoint: every 5-10 iterations in ML algorithms, before expensive joins in iterative graph algorithms, to truncate lineage over 100+ steps"
+    ],
+    "hands_on_tasks": [
+      "Build a recursive DataFrame pipeline simulating 20 iterations of a graph algorithm; call df.rdd.toDebugString() before and after checkpoint() — compare lineage depth and verify truncation",
+      "Implement a PageRank-style iterative algorithm without checkpointing; observe the growing lineage and eventual StackOverflowError at high iteration counts; add periodic checkpointing every 5 iterations to fix it",
+      "Compare recovery time after executor failure for: (1) a cached DataFrame, (2) a checkpointed DataFrame — observe that cache requires full recomputation while checkpoint reads from HDFS",
+      "Configure a streaming job with checkpointing enabled; stop and restart the job — verify that it resumes from the last committed offset rather than reprocessing from the beginning",
+      "Implement a checkpoint pruning strategy that deletes old checkpoint files after successful processing to avoid unbounded storage growth"
+    ],
+    "interview_questions": [
+      "What is the difference between caching and checkpointing in Spark? When would you use one vs the other?",
+      "Why do iterative Spark algorithms eventually fail with a StackOverflowError? How does checkpointing solve this?",
+      "What is the difference between df.checkpoint() and df.localCheckpoint()? When is each appropriate?",
+      "In Structured Streaming, what does checkpointing store? What happens if you delete the checkpoint directory and restart a streaming job?",
+      "A Spark ML training job fails at iteration 450 of 1000. Without checkpointing, what must happen? How would you implement checkpointing to minimize restart cost?"
+    ]
+  },
+  {
+    "day": 21,
+    "topic": "Predicate Pushdown and Column Pruning: Minimizing I/O",
+    "resource": {
+      "title": "Spark SQL Performance Tuning: Pushdown Optimization",
+      "url": "https://spark.apache.org/docs/latest/sql-performance-tuning.html"
+    },
+    "concepts": [
+      "Predicate pushdown: filtering data at the data source layer before reading into Spark — reduces bytes read from disk/network",
+      "Column pruning: only reading columns actually referenced in the query from columnar formats (Parquet, ORC) — reduces I/O significantly",
+      "Parquet predicate pushdown: filter conditions pushed into Parquet row group min/max statistics and bloom filters",
+      "Parquet column pruning: Parquet's columnar format enables reading only selected columns — critical for wide tables with 100+ columns",
+      "ORC pushdown: similar to Parquet but with ORC-specific index structures (indexes, bloom filters)",
+      "JDBC pushdown: filter predicates translated to SQL WHERE clauses and sent to the database — reduces result set size",
+      "Limitations of pushdown: complex expressions (UDFs, non-deterministic functions) cannot be pushed down; OR conditions often prevent pushdown; case sensitivity in column names",
+      "Verifying pushdown with explain(): look for PushedFilters in the FileScan operator of the physical plan",
+      "Defeating pushdown: applying transformations before filters, wrapping columns in functions (year(date_col) — Spark cannot push this to Parquet metadata)",
+      "Spark 3.x improved pushdown: string predicates, date/timestamp predicates, nested column pushdown in Delta Lake"
+    ],
+    "hands_on_tasks": [
+      "Read a Parquet file with 20 columns and select only 3 columns; use explain() to find the 'ReadSchema' in the FileScan operator and verify only 3 columns are in the read schema",
+      "Apply a filter to a Parquet DataFrame before and after a map() transformation; use explain() to observe that the filter before map() shows PushedFilters in FileScan, while the filter after map() does not",
+      "Wrap a filter column in a function: filter(year(col('date')) == 2024) vs filter(col('date') >= '2024-01-01'); compare PushedFilters in explain() — observe that the function form cannot be pushed down",
+      "Write a JDBC query with a filter; use explain() to observe the pushed SQL WHERE clause in the JDBCRelation scan; then add a UDF to the filter and observe the pushdown is lost",
+      "Implement a query that reads a 50-column Parquet table but only selects 5 columns — measure I/O bytes with and without explicit column selection to quantify the column pruning benefit"
+    ],
+    "interview_questions": [
+      "What is predicate pushdown? How does Spark implement it for Parquet files?",
+      "How does column pruning reduce I/O when reading Parquet? Why doesn't it help as much with CSV files?",
+      "You write a filter like filter(year(col('event_date')) == 2024). Is this filter pushed down to the data source? Why not, and how do you rewrite it to enable pushdown?",
+      "How do you verify in Spark that predicate pushdown is actually happening? What do you look for in the execution plan?",
+      "What are the limitations of JDBC predicate pushdown? Name three filter types that cannot be pushed down to a relational database."
+    ]
+  },
+  {
+    "day": 22,
+    "topic": "Partition Pruning: Static, Dynamic, and Runtime Filtering",
+    "resource": {
+      "title": "Dynamic Partition Pruning in Apache Spark 3.0 — Databricks Documentation",
+      "url": "https://docs.databricks.com/en/optimizations/dynamic-partition-pruning.html"
+    },
+    "concepts": [
+      "Static partition pruning: filter on a partition column with a literal value — Spark skips entire directories at plan time",
+      "Dynamic partition pruning (DPP): Spark injects a subquery from the dimension side of a join to filter fact table partitions at runtime",
+      "DPP requirement: the fact table must be partitioned on the join key; the filter values are determined at runtime from the dimension query result",
+      "DPP implementation: Spark builds the dimension side first (often as a broadcast), then uses the result as a runtime filter on the fact partition scan",
+      "spark.sql.optimizer.dynamicPartitionPruning: enabled by default in Spark 3.x",
+      "Reuse broadcast in DPP: when the dimension side is small enough to broadcast, Spark reuses the broadcast as the runtime filter — zero extra cost",
+      "DPP vs broadcast join: DPP prunes files before reading; broadcast join still reads all files but avoids fact-side shuffle — DPP is better when filter eliminates most partitions",
+      "Column statistics and bloom filters: Delta Lake file-level statistics used for additional runtime filtering beyond partition columns",
+      "Identifying DPP in explain(): look for 'dynamicpruningexpression' or 'PartitionFilters' in the FileScan operator",
+      "When DPP doesn't activate: non-partitioned tables, partition column not in join key, complex join conditions"
+    ],
+    "hands_on_tasks": [
+      "Create a fact table partitioned by date and a dimension table with date filter; join them and use explain() to observe DPP — identify the 'dynamicpruningexpression' in the FileScan of the fact table",
+      "Disable DPP (spark.sql.optimizer.dynamicPartitionPruning=false) and re-run the join; observe in Spark UI metrics how many more files are scanned and how execution time changes",
+      "Implement a query where DPP would trigger but the join key is NOT the partition column — verify DPP does not activate and explain why",
+      "Build a star schema with fact table partitioned by date and 3 dimension tables; write a query that joins all four — observe how many DPP subqueries are injected (one per dimension)",
+      "Compare file scan metrics (files read, bytes read) with and without DPP for a query that filters to 1 day out of 365 partitioned days — calculate the I/O reduction ratio"
+    ],
+    "interview_questions": [
+      "What is dynamic partition pruning? How is it different from static partition pruning?",
+      "Explain how DPP is implemented in Spark. What happens at runtime when DPP activates?",
+      "When does DPP NOT activate? Give three conditions that prevent DPP from working.",
+      "How does DPP interact with broadcast join optimization? When does Spark reuse the broadcast for DPP?",
+      "A star schema query joins a 10TB fact table (partitioned by date) with a dimension table filtered to one country. DPP is enabled. What is the execution flow and what I/O savings do you expect?"
+    ]
+  },
+  {
+    "day": 23,
+    "topic": "Adaptive Query Execution (AQE): Runtime Query Optimization",
+    "resource": {
+      "title": "Adaptive Query Execution: Speeding Up Spark SQL at Runtime — Databricks",
+      "url": "https://docs.databricks.com/en/optimizations/aqe.html"
+    },
+    "concepts": [
+      "AQE overview: Spark 3.0+ feature that re-optimizes query plans at runtime using actual shuffle statistics, unlike static Catalyst optimization",
+      "Three AQE features: (1) coalescing shuffle partitions, (2) converting sort merge join to broadcast, (3) skew join optimization",
+      "AQE coalescing: after each shuffle, AQE reads actual partition sizes and merges small adjacent partitions — solves 200-partition problem",
+      "AQE join conversion: if after shuffle one side is small enough for broadcast, AQE converts the SMJ to broadcast join at runtime",
+      "AQE skew join: detects skewed partitions post-shuffle and splits them, replicates the corresponding ranges from the other side",
+      "spark.sql.adaptive.enabled: true by default in Spark 3.2+ — verify it is not disabled in your cluster config",
+      "spark.sql.adaptive.coalescePartitions.enabled: controls partition coalescing feature specifically",
+      "spark.sql.adaptive.advisoryPartitionSizeInBytes: target partition size for coalescing (default 64MB in Spark 3, 128MB in Databricks)",
+      "AQE limitations: does not help with reading-side (input partitions), requires actual shuffle to observe stats — first stage of a job is not AQE-optimized",
+      "Debugging AQE plans: executed plan (df.queryExecution.executedPlan) shows AQE-modified plan; explain() shows initial plan"
+    ],
+    "hands_on_tasks": [
+      "Run a query with 200 shuffle partitions on a 100MB dataset with AQE enabled; inspect the final partition count in Spark UI — verify AQE coalesced most empty partitions down to a small number",
+      "Create a join where both sides initially appear large (disabling AQE temporarily), then enable AQE — observe that AQE re-evaluates after shuffling and converts the SMJ to a broadcast join",
+      "Simulate skewed data (80% of keys in one value) and run a join with AQE skew join enabled; use Spark UI to confirm the skewed partition was split and tasks are more evenly distributed",
+      "Compare df.explain() (pre-execution plan) with str(df.queryExecution.executedPlan) (post-execution AQE plan) and identify differences introduced by AQE at runtime",
+      "Deliberately disable each AQE sub-feature independently and measure the performance impact on a complex query — document which sub-feature provides the most benefit for your specific workload"
+    ],
+    "interview_questions": [
+      "What is AQE and why was it introduced? What problem does it solve that static Catalyst optimization cannot?",
+      "Describe the three main features of AQE. Which one do you think provides the most value in typical production workloads?",
+      "What are the limitations of AQE? Name three scenarios where AQE cannot help.",
+      "How does AQE's join conversion work? What data does it use to decide to convert a sort merge join to a broadcast join at runtime?",
+      "AQE is enabled by default in Spark 3.2+. Why might you ever want to disable it? Give a specific scenario."
+    ]
+  },
+  {
+    "day": 24,
+    "topic": "Data Skew: Detection, Diagnosis, and Advanced Remediation",
+    "resource": {
+      "title": "Handling Data Skew in Apache Spark — Databricks Blog",
+      "url": "https://www.databricks.com/blog/2016/05/23/apache-spark-as-a-compiler-joining-a-billion-rows-per-second-on-a-laptop.html"
+    },
+    "concepts": [
+      "Data skew definition: non-uniform distribution of data across partitions — one or few partitions contain disproportionately more data",
+      "Symptoms of skew: one task takes 10-100x longer than others (stragglers in Spark UI), OOM errors in single tasks, tasks completing but 1 task stuck",
+      "Diagnosing skew: Spark UI Stage page task duration timeline, max task duration vs median duration, shuffle read size distribution",
+      "Key skew vs data volume skew: key skew (many rows per key in a join), partition skew (uneven file distribution in read)",
+      "Skew in groupBy: keys with huge counts dominate single partitions — use AQE or salting to spread them",
+      "Skew in joins: join keys with many matches cause single reducer to process all matching rows — most common source of production OOM",
+      "Salting for join skew: append random integer (0..N-1) to skewed keys in fact table; explode dimension table to match all salt values",
+      "AQE skew join: automatic detection and splitting of skewed partitions — preferred over manual salting when AQE covers your case",
+      "Two-phase aggregation for groupBy skew: first aggregation with salt key reduces data volume, second aggregation removes salt to produce final result",
+      "Bloom filters for skew detection: identify high-frequency keys before executing expensive joins"
+    ],
+    "hands_on_tasks": [
+      "Generate a skewed dataset (key 'NULL' = 50% of rows, 9 other keys = 50% split evenly); run a groupBy and observe in Spark UI that one task processes 50% of data while others each process ~5%",
+      "Implement manual salting for a skewed join: add salt column to fact table (rand integer 0..9), explode the dimension table with 10 copies (one per salt value), join on composite key, then drop salt and re-aggregate",
+      "Enable AQE skew join and adjust skewedPartitionFactor and skewedPartitionThresholdInBytes to match your skew characteristics — run the same skewed join and compare task duration distribution before and after",
+      "Implement two-phase aggregation: first groupBy('skewed_key', 'salt').agg(partial_sum), then groupBy('skewed_key').agg(total_sum) — verify it produces the same result as single-phase aggregation but with even task distribution",
+      "Write a skew diagnostic tool that reads a DataFrame, computes per-key statistics, identifies the top-10 skewed keys, and outputs a recommended remediation strategy (AQE, salting, broadcasting, or filtering)"
+    ],
+    "interview_questions": [
+      "How do you identify data skew in a Spark job? Walk me through what you look at in the Spark UI.",
+      "Explain the salting technique for handling skew in a join. What are its limitations?",
+      "What is the difference between AQE skew join handling and manual salting? When would you prefer manual salting over relying on AQE?",
+      "A groupBy on a user_id column is slow because 1% of user IDs generate 60% of events. How do you fix this without modifying the source data?",
+      "What is two-phase aggregation? Walk me through an example and explain why it reduces skew compared to a single groupBy."
+    ]
+  },
+  {
+    "day": 25,
+    "topic": "Memory Management, Bucketing, and Serialization",
+    "resource": {
+      "title": "Apache Spark Memory Management and Tuning Guide",
+      "url": "https://spark.apache.org/docs/latest/tuning.html#memory-management-overview"
+    },
+    "concepts": [
+      "Spark memory regions: Execution memory (shuffles, joins, sorts, aggregations), Storage memory (cache), User memory (UDFs, data structures), Reserved memory (300MB system)",
+      "Unified memory model (Spark 1.6+): Execution and Storage share a pool (spark.memory.fraction=0.6 of heap), each can borrow from the other",
+      "spark.memory.storageFraction: within the unified pool, storage is guaranteed this fraction (default 0.5) — execution can evict below this",
+      "Off-heap memory: spark.memory.offHeap.enabled, spark.memory.offHeap.size — bypass JVM GC for large data objects",
+      "Java GC tuning: G1GC recommended for Spark (XX:+UseG1GC), GC pauses visible as gaps in Spark UI timeline",
+      "Kryo serialization: 2-10x faster and 3-5x smaller than Java serialization — enable with spark.serializer=org.apache.spark.serializer.KryoSerializer",
+      "Registering Kryo classes: spark.kryo.classesToRegister — avoids storing class name with each object, further reduces size",
+      "Bucketing deep dive: saveAsTable with bucketBy() writes data into N bucket files; future joins and groupBys on same key skip shuffle if both sides have same bucketing",
+      "Bucketed join plan validation: look for absence of Exchange operators and presence of FileScan with bucket info in explain()",
+      "Tungsten memory model: off-heap binary format for shuffle data, sort operations, and aggregation — avoids GC pressure from Java objects"
+    ],
+    "hands_on_tasks": [
+      "Configure a SparkSession with explicit memory settings (executor memory, memory.fraction, storageFraction, off-heap enabled) and run a join with intentional memory pressure — observe GC metrics in Spark UI",
+      "Compare Java serialization vs Kryo serialization: register a custom class, broadcast it as a large map, measure broadcast serialization time and size with both serializers",
+      "Create two bucketed tables (10 buckets on join_key, sorted by join_key); write 10M rows to each; run a join and use explain() to confirm zero Exchange operators — repeat without bucketing and compare",
+      "Tune G1GC settings (--conf spark.executor.extraJavaOptions=-XX:+UseG1GC -XX:G1HeapRegionSize=16m) and run a memory-intensive aggregation — compare GC pause metrics in Spark UI before and after",
+      "Profile memory usage during a complex join using spark.executor.extraJavaOptions=-verbose:gc and analyze whether execution memory is being evicted by storage or vice versa"
+    ],
+    "interview_questions": [
+      "Explain Spark's unified memory model. How do execution memory and storage memory interact when one side needs more memory?",
+      "What is the difference between Java serialization and Kryo serialization? Why does Kryo serialization improve Spark performance?",
+      "What is off-heap memory in Spark? When would you enable it?",
+      "Explain how bucketing works at the storage level. What are the exact requirements for two tables to benefit from a bucket join?",
+      "A Spark job is experiencing long GC pauses. What are the causes, how do you diagnose GC issues in the Spark UI, and what tuning strategies do you apply?"
+    ]
+  },
+  {
+    "day": 26,
+    "topic": "ETL Engineering: Data Quality, Schema Validation, and Bad Record Handling",
+    "resource": {
+      "title": "Databricks Data Quality with Delta Lake Constraints and Expectations",
+      "url": "https://docs.databricks.com/en/delta/delta-constraints.html"
+    },
+    "concepts": [
+      "Bad record handling modes in Spark: PERMISSIVE (null for corrupt fields, stores raw in _corrupt_record), DROPMALFORMED (silently drops bad rows), FAILFAST (fails immediately on bad record)",
+      "columnNameOfCorruptRecord option: capture raw corrupt JSON/CSV rows in a separate column for auditing",
+      "Schema enforcement vs schema evolution: Delta Lake enforces schema by default, rejects writes with extra/missing columns; mergeSchema option allows evolution",
+      "Data type coercion: Spark's implicit casting rules — understand which casts are safe (int->long) vs data-lossy (double->int)",
+      "Null handling strategy: distinguish between null (unknown), empty string, and sentinel values (-1, 'N/A') in your data quality layer",
+      "Data quality checks with custom expectations: use filter() + count() to measure null rates, uniqueness, referential integrity, and range violations",
+      "Great Expectations integration: generate expectation suites against DataFrames for comprehensive data profiling and validation",
+      "Delta Lake table constraints: NOT NULL constraints and CHECK constraints enforced on every write",
+      "Quarantine pattern: route records failing quality checks to a 'bad data' table for investigation rather than dropping silently",
+      "Data quality metrics: track quality KPIs (null rate, duplicate rate, late arrival rate) as time series to detect degradation"
+    ],
+    "hands_on_tasks": [
+      "Read a deliberately corrupt JSON file with PERMISSIVE, DROPMALFORMED, and FAILFAST modes — observe how many records each mode produces, what appears in _corrupt_record, and document when to use each",
+      "Implement a data quality check function that validates 5 expectations on a DataFrame (null rate < 5%, unique keys, value within range, referential integrity, regex pattern match) and returns a quality score",
+      "Implement the quarantine pattern: route records passing all checks to a 'clean' table and records failing any check to a 'quarantine' table with an additional column describing which check failed",
+      "Write a schema enforcement wrapper that compares incoming DataFrame schema against an expected schema, identifies added/removed/changed-type columns, and either evolves the schema or rejects the write based on configuration",
+      "Add Delta Lake CHECK constraints to a table (e.g., CHECK (amount > 0), NOT NULL on primary key) and verify that a write violating these constraints fails with a descriptive error"
+    ],
+    "interview_questions": [
+      "What are the three bad record handling modes in Spark? When would you use FAILFAST vs PERMISSIVE in a production pipeline?",
+      "Describe the quarantine pattern for data quality. Why is it better than either failing the job or silently dropping bad records?",
+      "How does schema enforcement work in Delta Lake? What is the difference between schema enforcement and schema evolution?",
+      "A pipeline is silently dropping bad records using DROPMALFORMED. How would you detect this data loss and fix the pipeline to handle it properly?",
+      "What data quality metrics do you track in a production ETL pipeline? How do you alert when quality degrades?"
+    ]
+  },
+  {
+    "day": 27,
+    "topic": "Error Handling, Logging, and Production Monitoring",
+    "resource": {
+      "title": "Databricks Monitoring and Observability for Spark Applications",
+      "url": "https://docs.databricks.com/en/optimizations/debugging-spark.html"
+    },
+    "concepts": [
+      "Spark job failure modes: driver-side (Python exception), executor-side (task failure), out-of-memory, serialization error, data error",
+      "Task retry behavior: spark.task.maxFailures (default 4) — task retried up to this many times before job fails",
+      "Accumulators for error tracking: LongAccumulator, CollectionAccumulator — count errors/warnings across tasks from executor side",
+      "Dead letter queue pattern: catch per-row exceptions in foreachPartition/mapPartitions, route failed records to error table with error metadata",
+      "Structured logging in Spark: using Python logging module in driver, log4j on executor side (accessible via spark._jvm.org.apache.log4j.Logger)",
+      "Log4j configuration for Spark: log4j2.properties in conf/, setting per-package log levels (INFO for spark, DEBUG for your ETL package)",
+      "Spark UI metrics to monitor: input/output bytes, shuffle read/write, GC time, task duration distribution, peak execution memory",
+      "Spark application metrics system: Prometheus/Graphite sinks via spark.metrics.conf — export executor metrics to monitoring stack",
+      "Event-driven monitoring: SparkListener callbacks for job/stage/task completion, failure events",
+      "Alerting strategy: alert on job duration > SLA, failure rate > threshold, shuffle spill detected, OOM task count > 0"
+    ],
+    "hands_on_tasks": [
+      "Implement the dead letter queue pattern: wrap a per-row transformation in try/except inside mapPartitions, accumulate errors in a CollectionAccumulator, write failed records to an error DataFrame with error_message and error_timestamp columns",
+      "Create a structured logging wrapper for a Spark ETL pipeline that logs: job start time, input record count, output record count, error count, and job duration — output as JSON log lines",
+      "Implement a SparkListener that tracks job duration, stage duration, and task failure counts, and writes a summary report to a Delta table for job-level monitoring",
+      "Set up Spark metrics export to a Prometheus pushgateway using spark.metrics.conf — configure executor memory, GC time, and shuffle metrics; verify data appears in Prometheus",
+      "Write a job health checker that queries the Spark history server REST API to compute: p50/p95/p99 task duration, total shuffle bytes, OOM task count, and overall success/failure rate for the last 50 job runs"
+    ],
+    "interview_questions": [
+      "A Spark job fails with 'Task failed 4 times; aborting job.' How do you diagnose whether this is a data issue, a code issue, or a resource issue?",
+      "Describe the dead letter queue pattern in a Spark ETL context. How do you implement per-record error handling without stopping the entire job?",
+      "How do you use Spark accumulators for error tracking? What are the limitations of accumulators (particularly around duplicate counting)?",
+      "What metrics do you monitor for a Spark job in production? What thresholds trigger an alert?",
+      "How do you implement structured logging in a PySpark application such that logs from executor-side code are included in the application logs?"
+    ]
+  },
+  {
+    "day": 28,
+    "topic": "Incremental Loads, Delta Lake, and Change Data Capture",
+    "resource": {
+      "title": "Delta Lake Documentation: Incremental Data Processing and MERGE",
+      "url": "https://docs.delta.io/latest/delta-update.html"
+    },
+    "concepts": [
+      "Incremental load strategies: high-watermark (track max timestamp/id), partition-based (process new date partitions), full refresh (when incremental is too complex)",
+      "Idempotency requirement: re-running an incremental job must produce the same result — use MERGE, not append, to achieve idempotency",
+      "Delta Lake MERGE (upsert): MERGE INTO target USING source ON condition WHEN MATCHED THEN UPDATE WHEN NOT MATCHED THEN INSERT",
+      "MERGE performance: shuffle for match detection, partition pruning via join predicate — partitioning target table by merge key speeds up MERGE",
+      "Delta Lake Change Data Feed (CDF): tracks row-level changes (insert, update, delete) with _change_type, _commit_version, _commit_timestamp",
+      "Reading CDF: spark.read.format('delta').option('readChangeFeed', 'true').option('startingVersion', n).load(path)",
+      "Structured Streaming on Delta: spark.readStream.format('delta') — native streaming source with exactly-once semantics",
+      "Trigger strategies in streaming: Trigger.ProcessingTime (micro-batch), Trigger.Once (run once and stop), Trigger.AvailableNow (process all pending, then stop)",
+      "Watermarking in streaming: handle late-arriving data with withWatermark — defines how long to wait for late data before finalizing a window",
+      "Optimistic concurrency in Delta: multiple writers can write simultaneously; Delta detects conflicts using the transaction log and retries or fails based on isolation level"
+    ],
+    "hands_on_tasks": [
+      "Implement a high-watermark incremental load: read the max timestamp from target, query source for records newer than watermark, append to target — run twice and verify no duplicates are introduced when source has no new data",
+      "Implement a Delta Lake MERGE for an SCD Type 1 upsert (overwrite changed records): write 1M rows, update 100K of them in source, run MERGE, verify update correctness and measure execution time",
+      "Enable Delta Change Data Feed on a table; make inserts, updates, and deletes; read the CDF stream and verify each change type is captured correctly with correct metadata columns",
+      "Build a streaming pipeline that reads new Delta table commits using readStream.format('delta'), applies a transformation, and writes results to another Delta table — implement checkpointing and verify exactly-once delivery",
+      "Implement an idempotent ETL pipeline that can be safely re-run: use Trigger.Once, write to Delta with MERGE, verify that running the pipeline twice on the same source data produces the same target state"
+    ],
+    "interview_questions": [
+      "What is the difference between an append-based incremental load and a MERGE-based incremental load? When would you choose each?",
+      "Explain how Delta Lake MERGE works internally. What operations make it expensive and how do you optimize it?",
+      "What is Change Data Feed in Delta Lake? How would you use it to propagate changes through a multi-table pipeline?",
+      "What does idempotency mean in the context of an ETL pipeline? How do you design a Spark job to be idempotent?",
+      "Describe the difference between Trigger.Once, Trigger.ProcessingTime, and Trigger.AvailableNow in Structured Streaming. When would you use Trigger.AvailableNow?"
+    ]
+  },
+  {
+    "day": 29,
+    "topic": "System Design for Data Engineering: Architectures and Patterns",
+    "resource": {
+      "title": "Databricks Lakehouse Architecture: Medallion Architecture",
+      "url": "https://docs.databricks.com/en/lakehouse/medallion.html"
+    },
+    "concepts": [
+      "Medallion architecture: Bronze (raw, append-only), Silver (cleaned, deduplicated, conformed), Gold (aggregated, business-ready) — each layer adds quality and reduces latency",
+      "Lambda architecture: separate batch layer (for historical, accurate) and speed layer (real-time, approximate) with serving layer — criticisms: complexity, two code paths to maintain",
+      "Kappa architecture: single streaming pipeline handles both real-time and historical via replay — simplifies Lambda by removing the batch layer",
+      "Lakehouse pattern: combine data lake (cheap object storage) with data warehouse (ACID, schema, query performance) using Delta/Iceberg/Hudi",
+      "Designing for scale: horizontal vs vertical scaling in Spark, auto-scaling clusters, separating compute from storage (S3/ADLS + Spark on demand)",
+      "Pipeline reliability patterns: dead letter queues, idempotent writes, circuit breakers for upstream failures, schema registry for contract enforcement",
+      "SLA design: define p50/p95 latency targets for each pipeline tier, budget for data freshness (e.g., Bronze within 5min, Gold within 1hr of source event)",
+      "Data mesh principles: domain ownership of data products, self-serve data infrastructure, federated governance",
+      "Orchestration design: Databricks Workflows, Apache Airflow DAGs, dependency tracking, backfill strategy",
+      "Cost optimization architecture: right-sizing clusters per job type (memory-optimized for joins, compute-optimized for transforms), spot/preemptible instances for non-critical jobs"
+    ],
+    "hands_on_tasks": [
+      "Design a complete medallion architecture for a ride-sharing platform: Bronze (raw Kafka events), Silver (cleaned trips with deduplication and user join), Gold (hourly revenue by city) — define schemas, partitioning, and SLAs for each layer",
+      "Implement the full Bronze-to-Silver transformation with a real dataset: handle schema evolution, deduplication via MERGE, data quality checks, and write audit metrics to a monitoring table",
+      "Compare Lambda vs Kappa for a specific use case (real-time fraud detection): design both architectures, identify trade-offs in complexity, consistency, and operational overhead",
+      "Design a cost model for a Spark-based ETL platform: estimate cluster costs per job, identify top 5 cost drivers, and propose architectural changes to reduce cost by 30%",
+      "Build an orchestration DAG design for a 20-job pipeline with dependencies, SLAs, retry policies, backfill requirements, and alerting — document as an Airflow DAG or Databricks Workflow YAML"
+    ],
+    "interview_questions": [
+      "Design a real-time analytics platform that processes 1 million events per second and provides dashboard latency under 30 seconds. Walk me through your architecture.",
+      "What is the medallion architecture? What are the responsibilities of each layer and how do you define the contract between layers?",
+      "Compare Lambda and Kappa architectures. What are the real operational challenges of each? Which would you choose and when?",
+      "How would you design a system to process 10TB of daily data that needs to be available for analytics within 1 hour of ingestion? Include compute, storage, and pipeline design.",
+      "A pipeline has 20 jobs. Job 15 fails. How do you design the system to automatically recover, not re-run already-completed jobs, and ensure data consistency?"
+    ]
+  },
+  {
+    "day": 30,
+    "topic": "Interview Preparation: Optimization Scenarios, System Design, and Hard Questions",
+    "resource": {
+      "title": "Databricks Spark Performance Tuning Best Practices",
+      "url": "https://docs.databricks.com/en/optimizations/index.html"
+    },
+    "concepts": [
+      "Optimization checklist: (1) right-size partitions, (2) use appropriate join strategy, (3) cache reused DataFrames, (4) push filters early, (5) avoid UDFs, (6) enable AQE, (7) use Delta/Parquet with proper partitioning",
+      "Reading the Spark UI systematically: Jobs tab (find failed/slow jobs) -> Stages tab (find stragglers, shuffle heavy stages) -> Tasks tab (find skew, GC pressure) -> SQL tab (find full table scans, missing pushdown)",
+      "Common interview traps: confusing repartition and coalesce semantics, assuming cache() is eager, misunderstanding lazy evaluation, ignoring driver memory constraints",
+      "Spark SQL anti-patterns: SELECT * (no column pruning), UDFs on large DataFrames, multiple actions on uncached DataFrames, groupBy followed by collect, unnecessary orderBy in intermediate steps",
+      "End-to-end optimization scenario: given a slow job, systematic diagnosis process: check Spark UI -> identify bottleneck (shuffle, GC, skew, scan) -> apply targeted optimization -> verify improvement",
+      "Real company question patterns: Amazon (scale, fault tolerance), Databricks (internals, AQE, Delta), Uber (streaming, real-time), Airbnb (data quality, correctness), Google (system design at petabyte scale)",
+      "Senior-level expectations: articulate tradeoffs, not just solutions; know when NOT to use Spark; understand operational complexity; design for failure; think about cost",
+      "Behavioral signals for senior roles: production incident experience, optimization results with metrics ('reduced job time from 4h to 45min'), architectural decision ownership",
+      "Open-ended questions: 'Tell me about a time you optimized a slow Spark job' — structure: problem identification, root cause analysis, solution, result, lessons learned",
+      "Final review: revisit every explain() pattern, Spark UI metric, AQE feature, join strategy, and memory config covered in this roadmap"
+    ],
+    "hands_on_tasks": [
+      "Take a deliberately slow Spark job (with skew, missing predicate pushdown, uncached DataFrame used 3 times, wrong partition count) and systematically diagnose and fix each issue — document each fix and the performance improvement achieved",
+      "Complete a mock system design interview: design a pipeline that processes 1PB of daily clickstream data, stores 2 years of history, supports ad-hoc queries under 30 seconds, and costs under $50,000/month",
+      "Write comprehensive answers to the 10 most common Spark interview questions (shuffle causes, AQE, broadcast join, repartition vs coalesce, catalyst optimizer, data skew, memory management, caching vs checkpointing, lazy evaluation, UDF performance) as if in a real interview — target 3-5 minutes per question",
+      "Build a complete PySpark ETL pipeline from scratch that demonstrates: schema enforcement, data quality checks, incremental load with MERGE, proper partitioning, caching strategy, error handling with dead letter queue, and structured logging — use this as a portfolio project",
+      "Review all 30 days of the roadmap: for each day, write one sentence describing the core concept and one sentence describing the most common interview question about it — use as a rapid review sheet before an interview"
+    ],
+    "interview_questions": [
+      "Walk me through how you would optimize a Spark job that takes 4 hours to process 500GB of data. Start from how you would diagnose the problem to the specific changes you would make.",
+      "Design a data platform for a ride-sharing company that needs to: (1) process real-time trip events for driver pay within 5 minutes, (2) compute daily analytics for business dashboards, (3) support ad-hoc data science queries on 3 years of history. What is your architecture?",
+      "Explain everything that happens when Spark executes: spark.read.parquet('s3://bucket/data/').filter(col('date') == '2024-01-01').groupBy('city').agg(sum('revenue')).orderBy('revenue', ascending=False).write.parquet('s3://output/'). Cover reading, optimization, execution, and writing.",
+      "A Spark Structured Streaming job that was running fine starts falling behind — the processing time per micro-batch is now 3x the trigger interval. How do you diagnose and fix this?",
+      "You are interviewing for a Staff Data Engineer role. Tell me about the most complex data pipeline you have built or optimized. What were the technical challenges, what decisions did you make, and what were the outcomes?"
+    ]
+  }
+]

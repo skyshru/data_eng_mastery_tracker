@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<!-- To run: python -m http.server 8000  OR  use VS Code Live Server extension -->
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SQL Mastery Tracker — 60-Day Data Engineering Interview Prep</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: monospace; font-size: 14px; background: #f5f5f5; color: #222; }
+  #app { max-width: 1100px; margin: 0 auto; padding: 16px; }
+
+  h1 { font-size: 20px; margin-bottom: 4px; }
+  h2 { font-size: 16px; margin-bottom: 8px; }
+  h3 { font-size: 14px; }
+  a { color: #0066cc; }
+  a:hover { text-decoration: none; }
+
+  /* Dashboard */
+  #dashboard { background: #fff; border: 1px solid #ccc; padding: 16px; margin-bottom: 12px; }
+  .stats-row { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 10px; }
+  .stat-box { border: 1px solid #ccc; padding: 10px 16px; min-width: 120px; text-align: center; }
+  .stat-box .label { font-size: 11px; color: #666; text-transform: uppercase; letter-spacing: 0.5px; }
+  .stat-box .value { font-size: 22px; font-weight: bold; margin-top: 4px; }
+  .readiness-high { color: #006600; }
+  .readiness-mid  { color: #886600; }
+  .readiness-low  { color: #990000; }
+
+  /* Controls */
+  #controls { display: flex; gap: 8px; margin-bottom: 12px; flex-wrap: wrap; align-items: center; }
+  #controls input, #controls select { padding: 6px 10px; border: 1px solid #ccc; font-family: monospace; font-size: 13px; }
+  #controls input { width: 260px; }
+  .btn { padding: 6px 14px; border: 1px solid #555; background: #fff; font-family: monospace; font-size: 13px; cursor: pointer; }
+  .btn:hover { background: #eee; }
+  .btn-export { border-color: #006600; color: #006600; }
+  .btn-export:hover { background: #e8ffe8; }
+
+  /* Day Card */
+  .day-card { background: #fff; border: 1px solid #ccc; margin-bottom: 10px; }
+  .day-card.completed { border-left: 4px solid #006600; }
+  .day-card.completed .day-header { background: #f0fff0; }
+
+  .day-header { display: flex; justify-content: space-between; align-items: center;
+    padding: 10px 14px; border-bottom: 1px solid #ccc; cursor: pointer; }
+  .day-header h3 { font-size: 14px; }
+  .day-header .badge-complete { color: #006600; font-size: 12px; }
+  .day-header .day-phase { font-size: 11px; color: #888; }
+  .collapse-icon { font-size: 12px; color: #666; }
+
+  .day-body { padding: 14px; display: none; }
+  .day-body.open { display: block; }
+
+  .day-section { margin-bottom: 12px; }
+  .day-section strong { display: block; margin-bottom: 4px; font-size: 12px; text-transform: uppercase; letter-spacing: 0.5px; color: #555; }
+
+  .resource-link { font-size: 13px; }
+  .concepts-list { list-style: disc; padding-left: 18px; }
+  .concepts-list li { margin-bottom: 2px; line-height: 1.5; }
+
+  /* Questions */
+  .question-list { list-style: none; }
+  .question-list li { display: flex; align-items: flex-start; gap: 8px; padding: 5px 0; border-bottom: 1px solid #f0f0f0; }
+  .question-list li:last-child { border-bottom: none; }
+  .question-list input[type="checkbox"] { margin-top: 2px; flex-shrink: 0; cursor: pointer; }
+  .question-list label { cursor: pointer; display: flex; gap: 6px; align-items: baseline; flex-wrap: wrap; }
+  .q-title { font-size: 13px; }
+  .q-platform { font-size: 11px; color: #666; }
+  .q-diff { font-size: 11px; padding: 1px 5px; border: 1px solid; }
+  .diff-easy   { color: #006600; border-color: #006600; }
+  .diff-medium { color: #886600; border-color: #886600; }
+  .diff-hard   { color: #990000; border-color: #990000; }
+
+  /* Notes */
+  .notes-textarea { width: 100%; min-height: 60px; padding: 6px 8px; border: 1px solid #ccc;
+    font-family: monospace; font-size: 13px; resize: vertical; }
+
+  /* Complete button */
+  .btn-mark { display: block; margin-top: 12px; padding: 7px 18px; font-family: monospace;
+    font-size: 13px; border: 1px solid #555; background: #fff; cursor: pointer; }
+  .btn-mark:hover { background: #f0f0f0; }
+  .btn-mark.is-complete { border-color: #006600; color: #006600; }
+  .btn-mark.is-complete:hover { background: #e8ffe8; }
+
+  /* Error state */
+  #error-msg { background: #fff3cd; border: 1px solid #ffc107; padding: 20px; margin: 30px auto; max-width: 600px; }
+  #error-msg h2 { margin-bottom: 10px; }
+  #error-msg code { background: #eee; padding: 2px 6px; }
+  #error-msg pre { background: #f8f8f8; border: 1px solid #ddd; padding: 8px 12px; margin: 8px 0; font-family: monospace; }
+  #error-msg ul { padding-left: 20px; margin-top: 8px; }
+  #error-msg li { margin-bottom: 6px; }
+
+  /* Progress bar */
+  .progress-bar-outer { background: #e0e0e0; height: 8px; margin-top: 10px; }
+  .progress-bar-inner { background: #006600; height: 8px; transition: width 0.3s; }
+
+  /* No results */
+  .no-results { padding: 20px; text-align: center; color: #666; background: #fff; border: 1px solid #ccc; }
+
+  /* Phase header */
+  .phase-header { background: #222; color: #fff; padding: 8px 14px; font-size: 13px;
+    letter-spacing: 0.5px; text-transform: uppercase; margin-bottom: 8px; margin-top: 16px; }
+
+  /* PySpark task list */
+  .task-list li { align-items: flex-start; }
+  .task-label { font-size: 13px; line-height: 1.5; cursor: pointer; }
+
+  /* PySpark interview questions list */
+  .iq-list { list-style: none; padding: 0; margin: 0; }
+  .iq-item { display: flex; gap: 10px; padding: 6px 0; border-bottom: 1px solid #f0f0f0; font-size: 13px; line-height: 1.5; }
+  .iq-item:last-child { border-bottom: none; }
+  .iq-num { color: #999; font-size: 11px; flex-shrink: 0; padding-top: 2px; min-width: 18px; }
+
+  /* System Design exercise callout */
+  .design-exercise { background: #f4f8ff; border-left: 3px solid #0066cc; padding: 10px 14px; font-size: 13px; line-height: 1.7; color: #222; }
+
+  @media (max-width: 600px) {
+    .stats-row { gap: 6px; }
+    .stat-box { min-width: 90px; padding: 8px 10px; }
+    .stat-box .value { font-size: 18px; }
+    #controls input { width: 100%; }
+  }
+</style>
+</head>
+<body>
+<div id="app">
+  <div id="header" style="padding:12px 0 8px 0;">
+    <div style="display:flex;align-items:baseline;gap:16px;flex-wrap:wrap;">
+      <h1 id="app-title">SQL Mastery — 60 Days</h1>
+      <div style="display:flex;align-items:center;gap:8px;margin-bottom:2px;">
+        <label for="roadmap-select" style="font-size:11px;color:#666;text-transform:uppercase;letter-spacing:0.5px;">Roadmap:</label>
+        <select id="roadmap-select" onchange="switchRoadmap(this.value)" style="padding:4px 8px;border:1px solid #ccc;font-family:monospace;font-size:13px;">
+          <option value="sql">SQL Mastery — 60 Days</option>
+          <option value="pyspark">PySpark Mastery — 30 Days</option>
+          <option value="system_design">Data Engineering System Design — 15 Days</option>
+        </select>
+      </div>
+    </div>
+    <div id="app-subtitle" style="font-size:12px;color:#666;margin-top:4px;">60-Day Data Engineering Interview Prep · Target: FAANG / Databricks / Snowflake</div>
+  </div>
+
+  <!-- Dashboard -->
+  <div id="dashboard">
+    <h2>Dashboard</h2>
+    <div class="stats-row">
+      <div class="stat-box">
+        <div class="label">Current Day</div>
+        <div class="value" id="stat-current-day">—</div>
+      </div>
+      <div class="stat-box">
+        <div class="label">Days Done</div>
+        <div class="value" id="stat-days-completed">0</div>
+      </div>
+      <div class="stat-box">
+        <div class="label" id="label-items">Questions Done</div>
+        <div class="value" id="stat-questions-completed">0</div>
+      </div>
+      <div class="stat-box">
+        <div class="label">Progress</div>
+        <div class="value" id="stat-progress">0%</div>
+      </div>
+      <div class="stat-box">
+        <div class="label">Readiness Score</div>
+        <div class="value" id="stat-readiness">0/100</div>
+      </div>
+    </div>
+    <div class="progress-bar-outer" title="Days completed">
+      <div class="progress-bar-inner" id="progress-bar" style="width:0%"></div>
+    </div>
+  </div>
+
+  <!-- Controls -->
+  <div id="controls">
+    <input type="text" id="search-input" placeholder="Search topic, question, platform..." />
+    <select id="filter-select">
+      <option value="all">All Days</option>
+      <option value="completed">Completed</option>
+      <option value="pending">Pending</option>
+      <option value="current-week">Current Week (7 days)</option>
+    </select>
+    <button class="btn btn-export" onclick="exportProgress()">Export Progress</button>
+    <button class="btn" onclick="resetView()">Clear Search</button>
+  </div>
+
+  <!-- Roadmap -->
+  <div id="roadmap-container">
+    <div class="no-results">Loading roadmap data…</div>
+  </div>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
